@@ -14,7 +14,8 @@ Open http://localhost:8000 and enter a Gemini API key in Settings.
 ## Before you open a pull request
 
 ```bash
-node scripts/check.mjs          # tests, i18n parity, CSP rules, secret scan
+node --test "tests/*.test.mjs"   # engine tests
+node scripts/check.mjs          # i18n parity, CSP rules, secret scan
 node scripts/build-artifact.mjs # the claude.ai single-file build still works
 ```
 
@@ -37,5 +38,6 @@ node scripts/build-artifact.mjs # the claude.ai single-file build still works
 | `web/js/engine.js` | Model instructions, reply parsing, diff, health check, prices, templates |
 | `web/js/providers.js` | Gemini (browser to Google) and Claude (claude.ai artifact) calls |
 | `web/js/app.js` | Interface |
-| `scripts/check.mjs` | Tests and security checks |
+| `tests/` | Engine tests (`node:test`) |
+| `scripts/check.mjs` | i18n and security checks |
 | `scripts/build-artifact.mjs` | Builds `dist/promtsal.html` for claude.ai |

@@ -83,7 +83,8 @@ No dependencies and no build step for the site.
 
 ```bash
 cd web && python -m http.server 8000   # open http://localhost:8000
-node scripts/check.mjs                 # tests, i18n parity, CSP rules, secret scan
+node --test "tests/*.test.mjs"         # engine tests
+node scripts/check.mjs                 # i18n parity, CSP rules, secret scan
 node scripts/build-artifact.mjs        # dist/promtsal.html for claude.ai
 ```
 

@@ -27,7 +27,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - name: Tests, CSP and secret scan
+      - name: Engine tests
+        run: node --test "tests/*.test.mjs"
+      - name: i18n, CSP and secret scan
         run: node scripts/check.mjs
       - name: Artifact build still works
         run: node scripts/build-artifact.mjs

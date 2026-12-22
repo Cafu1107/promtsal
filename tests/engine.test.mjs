@@ -1,0 +1,126 @@
+// Engine tests: node --test "tests/*.test.mjs"
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const sandbox = {};
+vm.createContext(sandbox);
+for (const f of ["web/js/i18n.js", "web/js/engine.js"]) vm.runInContext(readFileSync(join(root, f), "utf8"), sandbox, { filename: f });
+const E = sandbox.PS.engine;
+const plain = (x) => JSON.parse(JSON.stringify(x)); // values from the vm realm have other prototypes
+
+test("buildRequest puts the input in <input> and the rules in system", () => {
+  const r = E.buildRequest({ input: "merhaba dünya", mode: "clean", target: "agent", lang: "en", uiLang: "tr", rules: "Test iste." });
+  assert.match(r.user, /<input>\nmerhaba dünya\n<\/input>$/);
+  assert.match(r.system, /MODE: CLEAN UP/);
+  assert.match(r.system, /TARGET: CODING AGENT/);
+  assert.match(r.system, /natural, fluent English/);
+  assert.match(r.system, /<preferences>\nTest iste\.\n<\/preferences>/);
+  assert.match(r.system, /Write <changes> and <questions> in Turkish\./);
+});
+test("buildRequest carries previous version and answers", () => {
+  const r = E.buildRequest({ input: "x", prev: "eski", answered: [{ q: "Dil?", a: "Python" }], open: ["Ad?"], uiLang: "en" });
+  assert.match(r.user, /<previous>\neski\n<\/previous>/);
+  assert.match(r.user, /- Dil\? → Python/);
+  assert.match(r.user, /Questions left unanswered:\n- Ad\?/);
+});
+test("parse reads all three sections", () => {
+  const p = E.parse('<prompt>\nYeni promt.\n</prompt>\n<changes>\n- Bir\n- İki\n</changes>\n<questions>\n{"q": "Hangi dil?", "options": ["TR", "EN"]}\nbozuk satır\n</questions>', true);
+  assert.equal(p.prompt, "Yeni promt.");
+  assert.deepEqual(plain(p.changes), ["Bir", "İki"]);
+  assert.equal(p.questions.length, 1);
+  assert.deepEqual(plain(p.questions[0]), { q: "Hangi dil?", options: ["TR", "EN"], answer: "" });
+});
+test("parse handles a partial stream", () => {
+  assert.equal(E.parse("<prompt>\nYarım met", false).prompt, "Yarım met");
+  assert.equal(E.parse("düşünüyor", false).prompt, "");
+});
+test("parse falls back to the whole reply without tags", () => {
+  assert.equal(E.parse("Sadece metin.", true).prompt, "Sadece metin.");
+});
+test("diffTokens marks removed and added words", () => {
+  const ops = E.diffTokens("bana sana yap", "bana yap şunu");
+  assert.deepEqual(plain(ops), [["=", "bana"], ["-", "sana"], ["=", "yap"], ["+", "şunu"]]);
+});
+test("health flags the messy example", () => {
+  const h = E.health(E.EXAMPLES.tr.input + " şey yani falan bir şey");
+  assert.ok(h.score < 80, "score " + h.score);
+  const types = h.findings.map((f) => f.type);
+  for (const t of ["vague", "filler", "nopunct"]) assert.ok(types.includes(t), "missing " + t + " in " + types);
+  assert.ok(h.marks.every((m) => m.end > m.start));
+});
+test("health keeps Turkish reduplication and 'bir şey' as one mark", () => {
+  const h = E.health("Dosyaları tek tek oku ve bir şey yapma.");
+  assert.ok(!h.findings.some((f) => f.type === "repeat"));
+  const vague = h.marks.filter((m) => m.type === "vague");
+  assert.equal(vague.length, 1);
+  assert.ok(!h.marks.some((m) => m.type === "filler"));
+});
+test("health scores a clear prompt well", () => {
+  const h = E.health("Write a Python script that renames photos in a folder by their EXIF date. Output the script as one code block.");
+  assert.ok(h.score >= 85, "score " + h.score + " " + JSON.stringify(h.findings));
+});
+test("cost uses dated prices and returns null for unknown models", () => {
+  const before = E.cost("gemini-3.8-flash", 1e6, 0, new Date("2026-10-15"));
+  const after = E.cost("gemini-3.8-flash", 1e6, 0, new Date("2027-01-02"));
+  assert.equal(before, 0.75);
+  assert.equal(after, 1.5);
+  assert.equal(E.cost("unknown-model", 1000, 1000), null);
+  for (const m of Object.values(E.DEFAULT_MODELS)) assert.ok(E.PRICES[m], "default model has a price: " + m);
+});
+
+
+test("parse keeps the prompt when the reply was cut off mid-prompt (MAX_TOKENS)", () => {
+  const p = E.parse("<prompt>\nİlk satır.\nİkinci sat", true);
+  assert.equal(p.prompt, "İlk satır.\nİkinci sat");
+  assert.deepEqual(plain(p.changes), []);
+  assert.deepEqual(plain(p.questions), []);
+});
+test("parse drops a question line that was cut off", () => {
+  const p = E.parse('<prompt>\nX\n</prompt>\n<changes>\n- A\n</changes>\n<questions>\n{"q": "Tam mı?", "options": []}\n{"q": "Yarım', true);
+  assert.deepEqual(plain(p.questions.map((q) => q.q)), ["Tam mı?"]);
+});
+test("parse ignores bad question shapes and caps options and questions", () => {
+  const lines = [
+    '{"q": "", "options": ["a"]}',
+    '{"options": ["a"]}',
+    '{"q": "Bir?", "options": ["1", "", 2, "3", "4", "5", "6"]},',
+    ...Array.from({ length: 6 }, (_, i) => `{"q": "S${i}?"}`),
+  ];
+  const p = E.parse("<prompt>\nX\n</prompt>\n<questions>\n" + lines.join("\n") + "\n</questions>", true);
+  assert.equal(p.questions.length, 4);
+  assert.deepEqual(plain(p.questions[0]), { q: "Bir?", options: ["1", "3", "4", "5"], answer: "" });
+});
+test("parse unwraps a prompt the model put in a code fence", () => {
+  assert.equal(E.parse("<prompt>\n```text\nMerhaba\n```\n</prompt>", true).prompt, "Merhaba");
+  // A fence that is only part of the prompt stays.
+  const mixed = "Run this:\n```bash\nls\n```";
+  assert.equal(E.parse("<prompt>\n" + mixed + "\n</prompt>", true).prompt, mixed);
+});
+test("health counts Turkish politeness and filler", () => {
+  const h = E.health("Acaba lütfen yani şu dosyayı okuyup özetler misin, mümkünse kısa olsun.");
+  const types = h.findings.map((f) => f.type);
+  assert.ok(types.includes("polite"), types.join());
+  assert.ok(types.includes("filler"), types.join());
+  assert.equal(E.health("").level, "empty");
+});
+test("cost follows the gemini-4-argon price change on 2026-12-01", () => {
+  assert.equal(E.cost("gemini-4-argon", 1e6, 1e6, new Date("2026-11-30")), 12);
+  assert.equal(E.cost("gemini-4-argon", 1e6, 1e6, new Date("2026-12-01")), 24);
+});
+test("token estimates count Turkish text as denser", () => {
+  assert.equal(E.estimateTokens(""), 0);
+  assert.ok(E.estimateTokens("çok güzel bir gün".repeat(10)) > E.estimateTokens("a very nice day..".repeat(10)));
+  assert.ok(E.estimateOutput(100, "boost") > E.estimateOutput(100, "clean"));
+});
+test("buildRequest falls back to safe defaults for unknown options", () => {
+  const r = E.buildRequest({ input: "x", mode: "hack", target: "nope", lang: "xx" });
+  assert.match(r.system, /MODE: STRENGTHEN/);
+  assert.match(r.system, /TARGET: GENERAL/);
+  assert.match(r.system, /same language as the input/);
+  assert.ok(!/<preferences>/.test(r.system));
+});

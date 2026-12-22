@@ -83,7 +83,8 @@ Bağımlılık yok, site için derleme adımı yok.
 
 ```bash
 cd web && python -m http.server 8000   # http://localhost:8000 adresini aç
-node scripts/check.mjs                 # testler, i18n eşleşmesi, CSP kuralları, sır taraması
+node --test "tests/*.test.mjs"         # motor testleri
+node scripts/check.mjs                 # i18n eşleşmesi, CSP kuralları, sır taraması
 node scripts/build-artifact.mjs        # claude.ai için dist/promtsal.html
 ```
 

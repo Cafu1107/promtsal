@@ -124,3 +124,16 @@ test("buildRequest falls back to safe defaults for unknown options", () => {
   assert.match(r.system, /same language as the input/);
   assert.ok(!/<preferences>/.test(r.system));
 });
+
+test("every target has rules and a label in both languages", () => {
+  for (const target of E.TARGETS) {
+    assert.match(E.buildRequest({ input: "x", target }).system, /TARGET: /, target);
+    for (const lang of ["tr", "en"]) assert.ok(sandbox.PS.STRINGS[lang]["target." + target], lang + " target." + target);
+  }
+});
+test("video target: shot description rules, no output-format nag", () => {
+  assert.match(E.buildRequest({ input: "x", target: "video" }).system, /TARGET: VIDEO GENERATION/);
+  const text = "A red fox runs through fresh snow at dawn, slow tracking shot, golden light, 8 seconds";
+  assert.ok(!E.health(text, { target: "video" }).findings.some((f) => f.type === "noformat"));
+  assert.ok(E.health(text, { target: "chat" }).findings.some((f) => f.type === "noformat"));
+});

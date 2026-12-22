@@ -46,6 +46,12 @@ RULES FOR EVERY MODE
 - Order: subject, action or pose, setting, style or medium, lighting, camera (shot type, lens, angle), composition, colour palette, mood. Use one or two dense sentences or comma-separated phrases.
 - Include only visual details the author gave or that follow with certainty. In STRENGTHEN mode, if style, setting, lighting, framing or aspect ratio is missing and matters, ask about it with 2-4 concrete options instead of choosing yourself.
 - Keep any aspect ratio, parameters (for example --ar 16:9) and exclusions ("no text") at the end, verbatim.`,
+    video: `TARGET: VIDEO GENERATION (Veo, Sora, Kling, Runway, Higgsfield)
+- Write a shot description, not instructions to a chatbot: drop phrases like "please make a video of".
+- Order: subject and what happens over time, setting, camera movement (static, pan, dolly, tracking, handheld, drone), shot type and lens, lighting, style, mood, then sound or dialogue if the author mentions it.
+- Describe one continuous shot unless the author describes several; then number the shots in order.
+- Include only details the author gave or that follow with certainty. In STRENGTHEN mode, if duration, aspect ratio, camera movement or style is missing and matters, ask about it with 2-4 concrete options instead of choosing yourself.
+- Keep duration, aspect ratio, resolution, parameters and exclusions at the end, verbatim.`,
   };
 
   const LANG_RULES = {
@@ -76,7 +82,7 @@ the rewritten prompt
 <questions>: one JSON object per line. If there are no questions, leave it empty: <questions></questions>`;
 
   const MODES = ["clean", "boost"];
-  const TARGETS = ["general", "chat", "agent", "image"];
+  const TARGETS = ["general", "chat", "agent", "image", "video"];
   const LANGS = ["same", "tr", "en"];
 
   /**
@@ -217,6 +223,8 @@ ${rules}
     "words", "sentence", "sentences", "paragraph", "example", "steps", "heading", "code", "summary", "summarize", "outline",
     "report", "email", "file", "files"]);
 
+  // Prompts for media generators describe a scene or a sound, so asking for an output format makes no sense there.
+  const MEDIA_TARGETS = new Set(["image", "video"]);
   const PENALTY = { vague: [5, 25], filler: [4, 20], polite: [3, 12], repeat: [6, 18], runon: [10, 20], nopunct: [20, 20], short: [20, 20], noformat: [8, 8] };
 
   function health(text, opts) {
@@ -269,7 +277,7 @@ ${rules}
     if (total > 12 && !/[.!?;:,\n]/.test(src)) findings.push({ type: "nopunct", n: 1 });
     if (total < 5) findings.push({ type: "short", n: 1 });
     FORMAT_WORDS.lastIndex = 0;
-    if (total >= 12 && target !== "image" && !FORMAT_WORDS.test(src)) findings.push({ type: "noformat", n: 1 });
+    if (total >= 12 && !MEDIA_TARGETS.has(target) && !FORMAT_WORDS.test(src)) findings.push({ type: "noformat", n: 1 });
 
     let score = 100;
     for (const f of findings) {
@@ -333,6 +341,7 @@ ${rules}
       { id: "email", name: "E-posta yaz", target: "chat", text: "[Kime] bir e-posta yaz.\nAmaç: [ne istiyorum]\nTon: [resmî / samimi]\nMutlaka geçmesi gerekenler: [maddeler]\nUzunluk: [kısa / orta]" },
       { id: "compare", name: "Karşılaştır ve öner", target: "chat", text: "[Seçenek A] ile [Seçenek B]'yi [kullanım amacım] için karşılaştır.\nÖnemli kriterlerim: [ör. fiyat, performans]\nBütçem: [varsa]\nSonunda tek bir öneri ver. Emin olmadığın bilgiyi tahmin etme, belirsiz diye işaretle." },
       { id: "image", name: "Görsel üret", target: "image", text: "[Özne], [ne yapıyor], [nerede].\nStil: [fotoğraf / 3D / illüstrasyon]\nIşık: [ör. gün batımı, stüdyo]\nKamera: [yakın çekim / geniş açı]\nOran: [16:9 / 1:1 / 9:16]" },
+      { id: "video", name: "Video üret", target: "video", text: "[Özne] [ne yapıyor], [nerede].\nKamera: [sabit / yavaşça yaklaşan / takip eden]\nSüre: [ör. 8 sn]\nOran: [16:9 / 9:16]\nStil ve ışık: [ör. sinematik, gün batımı]\nSes: [varsa]" },
     ],
     en: [
       { id: "bug", name: "Fix a bug", target: "agent", text: "Fix this error in [project or file]:\n[error message]\n\nHow to reproduce: [steps]\nExpected: [what should happen]\nActual: [what happens]\nWhat I tried: [if anything]" },
@@ -342,6 +351,7 @@ ${rules}
       { id: "email", name: "Write an email", target: "chat", text: "Write an email to [recipient].\nGoal: [what I want]\nTone: [formal / friendly]\nMust include: [points]\nLength: [short / medium]" },
       { id: "compare", name: "Compare and recommend", target: "chat", text: "Compare [option A] and [option B] for [my use case].\nCriteria that matter to me: [e.g. price, performance]\nBudget: [if any]\nEnd with one recommendation. Do not guess facts you are unsure of; mark them as uncertain." },
       { id: "image", name: "Generate an image", target: "image", text: "[Subject], [doing what], [where].\nStyle: [photo / 3D / illustration]\nLighting: [e.g. sunset, studio]\nCamera: [close-up / wide angle]\nAspect ratio: [16:9 / 1:1 / 9:16]" },
+      { id: "video", name: "Generate a video", target: "video", text: "[Subject] [doing what], [where].\nCamera: [static / slow push-in / tracking]\nDuration: [e.g. 8 s]\nAspect ratio: [16:9 / 9:16]\nStyle and lighting: [e.g. cinematic, sunset]\nSound: [if any]" },
     ],
   };
 

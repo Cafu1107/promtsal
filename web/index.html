@@ -136,7 +136,13 @@
     <div class="hist-head">
       <h2 id="histTitle" data-i18n="hist.title"></h2>
       <span class="note" data-i18n="hist.note"></span>
-      <button id="histClear" class="btn ghost small" type="button" data-i18n="hist.clear"></button>
+      <div class="hist-actions">
+        <button id="histExport" class="btn ghost small" type="button" data-i18n="hist.export"></button>
+        <button id="histImport" class="btn ghost small" type="button" data-i18n="hist.import"></button>
+        <input id="histFile" type="file" accept=".json,application/json" hidden>
+        <button id="histClear" class="btn ghost small" type="button" data-i18n="hist.clear"></button>
+      </div>
+      <p id="histMsg" class="hist-msg" role="status"></p>
     </div>
     <input id="histSearch" class="hist-search" type="search" autocomplete="off" data-i18n-ph="hist.searchPh" data-i18n-aria="hist.searchAria" hidden>
     <p id="histEmpty" class="hist-empty" data-i18n="hist.empty"></p>

@@ -129,6 +129,7 @@
       usage: h.usage && Number.isFinite(h.usage.input) ? { input: h.usage.input, output: h.usage.output || 0, thinking: h.usage.thinking || 0 } : null,
     };
   }
+  const HIST_MAX = 40;
   let history = (Array.isArray(store.get("history")) ? store.get("history") : []).map(cleanEntry).filter(Boolean);
   let myTemplates = (Array.isArray(store.get("templates")) ? store.get("templates") : [])
     .filter((x) => x && typeof x.name === "string" && typeof x.text === "string")
@@ -150,7 +151,7 @@
   for (const id of ["notice", "src", "lint", "srcCount", "srcNote", "srcNoteText", "undoBtn", "health", "healthScore", "healthBar",
     "healthList", "modeHint", "runBtn", "stopBtn", "provBtn", "estimate", "proof", "sampleBadge", "status", "out", "legend",
     "stats", "regenBtn", "copyBtn", "usage", "notes", "changesBox", "changes", "qBox", "qCount", "questions", "applyBtn",
-    "hist", "histBtn", "histCount", "histClear", "histEmpty", "histList", "histSearch", "histNone", "footText", "tplBtn", "setBtn",
+    "hist", "histBtn", "histCount", "histClear", "histEmpty", "histList", "histSearch", "histNone", "histMsg", "histExport", "histImport", "histFile", "footText", "tplBtn", "setBtn",
     "setDlg", "keyInput", "keyShow", "keyRemember", "keySave", "keyClear", "keyStatus", "modelClean", "modelBoost", "modelsHint",
     "rulesInput", "rulesApply", "keepHistory", "wipeBtn", "wipeStatus", "tplDlg", "tplBuiltin", "tplMine", "tplMineEmpty", "tplName", "tplSave", "tplStatus"]) {
     ui[id] = $(id);
@@ -464,7 +465,7 @@
   // History
   // ---------------------------------------------------------------------------
   function saveHistory(entry) {
-    history = [entry, ...history.filter((h) => h.id !== entry.id)].slice(0, 40);
+    history = [entry, ...history.filter((h) => h.id !== entry.id)].slice(0, HIST_MAX);
     saveHistoryStore();
     renderHistory();
   }
@@ -473,6 +474,8 @@
     ui.histCount.textContent = String(history.length);
     ui.histEmpty.hidden = history.length > 0;
     ui.histClear.hidden = !history.length;
+    ui.histExport.hidden = BUILD === "artifact" || !history.length;
+    ui.histImport.hidden = BUILD === "artifact";
     const q = ui.histSearch.value.trim().toLocaleLowerCase("tr");
     // The search box appears once there is enough to search; it stays while a query is typed.
     ui.histSearch.hidden = history.length < 4 && !q;
@@ -533,6 +536,40 @@
     });
   }
   ui.histSearch.addEventListener("input", () => renderHistory());
+
+  // Export / import (web build only: the claude.ai frame may block downloads). The file is plain JSON
+  // on the visitor's own disk; imported entries go through the same cleanEntry check as stored ones.
+  ui.histExport.addEventListener("click", () => {
+    const body = JSON.stringify({ format: "promtsal-history", version: 1, history }, null, 2);
+    const url = URL.createObjectURL(new Blob([body], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    const d = new Date(), p2 = (n) => String(n).padStart(2, "0");
+    a.download = "promtsal-history-" + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + ".json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    ui.histMsg.textContent = t("hist.exported", { n: history.length });
+  });
+  ui.histImport.addEventListener("click", () => ui.histFile.click());
+  ui.histFile.addEventListener("change", async () => {
+    const file = ui.histFile.files && ui.histFile.files[0];
+    ui.histFile.value = "";
+    if (!file) return;
+    let list = null;
+    if (file.size <= 5e6) {
+      try {
+        const data = JSON.parse(await file.text());
+        if (data && data.format === "promtsal-history" && Array.isArray(data.history)) list = data.history;
+      } catch (e) { /* not JSON */ }
+    }
+    if (!list) { ui.histMsg.textContent = t("hist.importBad"); return; }
+    const have = new Set(history.map((h) => h.id));
+    const added = list.map(cleanEntry).filter((h) => h && !have.has(h.id));
+    history = [...history, ...added].sort((a, b) => b.ts - a.ts).slice(0, HIST_MAX);
+    saveHistoryStore();
+    renderHistory();
+    ui.histMsg.textContent = t("hist.imported", { n: added.length });
+  });
   armConfirm(ui.histClear, "hist.clear", "hist.confirm", () => {
     history = [];
     saveHistoryStore();

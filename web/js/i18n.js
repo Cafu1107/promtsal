@@ -131,6 +131,11 @@
       "hist.searchPh": "Geçmişte ara",
       "hist.searchAria": "Geçmişte ara (girdi ve sonuç metninde)",
       "hist.none": "Bu aramayla eşleşen kayıt yok.",
+      "hist.export": "Dışa aktar",
+      "hist.import": "İçe aktar",
+      "hist.exported": "{n} kayıt dosyaya yazıldı.",
+      "hist.imported": "{n} yeni kayıt eklendi.",
+      "hist.importBad": "Bu bir Promtsal geçmiş dosyası değil.",
       "hist.delAria": "Bu kaydı sil",
 
       "dlg.close": "Kapat",
@@ -316,6 +321,11 @@
       "hist.searchPh": "Search history",
       "hist.searchAria": "Search history (input and result text)",
       "hist.none": "No entries match this search.",
+      "hist.export": "Export",
+      "hist.import": "Import",
+      "hist.exported": "{n} entries written to a file.",
+      "hist.imported": "{n} new entries added.",
+      "hist.importBad": "This is not a Promtsal history file.",
       "hist.del": "Delete",
       "hist.delAria": "Delete this entry",
 

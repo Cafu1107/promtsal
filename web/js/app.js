@@ -150,7 +150,7 @@
   for (const id of ["notice", "src", "lint", "srcCount", "srcNote", "srcNoteText", "undoBtn", "health", "healthScore", "healthBar",
     "healthList", "modeHint", "runBtn", "stopBtn", "provBtn", "estimate", "proof", "sampleBadge", "status", "out", "legend",
     "stats", "regenBtn", "copyBtn", "usage", "notes", "changesBox", "changes", "qBox", "qCount", "questions", "applyBtn",
-    "hist", "histBtn", "histCount", "histClear", "histEmpty", "histList", "footText", "tplBtn", "setBtn",
+    "hist", "histBtn", "histCount", "histClear", "histEmpty", "histList", "histSearch", "histNone", "footText", "tplBtn", "setBtn",
     "setDlg", "keyInput", "keyShow", "keyRemember", "keySave", "keyClear", "keyStatus", "modelClean", "modelBoost", "modelsHint",
     "rulesInput", "rulesApply", "keepHistory", "wipeBtn", "wipeStatus", "tplDlg", "tplBuiltin", "tplMine", "tplMineEmpty", "tplName", "tplSave", "tplStatus"]) {
     ui[id] = $(id);
@@ -473,8 +473,13 @@
     ui.histCount.textContent = String(history.length);
     ui.histEmpty.hidden = history.length > 0;
     ui.histClear.hidden = !history.length;
+    const q = ui.histSearch.value.trim().toLocaleLowerCase("tr");
+    // The search box appears once there is enough to search; it stays while a query is typed.
+    ui.histSearch.hidden = history.length < 4 && !q;
+    const shown = q ? history.filter((h) => (h.input + "\n" + h.prompt).toLocaleLowerCase("tr").includes(q)) : history;
+    ui.histNone.hidden = !(q && history.length && !shown.length);
     ui.histList.replaceChildren();
-    for (const h of history) {
+    for (const h of shown) {
       const li = el("li", "hist-item");
       li.dataset.id = h.id;
       if (state.current && state.current.id === h.id) li.classList.add("active");
@@ -527,6 +532,7 @@
       action();
     });
   }
+  ui.histSearch.addEventListener("input", () => renderHistory());
   armConfirm(ui.histClear, "hist.clear", "hist.confirm", () => {
     history = [];
     saveHistoryStore();

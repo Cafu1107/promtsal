@@ -128,6 +128,9 @@
       "hist.clear": "Tümünü sil",
       "hist.confirm": "Emin misin? Tekrar bas",
       "hist.del": "Sil",
+      "hist.searchPh": "Geçmişte ara",
+      "hist.searchAria": "Geçmişte ara (girdi ve sonuç metninde)",
+      "hist.none": "Bu aramayla eşleşen kayıt yok.",
       "hist.delAria": "Bu kaydı sil",
 
       "dlg.close": "Kapat",
@@ -310,6 +313,9 @@
       "hist.empty": "Nothing here yet. Prompts you fix will collect here.",
       "hist.clear": "Clear all",
       "hist.confirm": "Sure? Click again",
+      "hist.searchPh": "Search history",
+      "hist.searchAria": "Search history (input and result text)",
+      "hist.none": "No entries match this search.",
       "hist.del": "Delete",
       "hist.delAria": "Delete this entry",
 

@@ -283,9 +283,9 @@ ${rules}
 
   // ---------------------------------------------------------------------------
   // Tokens and cost (Gemini API, standard paid tier, text, USD per 1M tokens)
-  // Source: https://ai.google.dev/gemini-api/docs/pricing (checked 2026-10-15)
+  // Source: https://ai.google.dev/gemini-api/docs/pricing (checked 2026-12-23)
   // ---------------------------------------------------------------------------
-  const PRICES_CHECKED = "2026-10-15";
+  const PRICES_CHECKED = "2026-12-23";
   const PRICES = {
     "gemini-4-argon": [{ until: "2026-12-01", in: 2.0, out: 10.0 }, { in: 4.0, out: 20.0 }],
     "gemini-3.8-flash": [{ until: "2027-01-01", in: 0.75, out: 3.75 }, { in: 1.5, out: 7.5 }],

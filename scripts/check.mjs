@@ -112,6 +112,12 @@ check("cost uses dated prices and returns null for unknown models", () => {
   for (const m of Object.values(E.DEFAULT_MODELS)) assert.ok(E.PRICES[m], "default model has a price: " + m);
 });
 
+// A warning, not a failure: old prices should not block a deploy, but someone should look.
+{
+  const age = Math.floor((Date.now() - Date.parse(E.PRICES_CHECKED)) / 864e5);
+  if (!(age <= 90)) console.log(`  WARN  Gemini prices were last checked ${E.PRICES_CHECKED} (${age} days ago). Recheck https://ai.google.dev/gemini-api/docs/pricing`);
+}
+
 console.log("\npage security");
 const html = read("web/index.html");
 const csp = (html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || "";

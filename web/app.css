@@ -146,6 +146,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .out del { color: var(--del); background: var(--del-soft); text-decoration: line-through; text-decoration-thickness: 1.5px; border-radius: 3px; padding: 0 2px; }
 .out ins { color: var(--ins); background: var(--ins-soft); text-decoration: none; border-radius: 3px; padding: 0 2px; }
 .pil { font-family: var(--f-ui); font-weight: 600; }
+/* Screen readers do not announce <del>/<ins> by default, so the diff says where each change starts and ends.
+   The words are visually hidden; html[lang] follows the UI language. */
+.out del::before, .out del::after, .out ins::before, .out ins::after {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.out del::before { content: " [deleted: "; }
+.out ins::before { content: " [added: "; }
+.out del::after, .out ins::after { content: "] "; }
+html[lang="tr"] .out del::before { content: " [silindi: "; }
+html[lang="tr"] .out ins::before { content: " [eklendi: "; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); margin-top: -6px; }
 .legend del { color: var(--del); background: var(--del-soft); padding: 0 4px; border-radius: 3px; }
 .legend ins { color: var(--ins); background: var(--ins-soft); padding: 0 4px; border-radius: 3px; text-decoration: none; }

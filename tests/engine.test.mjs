@@ -137,3 +137,12 @@ test("video target: shot description rules, no output-format nag", () => {
   assert.ok(!E.health(text, { target: "video" }).findings.some((f) => f.type === "noformat"));
   assert.ok(E.health(text, { target: "chat" }).findings.some((f) => f.type === "noformat"));
 });
+
+test("music target: style plus tagged lyrics, keeps artist references", () => {
+  const sys = E.buildRequest({ input: "x", target: "music", mode: "clean" }).system;
+  assert.match(sys, /TARGET: MUSIC GENERATION/);
+  assert.match(sys, /\[Verse\], \[Chorus\]/);
+  assert.match(sys, /Never write new lyrics in CLEAN UP mode/);
+  assert.ok(!E.health("lo-fi hip hop beat, rainy night, soft piano, female vocals, eighty five bpm, sad but hopeful", { target: "music" })
+    .findings.some((f) => f.type === "noformat"));
+});

@@ -52,6 +52,11 @@ RULES FOR EVERY MODE
 - Describe one continuous shot unless the author describes several; then number the shots in order.
 - Include only details the author gave or that follow with certainty. In STRENGTHEN mode, if duration, aspect ratio, camera movement or style is missing and matters, ask about it with 2-4 concrete options instead of choosing yourself.
 - Keep duration, aspect ratio, resolution, parameters and exclusions at the end, verbatim.`,
+    music: `TARGET: MUSIC GENERATION (Suno, Udio)
+- Write the result as a short style description (genre, era, mood, tempo or BPM, instruments, vocal type, language of the lyrics) and, only if the author gave lyrics or asked for them, the lyrics with section tags such as [Verse], [Chorus], [Bridge].
+- Keep lyrics the author wrote verbatim except for typos. Never write new lyrics in CLEAN UP mode; in STRENGTHEN mode write them only if the author asked for lyrics.
+- If the author names a real artist as a reference, keep the name and also describe the sound in plain words, because many music tools ignore or refuse artist names.
+- In STRENGTHEN mode, if genre, mood, tempo, vocals or lyric language is missing and matters, ask about it with 2-4 concrete options instead of choosing yourself.`,
   };
 
   const LANG_RULES = {
@@ -82,7 +87,7 @@ the rewritten prompt
 <questions>: one JSON object per line. If there are no questions, leave it empty: <questions></questions>`;
 
   const MODES = ["clean", "boost"];
-  const TARGETS = ["general", "chat", "agent", "image", "video"];
+  const TARGETS = ["general", "chat", "agent", "image", "video", "music"];
   const LANGS = ["same", "tr", "en"];
 
   /**
@@ -224,7 +229,7 @@ ${rules}
     "report", "email", "file", "files"]);
 
   // Prompts for media generators describe a scene or a sound, so asking for an output format makes no sense there.
-  const MEDIA_TARGETS = new Set(["image", "video"]);
+  const MEDIA_TARGETS = new Set(["image", "video", "music"]);
   const PENALTY = { vague: [5, 25], filler: [4, 20], polite: [3, 12], repeat: [6, 18], runon: [10, 20], nopunct: [20, 20], short: [20, 20], noformat: [8, 8] };
 
   function health(text, opts) {
@@ -342,6 +347,7 @@ ${rules}
       { id: "compare", name: "Karşılaştır ve öner", target: "chat", text: "[Seçenek A] ile [Seçenek B]'yi [kullanım amacım] için karşılaştır.\nÖnemli kriterlerim: [ör. fiyat, performans]\nBütçem: [varsa]\nSonunda tek bir öneri ver. Emin olmadığın bilgiyi tahmin etme, belirsiz diye işaretle." },
       { id: "image", name: "Görsel üret", target: "image", text: "[Özne], [ne yapıyor], [nerede].\nStil: [fotoğraf / 3D / illüstrasyon]\nIşık: [ör. gün batımı, stüdyo]\nKamera: [yakın çekim / geniş açı]\nOran: [16:9 / 1:1 / 9:16]" },
       { id: "video", name: "Video üret", target: "video", text: "[Özne] [ne yapıyor], [nerede].\nKamera: [sabit / yavaşça yaklaşan / takip eden]\nSüre: [ör. 8 sn]\nOran: [16:9 / 9:16]\nStil ve ışık: [ör. sinematik, gün batımı]\nSes: [varsa]" },
+      { id: "music", name: "Şarkı üret", target: "music", text: "Tür: [ör. lo-fi hip hop]\nRuh hali: [ör. hüzünlü ama umutlu]\nTempo: [ör. 85 BPM]\nVokal: [kadın / erkek / enstrümantal]\nSözler: [varsa sözler, yoksa konu]" },
     ],
     en: [
       { id: "bug", name: "Fix a bug", target: "agent", text: "Fix this error in [project or file]:\n[error message]\n\nHow to reproduce: [steps]\nExpected: [what should happen]\nActual: [what happens]\nWhat I tried: [if anything]" },
@@ -352,6 +358,7 @@ ${rules}
       { id: "compare", name: "Compare and recommend", target: "chat", text: "Compare [option A] and [option B] for [my use case].\nCriteria that matter to me: [e.g. price, performance]\nBudget: [if any]\nEnd with one recommendation. Do not guess facts you are unsure of; mark them as uncertain." },
       { id: "image", name: "Generate an image", target: "image", text: "[Subject], [doing what], [where].\nStyle: [photo / 3D / illustration]\nLighting: [e.g. sunset, studio]\nCamera: [close-up / wide angle]\nAspect ratio: [16:9 / 1:1 / 9:16]" },
       { id: "video", name: "Generate a video", target: "video", text: "[Subject] [doing what], [where].\nCamera: [static / slow push-in / tracking]\nDuration: [e.g. 8 s]\nAspect ratio: [16:9 / 9:16]\nStyle and lighting: [e.g. cinematic, sunset]\nSound: [if any]" },
+      { id: "music", name: "Generate a song", target: "music", text: "Genre: [e.g. lo-fi hip hop]\nMood: [e.g. sad but hopeful]\nTempo: [e.g. 85 BPM]\nVocals: [female / male / instrumental]\nLyrics: [the lyrics, or what the song is about]" },
     ],
   };
 

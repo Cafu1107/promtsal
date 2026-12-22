@@ -30,9 +30,9 @@ English · [Türkçe](README.tr.md)
 | --- | --- | --- |
 | **Clean up** fixes typos, filler and repetition and adds nothing. **Strengthen** also restructures the prompt for the target AI. | Missing details come back as questions with suggested answers. Answer them and the prompt is rewritten with your answers. | A local check, with no API call, underlines filler, vague and repeated words as you type and gives a 0–100 score. |
 | 🎯 **Targets** | 🔍 **Every change visible** | 🔐 **Your key stays with you** |
-| General, chat assistants, coding agents (Claude Code, Cursor, Codex) and image generators (Midjourney, Flux, Higgsfield). | The Changes tab strikes through removed words and highlights added ones. A short list says what changed and why. | There is no server. The key goes from your browser straight to Google and is kept only for the session unless you choose to remember it. |
+| General, chat assistants, coding agents (Claude Code, Cursor, Codex), system prompts, and image, video and music generators (Midjourney, Veo, Sora, Suno and more). | The Changes tab strikes through removed words and highlights added ones. A short list says what changed and why. | There is no server. The key goes from your browser straight to Google and is kept only for the session unless you choose to remember it. |
 | 📋 **Templates and rules** | 💰 **Tokens and cost** | 🌐 **Turkish and English** |
-| Built-in templates (bug, feature, code review, summary, email, comparison, image) plus your own. Standing rules apply to every fix. | An estimate before you send, and the real token usage and cost after. | Interface in Turkish or English. Output in the original language or translated. |
+| Built-in templates (bug, feature, code review, summary, email, comparison, system prompt, image, video, song) plus your own. Standing rules apply to every fix. | An estimate before you send, and the real token usage and cost after. | Interface in Turkish or English. Output in the original language or translated. |
 
 ## Screenshots
 
@@ -45,7 +45,7 @@ English · [Türkçe](README.tr.md)
 - **No server, no tracking, no third parties.** Promtsal is a static page on GitHub Pages with self-hosted fonts. Prompts and the key go only to `generativelanguage.googleapis.com`.
 - **The key is yours.** It lives in `sessionStorage` and disappears when you close the tab. It moves to `localStorage` only if you tick **Remember on this device**. One click deletes it. Keys restricted to this website work, because Google gets the site's origin (never the path).
 - **Locked-down page.** A strict Content Security Policy allows no other network destination, no inline scripts and no `eval`. Trusted Types are enforced and nothing is rendered as HTML. The page refuses to run inside another site's frame.
-- **History is optional.** Turn off **Keep history and the draft** in Settings and nothing you type is stored.
+- **History is optional.** Turn off **Keep history and the draft** in Settings and nothing you type is stored. To move it to another browser, export it as a file from the History panel.
 - **Checked on every push.** CI runs 30 tests and security checks and scans for leaked keys before deploying. Actions are pinned to commit SHAs; CodeQL and secret scanning watch the repository.
 
 Details and how to report a problem: [SECURITY.md](SECURITY.md).

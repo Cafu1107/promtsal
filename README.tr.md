@@ -30,9 +30,9 @@
 | --- | --- | --- |
 | **Temizle** yazım hatalarını, dolgu kelimeleri ve tekrarları düzeltir, hiçbir şey eklemez. **Güçlendir** ayrıca promtu hedef yapay zekâya göre yapılandırır. | Eksik bilgiler önerilen cevaplarıyla birlikte soru olarak gelir. Cevaplarsan promt cevaplarına göre yeniden yazılır. | API çağırmayan yerel bir kontrol, yazarken dolgu, belirsiz ve tekrarlanan kelimelerin altını çizer ve 0–100 arası puan verir. |
 | 🎯 **Hedefler** | 🔍 **Her değişiklik görünür** | 🔐 **Anahtarın sende kalır** |
-| Genel, sohbet asistanları, kod ajanları (Claude Code, Cursor, Codex) ve görsel üreticiler (Midjourney, Flux, Higgsfield). | Fark sekmesi silinen kelimelerin üstünü çizer, eklenenleri vurgular. Kısa bir liste neyin neden değiştiğini söyler. | Sunucu yok. Anahtar tarayıcından doğrudan Google'a gider ve sen "hatırla" demedikçe yalnızca oturum boyunca tutulur. |
+| Genel, sohbet asistanları, kod ajanları (Claude Code, Cursor, Codex), sistem promtları ve görsel, video ve müzik üreticileri (Midjourney, Veo, Sora, Suno ve dahası). | Fark sekmesi silinen kelimelerin üstünü çizer, eklenenleri vurgular. Kısa bir liste neyin neden değiştiğini söyler. | Sunucu yok. Anahtar tarayıcından doğrudan Google'a gider ve sen "hatırla" demedikçe yalnızca oturum boyunca tutulur. |
 | 📋 **Şablonlar ve kurallar** | 💰 **Token ve maliyet** | 🌐 **Türkçe ve İngilizce** |
-| Hazır şablonlar (hata, özellik, kod inceleme, özet, e-posta, karşılaştırma, görsel) ve kendi şablonların. Kalıcı kuralların her düzeltmede uygulanır. | Göndermeden önce tahmin, gönderdikten sonra gerçek token kullanımı ve maliyet. | Arayüz Türkçe ya da İngilizce. Çıktı orijinal dilde ya da çevrilmiş. |
+| Hazır şablonlar (hata, özellik, kod inceleme, özet, e-posta, karşılaştırma, sistem promtu, görsel, video, şarkı) ve kendi şablonların. Kalıcı kuralların her düzeltmede uygulanır. | Göndermeden önce tahmin, gönderdikten sonra gerçek token kullanımı ve maliyet. | Arayüz Türkçe ya da İngilizce. Çıktı orijinal dilde ya da çevrilmiş. |
 
 ## Ekran görüntüleri
 
@@ -45,7 +45,7 @@
 - **Sunucu yok, takip yok, üçüncü taraf yok.** Promtsal fontları kendi içinde barındıran, GitHub Pages'te duran statik bir sayfa. Promtlar ve anahtar yalnızca `generativelanguage.googleapis.com` adresine gider.
 - **Anahtar senin.** `sessionStorage`'da durur ve sekmeyi kapatınca silinir. Yalnızca **Bu cihazda hatırla**'yı işaretlersen `localStorage`'a geçer. Tek tıkla silinir. Bu siteye kısıtlanmış anahtarlar çalışır, çünkü Google'a sitenin kökeni gider (sayfa yolu asla gitmez).
 - **Kilitli sayfa.** Sıkı bir Content Security Policy başka hiçbir adrese bağlantıya, satır içi scriptlere ve `eval`'e izin vermez. Trusted Types zorunludur, hiçbir şey HTML olarak basılmaz. Sayfa başka bir sitenin çerçevesi içinde çalışmayı reddeder.
-- **Geçmiş isteğe bağlı.** Ayarlar'da **Geçmişi ve taslağı sakla**'yı kapatırsan yazdığın hiçbir şey saklanmaz.
+- **Geçmiş isteğe bağlı.** Ayarlar'da **Geçmişi ve taslağı sakla**'yı kapatırsan yazdığın hiçbir şey saklanmaz. Başka bir tarayıcıya taşımak için Geçmiş panelinden dosya olarak dışa aktar.
 - **Her push'ta kontrol.** CI yayından önce 30 test ve güvenlik kontrolü çalıştırır, sızmış anahtar arar. Actions commit SHA'sıyla sabitlenmiştir. CodeQL ve secret scanning repoyu izler.
 
 Ayrıntılar ve sorun bildirme: [SECURITY.md](SECURITY.md).

@@ -57,6 +57,11 @@ RULES FOR EVERY MODE
 - Keep lyrics the author wrote verbatim except for typos. Never write new lyrics in CLEAN UP mode; in STRENGTHEN mode write them only if the author asked for lyrics.
 - If the author names a real artist as a reference, keep the name and also describe the sound in plain words, because many music tools ignore or refuse artist names.
 - In STRENGTHEN mode, if genre, mood, tempo, vocals or lyric language is missing and matters, ask about it with 2-4 concrete options instead of choosing yourself.`,
+    system: `TARGET: SYSTEM PROMPT (standing instructions for an assistant, a custom GPT, a Claude project or an agent)
+- The result is a standing instruction the AI follows in every conversation, not a one-off request. Address the AI directly ("You are…", "You…").
+- In STRENGTHEN mode, organise what the author gave under short headings: role and purpose, who it helps, what to do, what never to do, tone, answer format, and what to do when unsure. Leave out any heading the author gave nothing for.
+- Write each rule as one plain sentence that can be checked. Turn a vague wish ("be helpful") into concrete behaviour only when the text makes that behaviour certain; otherwise ask.
+- Keep tool names, product names, policies and examples verbatim.`,
   };
 
   const LANG_RULES = {
@@ -87,7 +92,7 @@ the rewritten prompt
 <questions>: one JSON object per line. If there are no questions, leave it empty: <questions></questions>`;
 
   const MODES = ["clean", "boost"];
-  const TARGETS = ["general", "chat", "agent", "image", "video", "music"];
+  const TARGETS = ["general", "chat", "agent", "image", "video", "music", "system"];
   const LANGS = ["same", "tr", "en"];
 
   /**
@@ -348,6 +353,7 @@ ${rules}
       { id: "image", name: "Görsel üret", target: "image", text: "[Özne], [ne yapıyor], [nerede].\nStil: [fotoğraf / 3D / illüstrasyon]\nIşık: [ör. gün batımı, stüdyo]\nKamera: [yakın çekim / geniş açı]\nOran: [16:9 / 1:1 / 9:16]" },
       { id: "video", name: "Video üret", target: "video", text: "[Özne] [ne yapıyor], [nerede].\nKamera: [sabit / yavaşça yaklaşan / takip eden]\nSüre: [ör. 8 sn]\nOran: [16:9 / 9:16]\nStil ve ışık: [ör. sinematik, gün batımı]\nSes: [varsa]" },
       { id: "music", name: "Şarkı üret", target: "music", text: "Tür: [ör. lo-fi hip hop]\nRuh hali: [ör. hüzünlü ama umutlu]\nTempo: [ör. 85 BPM]\nVokal: [kadın / erkek / enstrümantal]\nSözler: [varsa sözler, yoksa konu]" },
+      { id: "system", name: "Sistem promtu", target: "system", text: "Sen [rol]sün ve [kimlere] yardım ediyorsun.\nYapacakların: [maddeler]\nAsla yapmayacakların: [maddeler]\nTon: [ör. kısa ve samimi]\nCevap biçimi: [ör. en fazla 5 madde]\nEmin olmadığında: [ör. tahmin etme, sor]" },
     ],
     en: [
       { id: "bug", name: "Fix a bug", target: "agent", text: "Fix this error in [project or file]:\n[error message]\n\nHow to reproduce: [steps]\nExpected: [what should happen]\nActual: [what happens]\nWhat I tried: [if anything]" },
@@ -359,6 +365,7 @@ ${rules}
       { id: "image", name: "Generate an image", target: "image", text: "[Subject], [doing what], [where].\nStyle: [photo / 3D / illustration]\nLighting: [e.g. sunset, studio]\nCamera: [close-up / wide angle]\nAspect ratio: [16:9 / 1:1 / 9:16]" },
       { id: "video", name: "Generate a video", target: "video", text: "[Subject] [doing what], [where].\nCamera: [static / slow push-in / tracking]\nDuration: [e.g. 8 s]\nAspect ratio: [16:9 / 9:16]\nStyle and lighting: [e.g. cinematic, sunset]\nSound: [if any]" },
       { id: "music", name: "Generate a song", target: "music", text: "Genre: [e.g. lo-fi hip hop]\nMood: [e.g. sad but hopeful]\nTempo: [e.g. 85 BPM]\nVocals: [female / male / instrumental]\nLyrics: [the lyrics, or what the song is about]" },
+      { id: "system", name: "System prompt", target: "system", text: "You are [role] and you help [who].\nDo: [points]\nNever: [points]\nTone: [e.g. brief and friendly]\nAnswer format: [e.g. at most 5 bullets]\nWhen unsure: [e.g. do not guess, ask]" },
     ],
   };
 

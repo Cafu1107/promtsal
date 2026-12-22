@@ -146,3 +146,9 @@ test("music target: style plus tagged lyrics, keeps artist references", () => {
   assert.ok(!E.health("lo-fi hip hop beat, rainy night, soft piano, female vocals, eighty five bpm, sad but hopeful", { target: "music" })
     .findings.some((f) => f.type === "noformat"));
 });
+
+test("system prompt target: standing instructions, only the parts the author gave", () => {
+  const sys = E.buildRequest({ input: "x", target: "system" }).system;
+  assert.match(sys, /TARGET: SYSTEM PROMPT/);
+  assert.match(sys, /Leave out any heading the author gave nothing for/);
+});

@@ -4,6 +4,8 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 
 ## Unreleased
 
+## 1.1.0 - 2026-12-23
+
 ### Added
 - **Three new targets:** Video (Veo, Sora, Kling, Runway), Music (Suno, Udio) and System prompt (custom GPTs, Claude projects, agents). Each has its own rules and a ready template. Video and music prompts are no longer asked for an output format.
 - **History search** once there are four or more entries (Turkish-aware, matches input and result).

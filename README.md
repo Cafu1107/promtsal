@@ -4,11 +4,11 @@
 
 **Promtsal turns a messy prompt into a clear one. It cuts the filler, fixes the sentences, and asks you about missing details instead of guessing them.**
 
-[![Open Promtsal](https://img.shields.io/badge/Open_Promtsal-2450c0?style=for-the-badge&logo=googlechrome&logoColor=white)](https://cafu1107.github.io/promtsal/)
+[![Open Promtsal](https://img.shields.io/badge/Open_Promtsal-2450c0?style=for-the-badge&logo=googlechrome&logoColor=white)](https://cankaragoz11.github.io/promtsal/)
 
-[![Check and deploy](https://github.com/Cafu1107/promtsal/actions/workflows/pages.yml/badge.svg)](https://github.com/Cafu1107/promtsal/actions/workflows/pages.yml)
-[![Release](https://img.shields.io/github/v/release/Cafu1107/promtsal)](https://github.com/Cafu1107/promtsal/releases/latest)
-[![License: MIT](https://img.shields.io/github/license/Cafu1107/promtsal)](LICENSE)
+[![Check and deploy](https://github.com/cankaragoz11/promtsal/actions/workflows/pages.yml/badge.svg)](https://github.com/cankaragoz11/promtsal/actions/workflows/pages.yml)
+[![Release](https://img.shields.io/github/v/release/cankaragoz11/promtsal)](https://github.com/cankaragoz11/promtsal/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/cankaragoz11/promtsal)](LICENSE)
 ![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e?logo=javascript&logoColor=black)
 ![No server](https://img.shields.io/badge/server-none-16674a)
 
@@ -20,7 +20,7 @@ English · [Türkçe](README.tr.md)
 
 ## Quick start
 
-1. Open **[cafu1107.github.io/promtsal](https://cafu1107.github.io/promtsal/)**.
+1. Open **[cankaragoz11.github.io/promtsal](https://cankaragoz11.github.io/promtsal/)**.
 2. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and paste it in **Settings**.
 3. Paste your prompt and press **Fix it** (or <kbd>Ctrl</kbd> + <kbd>Enter</kbd>).
 
@@ -70,7 +70,7 @@ On the **free tier**, Google says it may use what you send to improve its produc
 <details>
 <summary><b>It says my key is invalid or blocked.</b></summary>
 
-Check that you copied the whole key from AI Studio. If you added a **Websites** restriction in Google Cloud Console, it must include `https://cafu1107.github.io/*`.
+Check that you copied the whole key from AI Studio. If you added a **Websites** restriction in Google Cloud Console, it must include `https://cankaragoz11.github.io/*`.
 </details>
 
 <details>
@@ -96,7 +96,7 @@ The project layout and ground rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing
 
-Bug reports and ideas are welcome in [Issues](https://github.com/Cafu1107/promtsal/issues). For code, read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Bug reports and ideas are welcome in [Issues](https://github.com/cankaragoz11/promtsal/issues). For code, read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## License
 

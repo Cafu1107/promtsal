@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Promtsal. The live site is always the latest `main`: https://cafu1107.github.io/promtsal/
+All notable changes to Promtsal. The live site is always the latest `main`: https://cankaragoz11.github.io/promtsal/
 
 ## Unreleased
 

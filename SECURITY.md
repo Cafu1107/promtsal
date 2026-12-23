@@ -7,7 +7,7 @@ Promtsal is a static site with no server of its own.
 - Your Gemini API key is sent only to `generativelanguage.googleapis.com`, straight from your browser, in the `x-goog-api-key` header. It never goes in a URL, and requests carry no cookies.
 - By default the key lives in `sessionStorage` and is gone when you close the tab. It goes to `localStorage` only if you tick **Remember on this device**. **Delete key** and **Delete all local data** in Settings remove it. Text that doesn't look like a key (spaces, line breaks, wrong length) is rejected before it is stored.
 - When the Settings dialog closes, the key is cleared from the page's input field.
-- Requests to Google send only the site's origin (`https://cafu1107.github.io/`) as `Referer`, never the page path. Google needs it to honour a key's **Websites** restriction.
+- Requests to Google send only the site's origin (`https://cankaragoz11.github.io/`) as `Referer`, never the page path. Google needs it to honour a key's **Websites** restriction.
 - Each answer is capped at 16,384 output tokens so a runaway reply can't run up a bill on a paid key.
 
 ## How the page protects itself
@@ -27,9 +27,9 @@ Promtsal is a static site with no server of its own.
 ## Recommendations for users
 
 - Create a key in [Google AI Studio](https://aistudio.google.com/apikey) just for Promtsal.
-- In Google Cloud Console, add a **Websites** restriction to the key so it only works on `https://cafu1107.github.io/*`.
+- In Google Cloud Console, add a **Websites** restriction to the key so it only works on `https://cankaragoz11.github.io/*`.
 - On the free tier, Google may use what you send to improve its products. Don't send passwords, personal data or secrets.
 
 ## Reporting a vulnerability
 
-Please report security problems privately through [GitHub's private vulnerability reporting](https://github.com/Cafu1107/promtsal/security/advisories/new) rather than a public issue. I'll reply as soon as I can.
+Please report security problems privately through [GitHub's private vulnerability reporting](https://github.com/cankaragoz11/promtsal/security/advisories/new) rather than a public issue. I'll reply as soon as I can.

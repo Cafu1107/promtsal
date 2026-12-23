@@ -4,11 +4,11 @@
 
 **Promtsal dağınık bir promtu netleştirir. Gereksiz kelimeleri atar, cümleleri toparlar ve eksik bilgiyi tahmin etmek yerine sana sorar.**
 
-[![Promtsal'ı aç](https://img.shields.io/badge/Promtsal'%C4%B1_a%C3%A7-2450c0?style=for-the-badge&logo=googlechrome&logoColor=white)](https://cafu1107.github.io/promtsal/)
+[![Promtsal'ı aç](https://img.shields.io/badge/Promtsal'%C4%B1_a%C3%A7-2450c0?style=for-the-badge&logo=googlechrome&logoColor=white)](https://cankaragoz11.github.io/promtsal/)
 
-[![Check and deploy](https://github.com/Cafu1107/promtsal/actions/workflows/pages.yml/badge.svg)](https://github.com/Cafu1107/promtsal/actions/workflows/pages.yml)
-[![Sürüm](https://img.shields.io/github/v/release/Cafu1107/promtsal)](https://github.com/Cafu1107/promtsal/releases/latest)
-[![Lisans: MIT](https://img.shields.io/github/license/Cafu1107/promtsal)](LICENSE)
+[![Check and deploy](https://github.com/cankaragoz11/promtsal/actions/workflows/pages.yml/badge.svg)](https://github.com/cankaragoz11/promtsal/actions/workflows/pages.yml)
+[![Sürüm](https://img.shields.io/github/v/release/cankaragoz11/promtsal)](https://github.com/cankaragoz11/promtsal/releases/latest)
+[![Lisans: MIT](https://img.shields.io/github/license/cankaragoz11/promtsal)](LICENSE)
 ![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e?logo=javascript&logoColor=black)
 ![Sunucu yok](https://img.shields.io/badge/sunucu-yok-16674a)
 
@@ -20,7 +20,7 @@
 
 ## Hızlı başlangıç
 
-1. **[cafu1107.github.io/promtsal](https://cafu1107.github.io/promtsal/)** adresini aç.
+1. **[cankaragoz11.github.io/promtsal](https://cankaragoz11.github.io/promtsal/)** adresini aç.
 2. [Google AI Studio](https://aistudio.google.com/apikey)'dan ücretsiz bir Gemini API anahtarı al ve **Ayarlar**'a yapıştır.
 3. Promtunu yapıştır ve **Düzelt**'e bas (ya da <kbd>Ctrl</kbd> + <kbd>Enter</kbd>).
 
@@ -70,7 +70,7 @@ Google, **ücretsiz katmanda** gönderilenleri ürünlerini geliştirmek için k
 <details>
 <summary><b>Anahtarım geçersiz ya da engelli diyor.</b></summary>
 
-Anahtarı AI Studio'dan eksiksiz kopyaladığını kontrol et. Google Cloud Console'da **Web siteleri** kısıtlaması eklediysen `https://cafu1107.github.io/*` adresini içermesi gerekir.
+Anahtarı AI Studio'dan eksiksiz kopyaladığını kontrol et. Google Cloud Console'da **Web siteleri** kısıtlaması eklediysen `https://cankaragoz11.github.io/*` adresini içermesi gerekir.
 </details>
 
 <details>
@@ -96,7 +96,7 @@ Proje yapısı ve kurallar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.
 
 ## Katkı
 
-Hata bildirimleri ve fikirler [Issues](https://github.com/Cafu1107/promtsal/issues) bölümüne. Kod katkısı için önce [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını oku.
+Hata bildirimleri ve fikirler [Issues](https://github.com/cankaragoz11/promtsal/issues) bölümüne. Kod katkısı için önce [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını oku.
 
 ## Lisans
 

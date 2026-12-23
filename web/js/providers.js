@@ -5,7 +5,7 @@
   "use strict";
   const PS = (root.PS = root.PS || {});
   const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
-  // strict-origin sends only "https://cafu1107.github.io/" (never the path) as Referer. Google needs it to
+  // strict-origin sends only "https://cankaragoz11.github.io/" (never the path) as Referer. Google needs it to
   // honour a key's "Websites" restriction; with no Referer at all such a key is rejected.
   const FETCH_OPTS = { credentials: "omit", referrerPolicy: "strict-origin", cache: "no-store" };
   // Caps the answer (thinking included on some models) so a runaway reply can't run up a paid bill.

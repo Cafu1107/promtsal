@@ -4,6 +4,11 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 
 ## Unreleased
 
+### Added
+- **Compare two versions.** After a fix, one button writes the same prompt in the other mode (Clean up or Strengthen) and shows both side by side. The one you pick goes to the history.
+- **Share a prompt as a link** (website only). The text is compressed into the part of the address after `#`, which browsers never send to a server. Opening such a link puts the prompt in the input box, with Undo, and clears it from the address bar. Links are limited to 8,000 characters.
+- **Installable.** Promtsal can be added to the home screen or desktop as an app. It has no service worker and no Android share target on purpose: the first would mean loosening Trusted Types, the second would send the shared text to the host as part of the address.
+
 ## 1.1.0 - 2026-12-23
 
 ### Added

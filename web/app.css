@@ -142,6 +142,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .status[data-tone="busy"]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pencil); animation: pulse .9s ease-in-out infinite alternate; flex: none; }
 @keyframes pulse { from { opacity: .25; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
 .out { min-height: 230px; box-sizing: border-box; padding: 14px; border-radius: 8px; background: var(--well); border: 1px solid var(--line); font: 14px/1.7 var(--f-text); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Two versions side by side; stacked where there is no room */
+.out.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; padding: 0; background: none; border: 0; white-space: normal; }
+/* The numbers, notes and questions belong to one version, so they wait until one is chosen. */
+#proof[data-view="compare"] :is(.notes, .usage, #stats, #regenBtn) { display: none; }
+.ver { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--well); }
+.ver h3 { margin: 0; font: 600 14px/1.3 var(--f-ui); }
+.ver h3 span { font-weight: 400; color: var(--muted); }
+.ver p { margin: 0; flex: 1; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ver .btn { align-self: start; }
 .out.empty { color: var(--muted); }
 .out del { color: var(--del); background: var(--del-soft); text-decoration: line-through; text-decoration-thickness: 1.5px; border-radius: 3px; padding: 0 2px; }
 .out ins { color: var(--ins); background: var(--ins-soft); text-decoration: none; border-radius: 3px; padding: 0 2px; }
@@ -160,7 +169,7 @@ html[lang="tr"] .out ins::before { content: " [eklendi: "; }
 .legend del { color: var(--del); background: var(--del-soft); padding: 0 4px; border-radius: 3px; }
 .legend ins { color: var(--ins); background: var(--ins-soft); padding: 0 4px; border-radius: 3px; text-decoration: none; }
 .out-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.out-foot .acts { margin-left: auto; display: flex; gap: 8px; }
+.out-foot .acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .usage { margin: -6px 0 0; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .notes { display: grid; gap: 18px; border-top: 1px solid var(--line); padding-top: 16px; }

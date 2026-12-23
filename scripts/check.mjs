@@ -18,7 +18,7 @@ function check(name, fn) {
 // Load the browser scripts that don't touch the DOM into one sandbox.
 const sandbox = {};
 vm.createContext(sandbox);
-for (const f of ["web/js/i18n.js", "web/js/engine.js", "web/js/providers.js"]) {
+for (const f of ["web/js/i18n.js", "web/js/engine.js", "web/js/providers.js", "web/js/share.js"]) {
   check("parses: " + f, () => vm.runInContext(read(f), sandbox, { filename: f }));
 }
 check("parses: web/js/app.js", () => new vm.Script(read("web/js/app.js"), { filename: "web/js/app.js" }));
@@ -67,6 +67,7 @@ check("CSP: nothing but our own files and the Gemini API", () => {
   assert.match(csp, /style-src 'self'(;|$)/);
   assert.match(csp, /font-src 'self'(;|$)/);
   assert.match(csp, /connect-src https:\/\/generativelanguage\.googleapis\.com(;|$)/);
+  assert.match(csp, /manifest-src 'self'(;|$)/);
   assert.match(csp, /base-uri 'none'/);
   assert.match(csp, /form-action 'none'/);
   assert.match(csp, /object-src 'none'/);
@@ -89,6 +90,17 @@ check("index.html loads no third-party files and has no inline script", () => {
   assert.match(html, /<meta name="referrer" content="no-referrer">/);
   for (const m of html.matchAll(/target="_blank"[^>]*>/g)) assert.match(m[0], /rel="noopener noreferrer"/);
 });
+check("the app manifest points to real icons of the stated size, and never puts text in a URL", () => {
+  const m = JSON.parse(read("web/manifest.webmanifest"));
+  assert.ok(m.name && m.start_url === "./" && m.display === "standalone");
+  assert.ok(["192x192", "512x512"].every((s) => m.icons.some((i) => i.sizes === s)));
+  for (const i of m.icons) {
+    const png = readFileSync(join(root, "web", i.src));
+    assert.equal(png.readUInt32BE(16) + "x" + png.readUInt32BE(20), i.sizes, i.src);
+  }
+  // A share target would send the shared text to the host as part of the address.
+  assert.ok(!("share_target" in m));
+});
 check("self-hosted fonts exist, are WOFF2 and ship with their licenses", () => {
   const css = read("web/fonts/fonts.css");
   const files = [...new Set([...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]))];
@@ -102,7 +114,7 @@ check("self-hosted fonts exist, are WOFF2 and ship with their licenses", () => {
   }
 });
 check("no innerHTML / eval in browser code", () => {
-  for (const f of ["web/js/app.js", "web/js/engine.js", "web/js/providers.js", "web/js/i18n.js"]) {
+  for (const f of ["web/js/app.js", "web/js/engine.js", "web/js/providers.js", "web/js/i18n.js", "web/js/share.js"]) {
     const src = read(f);
     assert.ok(!/\.innerHTML|\.outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function\(|setTimeout\(\s*["'`]/.test(src), f);
   }

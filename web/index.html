@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Dağınık promtları temizleyen, hedefe göre güçlendiren ve belirsiz noktaları tahmin etmek yerine soran promt düzenleyici.">
 <title>Promtsal</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#eceff3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1217" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="app.css">
 </head>
@@ -100,6 +104,7 @@
         <div class="tabs" role="tablist" data-i18n-aria="tab.aria">
           <button type="button" role="tab" data-view="prompt" aria-selected="true" data-i18n="tab.prompt"></button>
           <button type="button" role="tab" data-view="diff" aria-selected="false" data-i18n="tab.diff"></button>
+          <button id="cmpTab" type="button" role="tab" data-view="compare" aria-selected="false" hidden data-i18n="tab.compare"></button>
         </div>
       </div>
       <div id="status" class="status" aria-live="polite"></div>
@@ -113,6 +118,8 @@
         <span id="stats" class="count"></span>
         <div class="acts">
           <button id="regenBtn" class="btn ghost small" type="button" hidden data-i18n="out.regen"></button>
+          <button id="cmpBtn" class="btn ghost small" type="button" hidden></button>
+          <button id="shareBtn" class="btn ghost small" type="button" hidden data-i18n="out.share"></button>
           <button id="copyBtn" class="btn primary small" type="button" disabled data-i18n="out.copy"></button>
         </div>
       </div>
@@ -239,6 +246,7 @@
 <script src="js/i18n.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/providers.js"></script>
+<script src="js/share.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

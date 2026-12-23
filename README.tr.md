@@ -34,6 +34,8 @@
 | 📋 **Şablonlar ve kurallar** | 💰 **Token ve maliyet** | 🌐 **Türkçe ve İngilizce** |
 | Hazır şablonlar (hata, özellik, kod inceleme, özet, e-posta, karşılaştırma, sistem promtu, görsel, video, şarkı) ve kendi şablonların. Kalıcı kuralların her düzeltmede uygulanır. | Göndermeden önce tahmin, gönderdikten sonra gerçek token kullanımı ve maliyet. | Arayüz Türkçe ya da İngilizce. Çıktı orijinal dilde ya da çevrilmiş. |
 
+Ayrıca: **Karşılaştır** promtu öteki modda da yazıp iki sürümü yan yana gösterir, **Bağlantı** promtu sunucusuz paylaşır, sayfa uygulama olarak kurulabilir.
+
 ## Ekran görüntüleri
 
 | Fark görünümü | Telefon, koyu tema | Ayarlar |
@@ -45,8 +47,9 @@
 - **Sunucu yok, takip yok, üçüncü taraf yok.** Promtsal fontları kendi içinde barındıran, GitHub Pages'te duran statik bir sayfa. Promtlar ve anahtar yalnızca `generativelanguage.googleapis.com` adresine gider.
 - **Anahtar senin.** `sessionStorage`'da durur ve sekmeyi kapatınca silinir. Yalnızca **Bu cihazda hatırla**'yı işaretlersen `localStorage`'a geçer. Tek tıkla silinir. Bu siteye kısıtlanmış anahtarlar çalışır, çünkü Google'a sitenin kökeni gider (sayfa yolu asla gitmez).
 - **Kilitli sayfa.** Sıkı bir Content Security Policy başka hiçbir adrese bağlantıya, satır içi scriptlere ve `eval`'e izin vermez. Trusted Types zorunludur, hiçbir şey HTML olarak basılmaz. Sayfa başka bir sitenin çerçevesi içinde çalışmayı reddeder.
+- **Paylaşım bağlantısı sunucuya gitmez.** **Bağlantı**, promtu adresin `#` işaretinden sonraki kısmına koyar; tarayıcılar bu kısmı sunucuya göndermez. Bağlantıyı alan herkes promtu okuyabilir, metnin kendisi gibi davran.
 - **Geçmiş isteğe bağlı.** Ayarlar'da **Geçmişi ve taslağı sakla**'yı kapatırsan yazdığın hiçbir şey saklanmaz. Başka bir tarayıcıya taşımak için Geçmiş panelinden dosya olarak dışa aktar.
-- **Her push'ta kontrol.** CI yayından önce 30 test ve güvenlik kontrolü çalıştırır, sızmış anahtar arar. Actions commit SHA'sıyla sabitlenmiştir. CodeQL ve secret scanning repoyu izler.
+- **Her push'ta kontrol.** CI yayından önce testleri ve güvenlik kontrollerini çalıştırır, sızmış anahtar arar. Actions commit SHA'sıyla sabitlenmiştir. CodeQL ve secret scanning repoyu izler.
 
 Ayrıntılar ve sorun bildirme: [SECURITY.md](SECURITY.md).
 

@@ -34,6 +34,8 @@ English · [Türkçe](README.tr.md)
 | 📋 **Templates and rules** | 💰 **Tokens and cost** | 🌐 **Turkish and English** |
 | Built-in templates (bug, feature, code review, summary, email, comparison, system prompt, image, video, song) plus your own. Standing rules apply to every fix. | An estimate before you send, and the real token usage and cost after. | Interface in Turkish or English. Output in the original language or translated. |
 
+Also: **Compare** writes the prompt in the other mode and shows both versions side by side, **Link** shares a prompt without a server, and the page can be installed as an app.
+
 ## Screenshots
 
 | Changes view | Phone, dark theme | Settings |
@@ -45,8 +47,9 @@ English · [Türkçe](README.tr.md)
 - **No server, no tracking, no third parties.** Promtsal is a static page on GitHub Pages with self-hosted fonts. Prompts and the key go only to `generativelanguage.googleapis.com`.
 - **The key is yours.** It lives in `sessionStorage` and disappears when you close the tab. It moves to `localStorage` only if you tick **Remember on this device**. One click deletes it. Keys restricted to this website work, because Google gets the site's origin (never the path).
 - **Locked-down page.** A strict Content Security Policy allows no other network destination, no inline scripts and no `eval`. Trusted Types are enforced and nothing is rendered as HTML. The page refuses to run inside another site's frame.
+- **Share links stay off the server.** **Link** packs the prompt into the part of the address after `#`, which browsers do not send. Anyone who has the link can read the prompt, so treat it like the text itself.
 - **History is optional.** Turn off **Keep history and the draft** in Settings and nothing you type is stored. To move it to another browser, export it as a file from the History panel.
-- **Checked on every push.** CI runs 30 tests and security checks and scans for leaked keys before deploying. Actions are pinned to commit SHAs; CodeQL and secret scanning watch the repository.
+- **Checked on every push.** CI runs the tests and security checks and scans for leaked keys before deploying. Actions are pinned to commit SHAs; CodeQL and secret scanning watch the repository.
 
 Details and how to report a problem: [SECURITY.md](SECURITY.md).
 

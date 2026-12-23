@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   const PS = window.PS;
-  const E = PS.engine, P = PS.providers, t = PS.t;
+  const E = PS.engine, P = PS.providers, S = PS.share, t = PS.t;
   const BUILD = window.PS_BUILD === "artifact" ? "artifact" : "web";
   const MAX_CHARS = 40000;
 
@@ -100,6 +100,7 @@
     keep: store.get("keepHistory") !== false,
     view: "prompt",
     current: null,
+    alt: null, // the same input in the other mode, until one of the two is chosen; never stored
     ctl: null,
     asked: false,
     status: null,
@@ -150,7 +151,7 @@
   const ui = {};
   for (const id of ["notice", "src", "lint", "srcCount", "srcNote", "srcNoteText", "undoBtn", "health", "healthScore", "healthBar",
     "healthList", "modeHint", "runBtn", "stopBtn", "provBtn", "estimate", "proof", "sampleBadge", "status", "out", "legend",
-    "stats", "regenBtn", "copyBtn", "usage", "notes", "changesBox", "changes", "qBox", "qCount", "questions", "applyBtn",
+    "stats", "regenBtn", "cmpBtn", "cmpTab", "shareBtn", "copyBtn", "usage", "notes", "changesBox", "changes", "qBox", "qCount", "questions", "applyBtn",
     "hist", "histBtn", "histCount", "histClear", "histEmpty", "histList", "histSearch", "histNone", "histMsg", "histExport", "histImport", "histFile", "footText", "tplBtn", "setBtn",
     "setDlg", "keyInput", "keyShow", "keyRemember", "keySave", "keyClear", "keyStatus", "modelClean", "modelBoost", "modelsHint",
     "rulesInput", "rulesApply", "keepHistory", "wipeBtn", "wipeStatus", "tplDlg", "tplBuiltin", "tplMine", "tplMineEmpty", "tplName", "tplSave", "tplStatus"]) {
@@ -163,6 +164,7 @@
   const fmtInt = (n) => new Intl.NumberFormat(state.ui === "tr" ? "tr-TR" : "en-US").format(n);
   const fmtUSD = (c) => "$" + (c < 0.01 ? c.toFixed(4) : c.toFixed(3));
   const modelFor = (mode) => state.models[mode] || E.DEFAULT_MODELS[mode];
+  const otherMode = (mode) => (mode === "clean" ? "boost" : "clean");
   const currentRules = () => (state.rulesOn ? state.rules : "");
 
   function applyI18n() {
@@ -356,10 +358,23 @@
   }
   function renderView() {
     const cur = state.current;
+    if (state.view === "compare" && !(cur && state.alt)) state.view = "prompt";
+    ui.cmpTab.hidden = !(cur && state.alt);
     syncTabs();
+    // Copy and Link act on one text; while two are on screen, each has its own button instead.
+    const two = state.view === "compare";
+    ui.proof.dataset.view = state.view;
+    ui.copyBtn.hidden = two;
+    ui.shareBtn.hidden = two || !cur || BUILD !== "web" || !S.supported();
+    ui.cmpBtn.hidden = !cur || !!cur.example || !!state.alt;
     ui.legend.hidden = true;
     ui.out.className = "out";
     if (!cur) { ui.out.className = "out empty"; ui.out.textContent = t("out.empty"); return; }
+    if (two) {
+      ui.out.className = "out compare";
+      ui.out.replaceChildren(...[cur, state.alt].sort((a, b) => E.MODES.indexOf(a.mode) - E.MODES.indexOf(b.mode)).map(renderVersion));
+      return;
+    }
     if (state.view === "prompt") { ui.out.textContent = cur.prompt; return; }
     if (cur.lang !== "same") { ui.out.className = "out empty"; ui.out.textContent = t("diff.translated"); return; }
     const ops = E.diffTokens(cur.input, cur.prompt);
@@ -368,11 +383,32 @@
     ui.legend.hidden = false;
   }
 
+  function renderVersion(v) {
+    const box = el("section", "ver");
+    const h = el("h3", null, t("mode." + v.mode));
+    h.append(el("span", null, " · " + t("cmp.words", { n: fmtInt(E.words(v.prompt)) })));
+    const use = el("button", "btn ghost small", t("cmp.use"));
+    use.type = "button";
+    use.addEventListener("click", () => {
+      if (state.ctl) return;
+      state.current = v;
+      state.alt = null;
+      state.view = "prompt";
+      setStatus("");
+      saveHistory(v);
+      render();
+      ui.copyBtn.focus();
+    });
+    box.append(h, el("p", null, v.prompt), use);
+    return box;
+  }
+
   function render() {
     const cur = state.current;
     ui.sampleBadge.hidden = !(cur && cur.example);
     ui.regenBtn.hidden = !cur || !!cur.example;
     ui.copyBtn.disabled = !cur || !!state.ctl;
+    if (cur) ui.cmpBtn.textContent = t("cmp.with", { mode: t("mode." + otherMode(cur.mode)) });
     renderView();
     if (!cur) {
       ui.stats.textContent = "";
@@ -506,6 +542,7 @@
   function restore(h) {
     if (state.ctl) return;
     state.current = h;
+    state.alt = null;
     ui.src.value = h.input;
     saveDraft(h.input);
     state.mode = h.mode; state.target = h.target; state.lang = h.lang;
@@ -583,7 +620,7 @@
     ui.runBtn.disabled = on;
     ui.runBtn.textContent = t(on ? "running" : "run");
     ui.stopBtn.hidden = !on;
-    ui.regenBtn.disabled = on;
+    ui.regenBtn.disabled = ui.cmpBtn.disabled = ui.shareBtn.disabled = on;
     ui.copyBtn.disabled = on || !state.current;
     updateApply();
   }
@@ -598,7 +635,11 @@
     const key = BUILD === "web" ? keyStore.get() : "";
     if (BUILD === "web" && !P.validKey(key)) { setStatus("st.needKey", "warn"); openSettings(true); return; }
 
-    const settings = { mode: state.mode, target: state.target, lang: state.lang };
+    // The other version keeps everything the shown one was made with, except the mode.
+    const comparing = kind === "compare";
+    const settings = comparing
+      ? { mode: otherMode(cur.mode), target: cur.target, lang: cur.lang }
+      : { mode: state.mode, target: state.target, lang: state.lang };
     let answered = [], prev = "";
     const open = [];
     if (kind !== "new") answered = (cur.answered || []).slice();
@@ -612,7 +653,7 @@
     const req = E.buildRequest({ input, ...settings, uiLang: state.ui, prev, answered, open, rules: currentRules() });
     const model = BUILD === "web" ? modelFor(settings.mode) : "";
     const entry = {
-      id: kind !== "new" && !cur.example ? cur.id : newId(),
+      id: kind !== "new" && !comparing && !cur.example ? cur.id : newId(),
       ts: Date.now(), input, ...settings, prompt: "", changes: [], questions: [], answered,
       provider: BUILD === "web" ? "gemini" : "claude", model, usage: null,
     };
@@ -621,13 +662,13 @@
     state.ctl = ctl;
     ui.srcNote.hidden = true;
     setBusy(true);
-    setStatus(BUILD === "artifact" && !state.asked ? "st.asking" : "st.thinking", "busy");
+    setStatus(comparing ? "st.comparing" : BUILD === "artifact" && !state.asked ? "st.asking" : "st.thinking", "busy");
     state.asked = true;
     if (window.innerWidth <= 900) ui.proof.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 
     let streaming = false;
     const onText = (txt) => {
-      if (ctl.signal.aborted) return;
+      if (ctl.signal.aborted || comparing) return;
       const p = E.parse(txt, false);
       if (!p.prompt) return;
       if (!streaming) {
@@ -652,9 +693,15 @@
       const p = E.parse(res.text, true);
       if (!p.prompt) throw { code: "empty_completion" };
       Object.assign(entry, { prompt: p.prompt, changes: p.changes, questions: p.questions, usage: res.usage || null });
-      state.current = entry;
-      state.view = "prompt";
-      saveHistory(entry);
+      if (comparing) {
+        state.alt = entry;
+        state.view = "compare";
+      } else {
+        state.current = entry;
+        state.alt = null;
+        state.view = "prompt";
+        saveHistory(entry);
+      }
       setStatus(res.truncated ? "st.truncated" : "", res.truncated ? "warn" : "");
     } catch (e) {
       const code = e && e.code;
@@ -670,6 +717,7 @@
 
   ui.runBtn.addEventListener("click", () => run("new"));
   ui.regenBtn.addEventListener("click", () => run("regen"));
+  ui.cmpBtn.addEventListener("click", () => run("compare"));
   ui.applyBtn.addEventListener("click", () => run("refine"));
   ui.stopBtn.addEventListener("click", () => { if (state.ctl) state.ctl.abort(); });
   for (const b of document.querySelectorAll(".tabs button")) {
@@ -700,6 +748,29 @@
       }, fallback);
     } catch (e) { fallback(); }
   });
+
+  // Share as a link ------------------------------------------------------------
+  ui.shareBtn.addEventListener("click", async () => {
+    const cur = state.current;
+    if (!cur) return;
+    const hash = await S.encode(cur.prompt, cur.target);
+    if (!hash) { setStatus("st.linkLong", "warn"); return; }
+    try {
+      await navigator.clipboard.writeText(location.origin + location.pathname + hash);
+      setStatus("st.linkCopied");
+    } catch (e) { setStatus("st.linkBlocked", "warn"); }
+  });
+  /** Puts a shared prompt in the input box, where the visitor can read it before doing anything with it. */
+  async function openShared() {
+    if (BUILD !== "web" || !S.isShared(location.hash)) return;
+    const hash = location.hash;
+    // Out of the address bar, so the text does not stay in the browser's history.
+    window.history.replaceState(null, "", location.pathname + location.search);
+    const got = S.supported() ? await S.decode(hash, E.TARGETS) : null;
+    if (!got) { setStatus("st.linkBad", "warn"); return; }
+    loadText(got.prompt.slice(0, MAX_CHARS), got.target, "src.sharedLoaded");
+  }
+  window.addEventListener("hashchange", openShared);
 
   // ---------------------------------------------------------------------------
   // Dialogs
@@ -746,17 +817,21 @@
     ui.tplMine.replaceChildren(...myTemplates.map((x) => item(x, true)));
     ui.tplMineEmpty.hidden = myTemplates.length > 0;
   }
-  function useTemplate(tpl) {
+  /** Replaces the input, with an Undo next to the note that says where the text came from. */
+  function loadText(text, target, noteKey) {
     undoState = { text: ui.src.value, target: state.target };
-    ui.src.value = tpl.text;
-    if (state.target !== tpl.target) {
-      state.target = tpl.target;
+    ui.src.value = text;
+    if (state.target !== target) {
+      state.target = target;
       store.set("target", state.target);
       segSync.target();
     }
     onSrcInput();
-    ui.srcNoteText.textContent = t("src.templateLoaded");
+    ui.srcNoteText.textContent = t(noteKey);
     ui.srcNote.hidden = false;
+  }
+  function useTemplate(tpl) {
+    loadText(tpl.text, tpl.target, "src.templateLoaded");
     closeDialog(ui.tplDlg);
     ui.src.focus();
     const i = tpl.text.indexOf("["), j = tpl.text.indexOf("]", i);
@@ -920,6 +995,7 @@
     state.modelList = null;
     state.models = { ...E.DEFAULT_MODELS };
     state.current = makeExample(state.ui);
+    state.alt = null;
     ui.src.value = state.current.input;
     ui.keyInput.value = "";
     ui.rulesInput.value = "";
@@ -979,6 +1055,7 @@
     setStatus("st.example");
   }
   refreshAll();
+  openShared();
 
   if (BUILD === "artifact") {
     P.claudeSample().then((s) => { if (!s) showNotice("st.unavailable"); });

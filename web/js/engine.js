@@ -13,7 +13,7 @@ Your job is to REWRITE the prompt. Do not answer it and do not carry out the wor
 RULES FOR EVERY MODE
 1. Keep the author's intent and meaning. Never add requirements, technologies, numbers, names, constraints or goals the author did not state. Do not guess.
 2. Fix spelling, typos, spacing, punctuation and capitalization.
-3. Remove words that carry no information: filler (Turkish: "şey", "yani", "aslında", "işte", "bi", "falan"; English: "just", "basically", "actually", "kind of"), repetition, throat-clearing openers and excess politeness ("acaba rica etsem yapabilir misin", "could you possibly please"). Never remove anything that carries information.
+3. Remove words that carry no information: filler (Turkish: "şey", "yani", "aslında", "işte", "bi", "falan"; English: "just", "basically", "actually", "kind of"; German: "halt", "irgendwie", "eigentlich", "sozusagen"; Spanish: "o sea", "pues", "en plan", "básicamente"), repetition, throat-clearing openers and excess politeness ("acaba rica etsem yapabilir misin", "could you possibly please"). Never remove anything that carries information.
 4. Split long run-on sentences. Order the content logically: what is wanted first, then the details, then the expected output.
 5. Keep concrete details verbatim: names, numbers, file paths, URLs, commands, code, version numbers and quoted text. Never change the inside of code blocks.
 6. Keep references to attachments and make them clear ("the photo I sent you" → "the attached photo").
@@ -216,26 +216,88 @@ ${rules}
   const L = "(?<![\\p{L}\\p{N}_])", R = "(?![\\p{L}\\p{N}_])";
   const wordRe = (list) => new RegExp(L + "(" + list.slice().sort((x, y) => y.length - x.length).map(esc).join("|") + ")" + R, "giu");
 
+  // German and Spanish have their own lists, used only when the text is in that language: German "also"
+  // and "halt" or Spanish "pues" and "bueno" mean something else, or nothing, in the others. Turkish and
+  // English share the default list, because Turkish prompts often mix in English words.
   const LISTS = {
-    vague: ["bir şey", "bir şeyler", "birşey", "bişey", "bişi", "falan filan", "gibi bir şey", "bir şekilde", "şöyle böyle",
-      "vb.", "vs.", "vb", "biraz", "düzgün", "güzel", "uygun bir", "something", "stuff", "things", "or something",
-      "somehow", "whatever", "etc", "etc.", "nice", "good", "some kind of"],
-    filler: ["şey", "yani", "aslında", "işte", "falan", "filan", "hani", "resmen", "açıkçası", "valla", "bi",
-      "just", "basically", "actually", "literally", "kind of", "sort of", "really", "honestly", "simply"],
-    polite: ["lütfen", "rica etsem", "rica ediyorum", "acaba", "eğer mümkünse", "mümkünse", "zahmet olmazsa",
-      "yapabilir misin", "yapar mısın", "please", "pls", "plz", "could you", "can you", "would you", "if possible",
-      "i was wondering"],
+    default: {
+      vague: ["bir şey", "bir şeyler", "birşey", "bişey", "bişi", "falan filan", "gibi bir şey", "bir şekilde", "şöyle böyle",
+        "vb.", "vs.", "vb", "biraz", "düzgün", "güzel", "uygun bir", "something", "stuff", "things", "or something",
+        "somehow", "whatever", "etc", "etc.", "nice", "good", "some kind of"],
+      filler: ["şey", "yani", "aslında", "işte", "falan", "filan", "hani", "resmen", "açıkçası", "valla", "bi",
+        "just", "basically", "actually", "literally", "kind of", "sort of", "really", "honestly", "simply"],
+      polite: ["lütfen", "rica etsem", "rica ediyorum", "acaba", "eğer mümkünse", "mümkünse", "zahmet olmazsa",
+        "yapabilir misin", "yapar mısın", "please", "pls", "plz", "could you", "can you", "would you", "if possible",
+        "i was wondering"],
+    },
+    de: {
+      vague: ["irgendetwas", "irgendwas", "irgendein", "irgendeine", "irgendeinen", "irgendwelche", "irgendwo", "so was",
+        "so etwas", "sowas", "oder so", "oder so was", "oder so ähnlich", "und so", "und so weiter", "usw", "usw.", "etc",
+        "etc.", "schön", "schöne", "schönes", "schönen", "gut", "gute", "gutes", "guten", "ordentlich", "vernünftig",
+        "ein bisschen", "bisschen", "zeug", "dings", "sachen", "nice", "cool"],
+      filler: ["also", "halt", "eigentlich", "irgendwie", "sozusagen", "quasi", "eben", "naja", "na ja", "ähm",
+        "äh", "echt", "wirklich", "ehrlich gesagt", "im grunde", "im prinzip", "gewissermaßen", "glaub ich", "glaube ich",
+        "ich glaube", "ich glaub", "ja halt", "hallo", "hi", "hey"],
+      polite: ["bitte", "bitteschön", "könntest du", "kannst du", "könnten sie", "können sie", "würdest du", "würden sie",
+        "wenn möglich", "falls möglich", "wenn es geht", "wäre nett", "es wäre nett", "wäre super", "es wäre toll",
+        "ich wollte fragen", "danke", "vielen dank", "danke im voraus"],
+    },
+    es: {
+      vague: ["algo", "algo así", "o algo así", "algún tipo de", "alguna cosa", "de alguna manera", "de alguna forma",
+        "cosa", "cosas", "cosita", "cositas", "etc", "etc.", "etcétera", "y tal", "y eso", "o lo que sea", "bonito",
+        "bonita", "bueno", "buena", "buenos", "buenas", "chulo", "chula", "guay", "un poco", "un poquito", "más o menos"],
+      filler: ["pues", "o sea", "en plan", "básicamente", "realmente", "literalmente", "la verdad", "la verdad es que",
+        "digamos", "sinceramente", "simplemente", "es que", "bueno pues", "pues bueno", "a ver", "creo que", "hola", "eh"],
+      polite: ["por favor", "porfa", "porfis", "porfavor", "podrías", "puedes", "podría", "me podrías", "me puedes",
+        "si es posible", "si puede ser", "si no es molestia", "te agradecería", "me gustaría que", "quisiera que",
+        "gracias", "muchas gracias", "gracias de antemano"],
+    },
   };
-  const RE = { vague: wordRe(LISTS.vague), filler: wordRe(LISTS.filler), polite: wordRe(LISTS.polite) };
+  const RE = {};
+  for (const [lang, lists] of Object.entries(LISTS)) {
+    RE[lang] = {};
+    for (const [type, list] of Object.entries(lists)) RE[lang][type] = wordRe(list);
+  }
+
+  // Very common words that tell the four languages apart. Words two of them share are left out
+  // ("de", "en" and "mi" are everyday words in both Turkish and Spanish).
+  const COMMON = {
+    tr: "bir ve bana benim için bu şu ile da ne gibi olsun olarak var yok ama çok daha ben sen onu bunu nasıl yap hazırla",
+    en: "the a to and of i you it is are for with that my this me be should would make write want how from",
+    de: "der die das und ist sind nicht ein eine einen einem einer ich mir mich mein meine meinen für mit auf dem zu zum zur soll sollen bitte wie oder auch wenn aber von im wird mach schreib schreibe kannst",
+    es: "el los las que un una para por con y es mis me del al como pero quiero haz hazme escribe favor se su sus lo más tiene debe puedes",
+  };
+  const COMMON_OF = new Map();
+  for (const [lang, list] of Object.entries(COMMON)) for (const w of list.split(" ")) COMMON_OF.set(w, (COMMON_OF.get(w) || []).concat(lang));
+
+  // The language of a text: "tr", "en", "de", "es", or "" when there is too little to tell.
+  function detectLang(text) {
+    const hits = { tr: 0, en: 0, de: 0, es: 0 };
+    for (const w of text.toLowerCase().match(/[\p{L}]+/gu) || []) for (const lang of COMMON_OF.get(w) || []) hits[lang]++;
+    if (/[¿¡ñ]/i.test(text)) hits.es += 2;
+    if (/[äß]/i.test(text)) hits.de += 2;
+    if (/[ğışİ]/.test(text)) hits.tr += 2;
+    const [first, second] = Object.entries(hits).sort((x, y) => y[1] - x[1]);
+    return first[1] >= 2 && first[1] > second[1] ? first[0] : "";
+  }
+
   // Turkish reduplication is grammatical ("yavaş yavaş"), so it is not a repeated word.
   const REDUP = new Set(["yavaş", "ağır", "tek", "adım", "ara", "bol", "teker", "birer", "ikişer", "ayrı", "uzun", "kısa",
     "sıra", "bir", "iki", "hızlı", "yeni", "çeşit", "parça", "kat", "gün", "saat", "ince", "derin", "sık", "renk", "sabah", "akşam"]);
+  // German can put two of these side by side ("dass sie sie öffnet", "die, die" typed without the comma).
+  const DE_TWICE = new Set(["sie", "die", "der", "das"]);
   const REPEAT = /(?<![\p{L}\p{N}_])([\p{L}\p{N}]+)\s+\1(?![\p{L}\p{N}_])/giu;
   const FORMAT_WORDS = wordRe(["liste", "listele", "listesi", "tablo", "madde", "maddeler", "json", "csv", "markdown", "kelime",
     "cümle", "paragraf", "biçim", "biçiminde", "format", "formatında", "örnek", "adım", "adımlar", "başlık", "kod", "özet",
     "özetle", "plan", "planı", "planını", "rapor", "e-posta", "script", "betik", "dosya", "list", "table", "bullet", "bullets",
     "words", "sentence", "sentences", "paragraph", "example", "steps", "heading", "code", "summary", "summarize", "outline",
-    "report", "email", "file", "files"]);
+    "report", "email", "file", "files",
+    "tabelle", "stichpunkte", "stichpunkten", "wörter", "wörtern", "satz", "sätze", "sätzen", "absatz", "absätze", "beispiel",
+    "beispiele", "schritte", "schritten", "schritt", "überschrift", "überschriften", "zusammenfassung", "zusammenfassen",
+    "bericht", "e-mail", "mail", "datei", "dateien", "skript",
+    "lista", "tabla", "puntos", "viñetas", "palabras", "frase", "frases", "párrafo", "párrafos", "formato", "ejemplo",
+    "ejemplos", "pasos", "título", "títulos", "código", "resumen", "resume", "resumir", "informe", "correo", "archivo",
+    "archivos"]);
 
   // Prompts for media generators describe a scene or a sound, so asking for an output format makes no sense there.
   const MEDIA_TARGETS = new Set(["image", "video", "music"]);
@@ -247,28 +309,32 @@ ${rules}
     const total = words(src);
     if (!total) return { score: null, level: "empty", findings: [], marks: [] };
 
+    const lang = detectLang(src);
+    const re = RE[lang] || RE.default;
+    // Turkish lower case only for Turkish: elsewhere it would turn "I" into "ı".
+    const lower = (s) => (lang === "tr" ? s.toLocaleLowerCase("tr") : s.toLowerCase());
     const marks = [];
     const overlaps = (s, e) => marks.some((m) => s < m.end && e > m.start);
     const found = { vague: new Map(), filler: new Map(), polite: new Map(), repeat: new Map() };
-    const collect = (type, re) => {
-      re.lastIndex = 0;
+    const collect = (type, find) => {
+      find.lastIndex = 0;
       let m;
-      while ((m = re.exec(src))) {
+      while ((m = find.exec(src))) {
         const s = m.index, e = s + m[0].length;
         if (overlaps(s, e)) continue;
         marks.push({ start: s, end: e, type });
-        const k = m[0].toLocaleLowerCase("tr");
+        const k = lower(m[0]);
         found[type].set(k, (found[type].get(k) || 0) + 1);
       }
     };
-    collect("vague", RE.vague);
-    collect("polite", RE.polite);
-    collect("filler", RE.filler);
+    collect("vague", re.vague);
+    collect("polite", re.polite);
+    collect("filler", re.filler);
     REPEAT.lastIndex = 0;
     let rm;
     while ((rm = REPEAT.exec(src))) {
-      const w = rm[1].toLocaleLowerCase("tr");
-      if (REDUP.has(w) || /^\d+$/.test(w)) continue;
+      const w = lower(rm[1]);
+      if (REDUP.has(w) || (lang === "de" && DE_TWICE.has(w)) || /^\d+$/.test(w)) continue;
       const s = rm.index, e = s + rm[0].length;
       if (overlaps(s, e)) continue;
       marks.push({ start: s, end: e, type: "repeat" });
@@ -444,7 +510,7 @@ ${rules}
   };
 
   PS.engine = {
-    MODES, TARGETS, LANGS, buildRequest, parse, tokenize, words, fold, diffTokens, health,
+    MODES, TARGETS, LANGS, buildRequest, parse, tokenize, words, fold, diffTokens, detectLang, health,
     PRICES, PRICES_CHECKED, DEFAULT_MODELS, priceFor, cost, estimateTokens, estimateOutput, TEMPLATES, EXAMPLES,
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -177,3 +177,39 @@ test("the prompt can be translated into every interface language", () => {
   assert.match(E.buildRequest({ input: "x", lang: "de" }).system, /natural, fluent German \(translate if needed\)/);
   assert.match(E.buildRequest({ input: "x", lang: "es" }).system, /natural, fluent Spanish \(translate if needed\)/);
 });
+test("detectLang tells the four languages apart and admits when it can't", () => {
+  for (const [lang, ex] of Object.entries(E.EXAMPLES)) {
+    assert.equal(E.detectLang(ex.input), lang);
+    assert.equal(E.detectLang(ex.prompt), lang);
+  }
+  for (const [lang, list] of Object.entries(E.TEMPLATES)) for (const x of list) assert.ok(["", lang].includes(E.detectLang(x.text)), lang + " " + x.id);
+  assert.equal(E.detectLang("en iyi 10 filmi de listele, mi diye sorma"), "");
+  assert.equal(E.detectLang("Los Angeles weather app"), "");
+  assert.equal(E.detectLang(""), "");
+});
+test("health finds German filler, vague and polite words", () => {
+  const types = (s) => Object.fromEntries(E.health(s).findings.map((f) => [f.type, plain(f.words || [])]));
+  const f = types("Ich brauche halt irgendwie eine Tabelle oder so, könntest du die bitte für mich machen?");
+  assert.deepEqual(f.filler, ["halt", "irgendwie"]);
+  assert.deepEqual(f.vague, ["oder so"]);
+  assert.deepEqual(f.polite, ["könntest du", "bitte"]);
+  assert.ok(E.health(E.EXAMPLES.de.input).score < 80);
+  assert.ok(E.health(E.EXAMPLES.de.prompt).score >= 85);
+  assert.ok(!("repeat" in types("Öffne die Dateien, sodass sie sie lesen kann, und schreibe einen Bericht.")));
+});
+test("health finds Spanish filler, vague and polite words", () => {
+  const types = (s) => Object.fromEntries(E.health(s).findings.map((f) => [f.type, plain(f.words || [])]));
+  const f = types("Pues quiero una tabla con los precios o algo así, o sea, me la haces por favor.");
+  assert.deepEqual(f.filler, ["pues", "o sea"]);
+  assert.deepEqual(f.vague, ["o algo así"]);
+  assert.deepEqual(f.polite, ["por favor"]);
+  assert.ok(E.health(E.EXAMPLES.es.input).score < 80);
+  assert.ok(E.health(E.EXAMPLES.es.prompt).score >= 85);
+});
+test("German and Spanish words are left alone in English and Turkish text", () => {
+  const words = (s) => plain(E.health(s).findings).flatMap((f) => f.words || []);
+  assert.deepEqual(words("Write a script that also stops when the halt file exists, and list the files it read."), []);
+  assert.deepEqual(words("Bu dosyaları tarihe göre sırala ve bana bir liste ver, algo klasörünü atla."), []);
+  assert.deepEqual(words("I was wondering whether you list the files of this folder."), ["i was wondering"]);
+  assert.deepEqual(words("Baue eine Website, einfach und modern, als Liste von Schritten."), [], "einfach also means simple");
+});

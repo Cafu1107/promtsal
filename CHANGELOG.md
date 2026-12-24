@@ -7,9 +7,11 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 ### Added
 - **German and Spanish interface**, with templates, the first-visit example and the model's notes in the same language. The first visit picks the browser's language.
 - **German and Spanish output**: a prompt in any language can be rewritten in them.
+- **Prompt health in German and Spanish.** The check recognises the language of the text and looks for that language's own filler, vague and polite words, so German "also" is flagged but English "also" is not.
 
 ### Fixed
 - History search found nothing when the text had a capital "I" ("i want" did not match "I want").
+- Prompt health listed "I was wondering" as "ı was wondering".
 
 ## 1.2.0 - 2026-12-23
 

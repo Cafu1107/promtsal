@@ -17,6 +17,8 @@
     return n;
   };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const UI_LANGS = Object.keys(PS.UI_LANGS);
+  const navLang = PS.pickLang(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]);
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   // Clickjacking guard. GitHub Pages can't send X-Frame-Options or a frame-ancestors header, so the web
@@ -25,7 +27,7 @@
     let framed = true;
     try { framed = window.top !== window.self; } catch (e) { /* cross-origin parent: framed */ }
     if (framed) {
-      PS.lang = (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
+      PS.lang = navLang;
       const box = el("div", "wrap");
       const msg = el("p", "notice", t("frame.blocked") + " ");
       const link = el("a", null, t("frame.open"));
@@ -83,10 +85,9 @@
   // ---------------------------------------------------------------------------
   const pick = (list, v, d) => (list.includes(v) ? v : d);
   const isModelId = (v) => typeof v === "string" && /^[\w.-]{1,80}$/.test(v);
-  const navLang = (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
 
   const state = {
-    ui: pick(["tr", "en"], store.get("ui"), navLang),
+    ui: pick(UI_LANGS, store.get("ui"), navLang),
     mode: pick(E.MODES, store.get("mode"), "boost"),
     target: pick(E.TARGETS, store.get("target"), "general"),
     lang: pick(E.LANGS, store.get("lang"), "same"),
@@ -161,7 +162,7 @@
   // ---------------------------------------------------------------------------
   // Formatting and text
   // ---------------------------------------------------------------------------
-  const fmtInt = (n) => new Intl.NumberFormat(state.ui === "tr" ? "tr-TR" : "en-US").format(n);
+  const fmtInt = (n) => new Intl.NumberFormat(PS.UI_LANGS[state.ui].number).format(n);
   const fmtUSD = (c) => "$" + (c < 0.01 ? c.toFixed(4) : c.toFixed(3));
   const modelFor = (mode) => state.models[mode] || E.DEFAULT_MODELS[mode];
   const otherMode = (mode) => (mode === "clean" ? "boost" : "clean");
@@ -506,7 +507,7 @@
     renderHistory();
   }
   function renderHistory() {
-    const fmt = new Intl.DateTimeFormat(state.ui === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    const fmt = new Intl.DateTimeFormat(PS.UI_LANGS[state.ui].date, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
     ui.histCount.textContent = String(history.length);
     ui.histEmpty.hidden = history.length > 0;
     ui.histClear.hidden = !history.length;
@@ -1042,7 +1043,7 @@
   bindSeg("mode", E.MODES, () => { updateModeHint(); updateEstimate(); updateProvider(); });
   bindSeg("target", E.TARGETS, () => { updateHealth(); updateEstimate(); });
   bindSeg("lang", E.LANGS, updateEstimate);
-  bindSeg("ui", ["tr", "en"], onUiLang);
+  bindSeg("ui", UI_LANGS, onUiLang);
   applyI18n();
 
   const draft = store.get("draft");

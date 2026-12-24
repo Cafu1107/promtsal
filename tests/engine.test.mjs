@@ -130,10 +130,10 @@ test("buildRequest falls back to safe defaults for unknown options", () => {
   assert.ok(!/<preferences>/.test(r.system));
 });
 
-test("every target has rules and a label in both languages", () => {
+test("every target has rules and a label in every language", () => {
   for (const target of E.TARGETS) {
     assert.match(E.buildRequest({ input: "x", target }).system, /TARGET: /, target);
-    for (const lang of ["tr", "en"]) assert.ok(sandbox.PS.STRINGS[lang]["target." + target], lang + " target." + target);
+    for (const lang of Object.keys(sandbox.PS.UI_LANGS)) assert.ok(sandbox.PS.STRINGS[lang]["target." + target], lang + " target." + target);
   }
 });
 test("video target: shot description rules, no output-format nag", () => {
@@ -156,4 +156,12 @@ test("system prompt target: standing instructions, only the parts the author gav
   const sys = E.buildRequest({ input: "x", target: "system" }).system;
   assert.match(sys, /TARGET: SYSTEM PROMPT/);
   assert.match(sys, /Leave out any heading the author gave nothing for/);
+});
+test("the interface starts in the first browser language it has, else in English", () => {
+  const pick = sandbox.PS.pickLang;
+  assert.equal(pick(["tr-TR", "en-US"]), "tr");
+  assert.equal(pick(["fr-FR", "TR"]), "tr");
+  assert.equal(pick(["fr-FR"]), "en");
+  assert.equal(pick([undefined]), "en");
+  assert.equal(pick(["constructor"]), "en");
 });

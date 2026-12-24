@@ -1,4 +1,5 @@
-// Promtsal interface strings. Both languages must have the same keys (scripts/check.mjs enforces it).
+// Promtsal interface strings. Every language must have the same keys and placeholders (scripts/check.mjs enforces it).
+// To add a language: a table in PS.STRINGS, a row in PS.UI_LANGS, a button in index.html, and templates and an example in engine.js.
 // {name} placeholders are filled by PS.t(key, { name }).
 (function (root) {
   "use strict";
@@ -408,6 +409,20 @@
       "foot.claude": "Promtsal uses Claude through your claude.ai account. It asks for permission on the first fix.",
       "foot.source": "Source code",
     },
+  };
+
+  // Interface languages, with the locales used for numbers and dates.
+  PS.UI_LANGS = {
+    tr: { number: "tr-TR", date: "tr-TR" },
+    en: { number: "en-US", date: "en-GB" },
+  };
+  // The first of the browser's languages that the interface has; English if there is none.
+  PS.pickLang = function (tags) {
+    for (const tag of tags || []) {
+      const code = String(tag).toLowerCase().split("-")[0];
+      if (Object.keys(PS.UI_LANGS).includes(code)) return code;
+    }
+    return "en";
   };
 
   PS.lang = "tr";

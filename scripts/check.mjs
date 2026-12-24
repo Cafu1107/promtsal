@@ -27,14 +27,31 @@ const plain = (x) => JSON.parse(JSON.stringify(x)); // values from the vm realm 
 const E = PS.engine;
 
 console.log("\ni18n");
-check("tr and en have the same keys", () => {
-  const tr = Object.keys(PS.STRINGS.tr).sort(), en = Object.keys(PS.STRINGS.en).sort();
-  const missingEn = tr.filter((k) => !en.includes(k)), missingTr = en.filter((k) => !tr.includes(k));
-  assert.deepEqual({ missingEn, missingTr }, { missingEn: [], missingTr: [] });
+const langs = Object.keys(PS.UI_LANGS);
+const buttons = (key) => {
+  const group = read("web/index.html").match(new RegExp(`data-key="${key}"[^>]*>([\\s\\S]*?)</div>`))[1];
+  return [...group.matchAll(/data-v="([^"]+)"/g)].map((m) => m[1]);
+};
+check("the language list, the string tables, the examples and the buttons agree", () => {
+  assert.deepEqual(Object.keys(PS.STRINGS), langs);
+  assert.deepEqual(Object.keys(E.TEMPLATES), langs);
+  assert.deepEqual(Object.keys(E.EXAMPLES), langs);
+  assert.deepEqual(buttons("ui"), langs);
+  assert.deepEqual(buttons("lang"), plain(E.LANGS));
 });
-check("no empty strings", () => {
-  for (const lang of ["tr", "en"]) for (const [k, v] of Object.entries(PS.STRINGS[lang])) assert.ok(v.trim(), lang + ": " + k);
-});
+for (const lang of langs) {
+  check(lang + ": same keys and {placeholders} as en, nothing empty", () => {
+    const own = PS.STRINGS[lang], ref = PS.STRINGS.en;
+    const marks = (s) => [...s.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort().join(" ");
+    const problems = {
+      missing: Object.keys(ref).filter((k) => !(k in own)),
+      extra: Object.keys(own).filter((k) => !(k in ref)),
+      empty: Object.keys(own).filter((k) => !own[k].trim()),
+      placeholders: Object.keys(own).filter((k) => k in ref && marks(own[k]) !== marks(ref[k])),
+    };
+    assert.deepEqual(problems, { missing: [], extra: [], empty: [], placeholders: [] });
+  });
+}
 check("every data-i18n key in index.html exists", () => {
   const html = read("web/index.html");
   const keys = [...html.matchAll(/data-i18n(?:-ph|-aria)?="([^"]+)"/g)].map((m) => m[1]);
@@ -47,9 +64,10 @@ check("every t(\"…\") key in app.js exists", () => {
   const missing = [...new Set(keys)].filter((k) => !(k in PS.STRINGS.tr));
   assert.deepEqual(missing, []);
 });
-check("templates exist in both languages with the same ids", () => {
-  assert.deepEqual(E.TEMPLATES.tr.map((x) => x.id), E.TEMPLATES.en.map((x) => x.id));
-  for (const x of [...E.TEMPLATES.tr, ...E.TEMPLATES.en]) assert.ok(E.TARGETS.includes(x.target), x.id);
+check("templates have the same ids, targets and number of blanks in every language", () => {
+  const shape = (list) => plain(list.map((x) => [x.id, x.target, (x.text.match(/\[[^\]]+\]/g) || []).length]));
+  for (const lang of langs) assert.deepEqual(shape(E.TEMPLATES[lang]), shape(E.TEMPLATES.en), lang);
+  for (const x of E.TEMPLATES.en) assert.ok(E.TARGETS.includes(x.target), x.id);
 });
 
 // A warning, not a failure: old prices should not block a deploy, but someone should look.

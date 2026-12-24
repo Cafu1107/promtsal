@@ -12,6 +12,7 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 ### Fixed
 - History search found nothing when the text had a capital "I" ("i want" did not match "I want").
 - Prompt health listed "I was wondering" as "ı was wondering".
+- The prompt health bar no longer sticks out of its box on narrow phones.
 
 ## 1.2.0 - 2026-12-23
 

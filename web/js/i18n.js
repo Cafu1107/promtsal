@@ -474,7 +474,7 @@
 
       "est.tokens": "≈ {in} Token Eingabe · ≈ {out} Ausgabe",
       "est.cost": "etwa {cost} + Denk-Token",
-      "est.free": "0 $ im kostenlosen Kontingent",
+      "est.free": "$0 im kostenlosen Kontingent",
       "est.unknownPrice": "Preis dieses Modells unbekannt",
       "est.claude": "nutzt deinen claude.ai-Tarif",
 
@@ -678,7 +678,7 @@
 
       "est.tokens": "≈ {in} tokens de entrada · ≈ {out} de salida",
       "est.cost": "unos {cost} + tokens de razonamiento",
-      "est.free": "0 $ en el nivel gratuito",
+      "est.free": "$0 en el nivel gratuito",
       "est.unknownPrice": "precio desconocido para este modelo",
       "est.claude": "usa tu plan de claude.ai",
 

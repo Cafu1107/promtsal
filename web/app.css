@@ -86,8 +86,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .linkbtn { background: none; border: 0; padding: 0; color: var(--pencil); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
 /* health */
-.health { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; }
-.health-head { display: flex; align-items: center; gap: 10px; }
+.health { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.health-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .health-score { font: 600 13.5px/1 var(--f-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .health-head .label { white-space: nowrap; }
 .health-score[data-level="good"] { color: var(--ins); }

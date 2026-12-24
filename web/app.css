@@ -192,7 +192,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .qbox .btn { justify-self: start; }
 
 /* history */
-.hist { margin-top: 24px; }
+.hist { margin-top: 24px; outline: none; }
 .hist-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
 .hist-head h2 { font: 600 20px/1.2 var(--f-display); margin: 0; }
 .hist-head .note { color: var(--muted); font-size: 13px; flex: 1 1 200px; }

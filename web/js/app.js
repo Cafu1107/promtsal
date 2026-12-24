@@ -559,13 +559,21 @@
       del.type = "button";
       del.setAttribute("aria-label", t("hist.delAria"));
       del.addEventListener("click", () => {
+        const i = [...ui.histList.children].indexOf(li);
         history = history.filter((x) => x !== h);
         saveHistoryStore();
         renderHistory();
+        focusNext(ui.histList, ".hist-del", i, ui.hist);
       });
       li.append(open, del);
       ui.histList.append(li);
     }
+  }
+  /** After a delete button disappears with its row, moves on to the next one, or to `end` if none is left. */
+  function focusNext(list, selector, i, end) {
+    const left = list.querySelectorAll(selector);
+    (left[Math.min(i, left.length - 1)] || end).focus();
+    announce(t("sr.deleted"));
   }
   function restore(h) {
     if (state.ctl) return;
@@ -578,12 +586,14 @@
     state.view = "prompt";
     setStatus("");
     refreshAll();
+    ui.out.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   }
   ui.histBtn.addEventListener("click", () => {
     const opening = ui.hist.hidden;
     ui.hist.hidden = !opening;
     ui.histBtn.setAttribute("aria-expanded", String(opening));
+    if (opening) ui.hist.focus({ preventScroll: true });
     if (opening) ui.hist.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
   function armConfirm(btn, labelKey, confirmKey, action) {
@@ -640,6 +650,8 @@
     history = [];
     saveHistoryStore();
     renderHistory();
+    ui.hist.focus();
+    announce(t("sr.deleted"));
   });
 
   // ---------------------------------------------------------------------------
@@ -690,12 +702,17 @@
     const ctl = new AbortController();
     state.ctl = ctl;
     ui.srcNote.hidden = true;
+    // The pressed button is about to be switched off, which would drop the keyboard focus. Stop takes it
+    // until the result does. Someone still in the input box is left there.
+    const pressed = document.activeElement;
+    const moveFocus = pressed !== ui.src;
     setBusy(true);
+    if (moveFocus) ui.stopBtn.focus({ preventScroll: true });
     setStatus(comparing ? "st.comparing" : BUILD === "artifact" && !state.asked ? "st.asking" : "st.thinking", "busy");
     state.asked = true;
     if (window.innerWidth <= 900) ui.proof.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 
-    let streaming = false;
+    let streaming = false, done = false;
     const onText = (txt) => {
       if (ctl.signal.aborted || comparing) return;
       const p = E.parse(txt, false);
@@ -732,6 +749,7 @@
         saveHistory(entry);
       }
       setStatus(res.truncated ? "st.truncated" : "", res.truncated ? "warn" : "");
+      done = true;
       const asks = entry.questions.length;
       if (!res.truncated) announce(comparing ? t("sr.compared") : asks ? t("sr.readyAsks", { n: asks }) : t("sr.ready"));
     } catch (e) {
@@ -740,9 +758,11 @@
       else setStatus(errKey(code), "error", { msg: String((e && e.message) || "").slice(0, 200) });
     } finally {
       state.ctl = null;
+      const waiting = document.activeElement === ui.stopBtn;
       setBusy(false);
       render();
       updateProvider();
+      if (waiting) (done || !pressed.isConnected || pressed.disabled ? ui.out : pressed).focus({ preventScroll: true });
     }
   }
 
@@ -839,9 +859,11 @@
         const del = el("button", "tpl-del", t("tpl.del"));
         del.type = "button";
         del.addEventListener("click", () => {
+          const i = [...ui.tplMine.children].indexOf(li);
           myTemplates = myTemplates.filter((x) => x.id !== tpl.id);
           store.set("templates", myTemplates);
           renderTemplates();
+          focusNext(ui.tplMine, ".tpl-del", i, ui.tplName);
         });
         li.append(del);
       }

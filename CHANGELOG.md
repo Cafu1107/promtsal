@@ -7,6 +7,7 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 ### Accessibility
 - **Keyboard:** each group of options and the result tabs are one Tab stop; the arrow keys, Home and End move inside them.
 - **Screen readers** are told when the result is ready and how many questions it has, when text was copied, and when a delete button wants a second press.
+- **Keyboard focus is no longer lost** after fixing a prompt, deleting an entry or template, or opening one from the history.
 - The Changes tab names removed and added words in German and Spanish too; it said "deleted" and "added" in English.
 
 ## 1.3.0 - 2026-12-24

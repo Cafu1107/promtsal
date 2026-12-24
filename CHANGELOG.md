@@ -4,6 +4,9 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 
 ## Unreleased
 
+### Fixed
+- History search found nothing when the text had a capital "I" ("i want" did not match "I want").
+
 ## 1.2.0 - 2026-12-23
 
 ### Added

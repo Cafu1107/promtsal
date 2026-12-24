@@ -512,10 +512,10 @@
     ui.histClear.hidden = !history.length;
     ui.histExport.hidden = BUILD === "artifact" || !history.length;
     ui.histImport.hidden = BUILD === "artifact";
-    const q = ui.histSearch.value.trim().toLocaleLowerCase("tr");
+    const q = E.fold(ui.histSearch.value.trim());
     // The search box appears once there is enough to search; it stays while a query is typed.
     ui.histSearch.hidden = history.length < 4 && !q;
-    const shown = q ? history.filter((h) => (h.input + "\n" + h.prompt).toLocaleLowerCase("tr").includes(q)) : history;
+    const shown = q ? history.filter((h) => E.fold(h.input + "\n" + h.prompt).includes(q)) : history;
     ui.histNone.hidden = !(q && history.length && !shown.length);
     ui.histList.replaceChildren();
     for (const h of shown) {

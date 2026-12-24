@@ -181,6 +181,9 @@ ${rules}
   // ---------------------------------------------------------------------------
   const tokenize = (s) => s.replace(/\r\n?/g, "\n").replace(/[ \t]+\n/g, "\n").match(/\n+|[^\s]+/g) || [];
   const words = (s) => (s.match(/[^\s]+/g) || []).length;
+  // For searching: ignores case, and treats I, İ, ı and i as one letter, so "istanbul" finds "İstanbul"
+  // and "i want" finds "I want" whatever language the text is in.
+  const fold = (s) => s.toLocaleLowerCase("tr").replace(/ı/g, "i");
 
   function diffTokens(a, b) {
     const A = tokenize(a), B = tokenize(b);
@@ -394,7 +397,7 @@ ${rules}
   };
 
   PS.engine = {
-    MODES, TARGETS, LANGS, buildRequest, parse, tokenize, words, diffTokens, health,
+    MODES, TARGETS, LANGS, buildRequest, parse, tokenize, words, fold, diffTokens, health,
     PRICES, PRICES_CHECKED, DEFAULT_MODELS, priceFor, cost, estimateTokens, estimateOutput, TEMPLATES, EXAMPLES,
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -46,6 +46,11 @@ test("diffTokens marks removed and added words", () => {
   const ops = E.diffTokens("bana sana yap", "bana yap şunu");
   assert.deepEqual(plain(ops), [["=", "bana"], ["-", "sana"], ["=", "yap"], ["+", "şunu"]]);
 });
+test("search ignores case for both Turkish and English i", () => {
+  assert.ok(E.fold("I want a script").includes(E.fold("i want")));
+  assert.ok(E.fold("İstanbul gezisi").includes(E.fold("istanbul")));
+  assert.ok(E.fold("ISPARTA").includes(E.fold("ısparta")));
+});
 test("health flags the messy example", () => {
   const h = E.health(E.EXAMPLES.tr.input + " şey yani falan bir şey");
   assert.ok(h.score < 80, "score " + h.score);

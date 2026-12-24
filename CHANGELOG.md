@@ -4,6 +4,9 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 
 ## Unreleased
 
+### Accessibility
+- **Keyboard:** each group of options and the result tabs are one Tab stop; the arrow keys, Home and End move inside them.
+
 ## 1.3.0 - 2026-12-24
 
 ### Added

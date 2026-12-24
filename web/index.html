@@ -106,13 +106,13 @@
         <span id="outLabel" class="label" data-i18n="out.label"></span>
         <span id="sampleBadge" class="badge" hidden data-i18n="out.example"></span>
         <div class="tabs" role="tablist" data-i18n-aria="tab.aria">
-          <button type="button" role="tab" data-view="prompt" aria-selected="true" data-i18n="tab.prompt"></button>
-          <button type="button" role="tab" data-view="diff" aria-selected="false" data-i18n="tab.diff"></button>
-          <button id="cmpTab" type="button" role="tab" data-view="compare" aria-selected="false" hidden data-i18n="tab.compare"></button>
+          <button id="promptTab" type="button" role="tab" aria-controls="out" data-view="prompt" aria-selected="true" data-i18n="tab.prompt"></button>
+          <button id="diffTab" type="button" role="tab" aria-controls="out" data-view="diff" aria-selected="false" data-i18n="tab.diff"></button>
+          <button id="cmpTab" type="button" role="tab" aria-controls="out" data-view="compare" aria-selected="false" hidden data-i18n="tab.compare"></button>
         </div>
       </div>
       <div id="status" class="status" aria-live="polite"></div>
-      <div id="out" class="out empty" tabindex="0" data-i18n-aria="out.aria"></div>
+      <div id="out" class="out empty" role="tabpanel" tabindex="0" aria-labelledby="promptTab"></div>
       <div id="legend" class="legend" hidden>
         <span><del data-i18n="legend.del"></del></span>
         <span><ins data-i18n="legend.ins"></ins></span>

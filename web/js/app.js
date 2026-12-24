@@ -210,11 +210,28 @@
   // ---------------------------------------------------------------------------
   // Segmented controls
   // ---------------------------------------------------------------------------
+  /** One Tab stop per group; the arrow keys, Home and End move inside it and choose, as screen readers expect. */
+  function arrowKeys(group, attr) {
+    group.addEventListener("keydown", (e) => {
+      const list = [...group.querySelectorAll("button")].filter((b) => !b.hidden);
+      const i = list.indexOf(document.activeElement);
+      if (i < 0 || e.ctrlKey || e.altKey || e.metaKey) return;
+      const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: list.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const b = list[(to + list.length) % list.length];
+      b.click();
+      // The click is ignored while a prompt is being written; then the focus stays where it was too.
+      if (b.getAttribute(attr) === "true") b.focus();
+    });
+  }
+  const setChosen = (b, attr, on) => { b.setAttribute(attr, String(on)); b.tabIndex = on ? 0 : -1; };
+
   const segSync = {};
   function bindSeg(key, list, onChange) {
     const group = document.querySelector('.seg[data-key="' + key + '"]');
     const sync = () => {
-      for (const b of group.querySelectorAll("button")) b.setAttribute("aria-checked", String(b.dataset.v === state[key]));
+      for (const b of group.querySelectorAll("button")) setChosen(b, "aria-checked", b.dataset.v === state[key]);
     };
     group.addEventListener("click", (e) => {
       const b = e.target.closest("button");
@@ -224,6 +241,7 @@
       sync();
       if (onChange) onChange();
     });
+    arrowKeys(group, "aria-checked");
     segSync[key] = sync;
     sync();
   }
@@ -355,7 +373,10 @@
   }
 
   function syncTabs() {
-    for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.view === state.view));
+    for (const b of document.querySelectorAll(".tabs button")) {
+      setChosen(b, "aria-selected", b.dataset.view === state.view);
+      if (b.dataset.view === state.view) ui.out.setAttribute("aria-labelledby", b.id);
+    }
   }
   function renderView() {
     const cur = state.current;
@@ -728,6 +749,8 @@
       renderView();
     });
   }
+
+  arrowKeys(document.querySelector(".tabs"), "aria-selected");
 
   ui.copyBtn.addEventListener("click", () => {
     const text = state.current && state.current.prompt;

@@ -5,7 +5,7 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 ## Unreleased
 
 ### Added
-- **German interface**, with templates, the first-visit example and the model's notes in German.
+- **German and Spanish interface**, with templates, the first-visit example and the model's notes in the same language. The first visit picks the browser's language.
 
 ### Fixed
 - History search found nothing when the text had a capital "I" ("i want" did not match "I want").

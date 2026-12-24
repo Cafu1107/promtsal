@@ -166,7 +166,7 @@ test("the interface starts in the first browser language it has, else in English
   assert.equal(pick(["constructor"]), "en");
 });
 test("the model writes its notes in the interface language", () => {
-  const names = { tr: "Turkish", en: "English", de: "German" };
+  const names = { tr: "Turkish", en: "English", de: "German", es: "Spanish" };
   assert.deepEqual(Object.keys(names), Object.keys(sandbox.PS.UI_LANGS));
   for (const [uiLang, name] of Object.entries(names)) {
     assert.ok(E.buildRequest({ input: "x", uiLang }).system.endsWith(`Write <changes> and <questions> in ${name}.`), uiLang);

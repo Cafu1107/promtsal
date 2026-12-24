@@ -95,7 +95,7 @@ the rewritten prompt
   const TARGETS = ["general", "chat", "agent", "image", "video", "music", "system"];
   const LANGS = ["same", "tr", "en"];
   // Names used in the instructions, by language code.
-  const LANG_NAMES = { tr: "Turkish", en: "English", de: "German" };
+  const LANG_NAMES = { tr: "Turkish", en: "English", de: "German", es: "Spanish" };
 
   /**
    * Builds the request as a system part (rules) and a user part (the text to edit).
@@ -384,6 +384,18 @@ ${rules}
       { id: "music", name: "Song erzeugen", target: "music", text: "Genre: [z. B. Lo-Fi-Hip-Hop]\nStimmung: [z. B. traurig, aber hoffnungsvoll]\nTempo: [z. B. 85 BPM]\nGesang: [weiblich / männlich / instrumental]\nText: [der Songtext oder worum es geht]" },
       { id: "system", name: "System-Prompt", target: "system", text: "Du bist [Rolle] und hilfst [wem].\nDas tust du: [Punkte]\nDas tust du nie: [Punkte]\nTon: [z. B. knapp und freundlich]\nAntwortformat: [z. B. höchstens 5 Stichpunkte]\nBei Unsicherheit: [z. B. nicht raten, nachfragen]" },
     ],
+    es: [
+      { id: "bug", name: "Corregir un error", target: "agent", text: "Corrige este error en [proyecto o archivo]:\n[mensaje de error]\n\nCómo reproducirlo: [pasos]\nEsperado: [qué debería pasar]\nReal: [qué pasa]\nLo que ya he probado: [si hay algo]" },
+      { id: "feature", name: "Nueva función", target: "agent", text: "Añade una nueva función a [proyecto]: [función].\nObjetivo: [por qué hace falta]\nNo tocar: [si hay algo]\nEstará terminado cuando: [criterios de aceptación]" },
+      { id: "review", name: "Revisar código", target: "agent", text: "Revisa el código de [archivo o PR].\nEnfoque: [errores / rendimiento / legibilidad]\nEnumera los hallazgos por gravedad, cada uno con archivo:línea y una solución propuesta." },
+      { id: "summary", name: "Resumir", target: "chat", text: "Resume el texto siguiente para [público].\nLongitud: [p. ej. 5 puntos]\nEnfoque: [qué es lo importante]\n\nTexto:\n[texto]" },
+      { id: "email", name: "Escribir un correo", target: "chat", text: "Escribe un correo a [destinatario].\nObjetivo: [qué quiero]\nTono: [formal / cercano]\nDebe incluir: [puntos]\nLongitud: [corto / medio]" },
+      { id: "compare", name: "Comparar y recomendar", target: "chat", text: "Compara [opción A] y [opción B] para [mi caso de uso].\nCriterios que me importan: [p. ej. precio, rendimiento]\nPresupuesto: [si lo hay]\nTermina con una sola recomendación. No adivines los datos de los que no estés seguro: márcalos como dudosos." },
+      { id: "image", name: "Generar una imagen", target: "image", text: "[Sujeto], [qué hace], [dónde].\nEstilo: [foto / 3D / ilustración]\nLuz: [p. ej. atardecer, estudio]\nCámara: [primer plano / gran angular]\nRelación de aspecto: [16:9 / 1:1 / 9:16]" },
+      { id: "video", name: "Generar un vídeo", target: "video", text: "[Sujeto] [qué hace], [dónde].\nCámara: [fija / acercamiento lento / seguimiento]\nDuración: [p. ej. 8 s]\nRelación de aspecto: [16:9 / 9:16]\nEstilo y luz: [p. ej. cinematográfico, atardecer]\nSonido: [si lo hay]" },
+      { id: "music", name: "Generar una canción", target: "music", text: "Género: [p. ej. lo-fi hip hop]\nÁnimo: [p. ej. triste pero esperanzador]\nTempo: [p. ej. 85 BPM]\nVoz: [femenina / masculina / instrumental]\nLetra: [la letra, o de qué trata la canción]" },
+      { id: "system", name: "Prompt de sistema", target: "system", text: "Eres [rol] y ayudas a [quién].\nQué haces: [puntos]\nQué no haces nunca: [puntos]\nTono: [p. ej. breve y cercano]\nFormato de respuesta: [p. ej. 5 puntos como máximo]\nSi no estás seguro: [p. ej. no adivines, pregunta]" },
+    ],
   };
 
   const EXAMPLES = {
@@ -417,6 +429,17 @@ ${rules}
         { q: "In welcher Sprache soll das Skript geschrieben sein?", options: ["PowerShell", "Python", "Batch"], answer: "" },
         { q: "Wie sollen die neuen Dateinamen aussehen?", options: ["2026-10-15_14-30-05.jpg", "20261015_143005.jpg"], answer: "" },
         { q: "Was soll mit Fotos ohne Aufnahmedatum passieren?", options: ["Überspringen", "Änderungsdatum der Datei verwenden"], answer: "" },
+      ],
+    },
+    es: {
+      input: "hola pues quiero que me hagas o sea un script que renombre todas las fotos de mi carpeta por la fecha en que se hiceron o algo así, creo que tiene que funcionar en windows y no rompas nada porfa",
+      mode: "boost", target: "general", lang: "same",
+      prompt: "Escribe un script que renombre todas las fotos de una carpeta según la fecha en que se hicieron.\n\n- Debe funcionar en Windows.\n- Solo debe renombrar los archivos: no cambies su contenido ni borres nada.",
+      changes: ["Muletillas eliminadas: «pues», «o sea», «o algo así», «porfa».", "Errata corregida: «hiceron».", "«No rompas nada» se ha convertido en una condición concreta."],
+      questions: [
+        { q: "¿En qué lenguaje debe estar el script?", options: ["PowerShell", "Python", "Batch"], answer: "" },
+        { q: "¿Qué formato deben tener los nuevos nombres?", options: ["2026-10-15_14-30-05.jpg", "20261015_143005.jpg"], answer: "" },
+        { q: "¿Qué hacer con las fotos sin fecha de captura?", options: ["Omitirlas", "Usar la fecha de modificación del archivo"], answer: "" },
       ],
     },
   };

@@ -45,7 +45,7 @@
       </div>
       <div class="editor">
         <div id="lint" class="lint" aria-hidden="true"></div>
-        <textarea id="src" spellcheck="false" data-i18n-ph="src.placeholder"></textarea>
+        <textarea id="src" spellcheck="false" aria-describedby="healthScore healthList" data-i18n-ph="src.placeholder"></textarea>
       </div>
       <div id="srcNote" class="src-note" hidden>
         <span id="srcNoteText"></span>
@@ -183,8 +183,8 @@
         <input id="keyInput" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="AIza…">
         <button id="keyShow" class="btn ghost small" type="button" data-i18n="key.show"></button>
       </div>
-      <label class="check"><input id="keyRemember" type="checkbox"> <span data-i18n="key.remember"></span></label>
-      <p class="muted small" data-i18n="key.rememberHint"></p>
+      <label class="check"><input id="keyRemember" type="checkbox" aria-describedby="keyRememberHint"> <span data-i18n="key.remember"></span></label>
+      <p id="keyRememberHint" class="muted small" data-i18n="key.rememberHint"></p>
       <div class="row">
         <button id="keySave" class="btn primary small" type="button" data-i18n="key.save"></button>
         <button id="keyClear" class="btn ghost small" type="button" data-i18n="key.clear"></button>
@@ -206,16 +206,16 @@
       <p class="muted" data-i18n="claude.body"></p>
     </section>
     <section class="set-sec">
-      <h3 data-i18n="rules.title"></h3>
-      <p class="muted" data-i18n="rules.body"></p>
-      <textarea id="rulesInput" rows="4" maxlength="2000" data-i18n-ph="rules.placeholder"></textarea>
+      <h3 id="rulesTitle" data-i18n="rules.title"></h3>
+      <p id="rulesBody" class="muted" data-i18n="rules.body"></p>
+      <textarea id="rulesInput" aria-labelledby="rulesTitle" aria-describedby="rulesBody" rows="4" maxlength="2000" data-i18n-ph="rules.placeholder"></textarea>
       <label class="check"><input id="rulesApply" type="checkbox"> <span data-i18n="rules.apply"></span></label>
     </section>
     <section class="set-sec">
       <h3 data-i18n="data.title"></h3>
       <p class="muted" data-i18n="data.body"></p>
-      <label class="check"><input id="keepHistory" type="checkbox"> <span data-i18n="data.keep"></span></label>
-      <p class="muted small" data-i18n="data.keepHint"></p>
+      <label class="check"><input id="keepHistory" type="checkbox" aria-describedby="keepHint"> <span data-i18n="data.keep"></span></label>
+      <p id="keepHint" class="muted small" data-i18n="data.keepHint"></p>
       <div class="row"><button id="wipeBtn" class="btn ghost small danger" type="button" data-i18n="data.wipe"></button></div>
       <p id="wipeStatus" class="fstatus" aria-live="polite"></p>
     </section>

@@ -271,8 +271,15 @@
     ui.lint.scrollTop = ui.src.scrollTop;
   }
 
+  /** Lets a screen reader read a prompt with the voice of its own language, not the interface's. */
+  function markLang(node, text, known) {
+    const code = known || E.detectLang(text);
+    if (code) node.lang = code; else node.removeAttribute("lang");
+  }
+
   function updateHealth() {
     const text = ui.src.value;
+    markLang(ui.src, text);
     const h = E.health(text, { target: state.target });
     renderLint(text, h.marks);
     ui.health.dataset.level = h.level;
@@ -397,13 +404,18 @@
     ui.cmpBtn.hidden = !cur || !!cur.example || !!state.alt;
     ui.legend.hidden = true;
     ui.out.className = "out";
+    ui.out.removeAttribute("lang");
     if (!cur) { ui.out.className = "out empty"; ui.out.textContent = t("out.empty"); return; }
     if (two) {
       ui.out.className = "out compare";
       ui.out.replaceChildren(...[cur, state.alt].sort((a, b) => E.MODES.indexOf(a.mode) - E.MODES.indexOf(b.mode)).map(renderVersion));
       return;
     }
-    if (state.view === "prompt") { ui.out.textContent = cur.prompt; return; }
+    if (state.view === "prompt") {
+      ui.out.textContent = cur.prompt;
+      markLang(ui.out, cur.prompt, cur.lang === "same" ? "" : cur.lang);
+      return;
+    }
     if (cur.lang !== "same") { ui.out.className = "out empty"; ui.out.textContent = t("diff.translated"); return; }
     const ops = E.diffTokens(cur.input, cur.prompt);
     if (!ops) { ui.out.className = "out empty"; ui.out.textContent = t("diff.tooLong"); return; }
@@ -427,7 +439,9 @@
       render();
       ui.copyBtn.focus();
     });
-    box.append(h, el("p", null, v.prompt), use);
+    const text = el("p", null, v.prompt);
+    markLang(text, v.prompt, v.lang === "same" ? "" : v.lang);
+    box.append(h, text, use);
     return box;
   }
 
@@ -470,7 +484,11 @@
     ui.changesBox.hidden = !cur.changes.length;
     renderQuestions(cur);
     ui.notes.hidden = !cur.changes.length && !cur.questions.length;
-    for (const li of ui.histList.children) li.classList.toggle("active", li.dataset.id === cur.id);
+    for (const li of ui.histList.children) {
+      const active = li.dataset.id === cur.id;
+      li.classList.toggle("active", active);
+      li.firstChild.setAttribute("aria-current", String(active));
+    }
   }
 
   let persistTimer = 0;
@@ -503,6 +521,8 @@
       box.append(lab);
       if (q.options.length) {
         const chips = el("div", "chips");
+        chips.setAttribute("role", "group");
+        chips.setAttribute("aria-label", q.q);
         for (const o of q.options) {
           const c = el("button", "chip", o);
           c.type = "button";
@@ -549,15 +569,17 @@
     for (const h of shown) {
       const li = el("li", "hist-item");
       li.dataset.id = h.id;
-      if (state.current && state.current.id === h.id) li.classList.add("active");
+      const active = !!state.current && state.current.id === h.id;
+      li.classList.toggle("active", active);
       const open = el("button", "hist-open");
       open.type = "button";
+      open.setAttribute("aria-current", String(active));
       const meta = [h.ts ? fmt.format(h.ts) : "", t("mode." + h.mode), t("target." + h.target), h.model].filter(Boolean).join(" · ");
       open.append(el("span", "txt", h.input.replace(/\s+/g, " ").slice(0, 180)), el("span", "meta", meta));
       open.addEventListener("click", () => restore(h));
       const del = el("button", "hist-del", t("hist.del"));
       del.type = "button";
-      del.setAttribute("aria-label", t("hist.delAria"));
+      del.setAttribute("aria-label", t("hist.delAria") + ": " + h.input.replace(/\s+/g, " ").slice(0, 60));
       del.addEventListener("click", () => {
         const i = [...ui.histList.children].indexOf(li);
         history = history.filter((x) => x !== h);
@@ -858,6 +880,7 @@
       if (mine) {
         const del = el("button", "tpl-del", t("tpl.del"));
         del.type = "button";
+        del.setAttribute("aria-label", t("tpl.del") + ": " + tpl.name);
         del.addEventListener("click", () => {
           const i = [...ui.tplMine.children].indexOf(li);
           myTemplates = myTemplates.filter((x) => x.id !== tpl.id);

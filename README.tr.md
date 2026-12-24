@@ -31,8 +31,8 @@
 | **Temizle** yazım hatalarını, dolgu kelimeleri ve tekrarları düzeltir, hiçbir şey eklemez. **Güçlendir** ayrıca promtu hedef yapay zekâya göre yapılandırır. | Eksik bilgiler önerilen cevaplarıyla birlikte soru olarak gelir. Cevaplarsan promt cevaplarına göre yeniden yazılır. | API çağırmayan yerel bir kontrol, yazarken dolgu, belirsiz ve tekrarlanan kelimelerin altını çizer ve 0–100 arası puan verir. |
 | 🎯 **Hedefler** | 🔍 **Her değişiklik görünür** | 🔐 **Anahtarın sende kalır** |
 | Genel, sohbet asistanları, kod ajanları (Claude Code, Cursor, Codex), sistem promtları ve görsel, video ve müzik üreticileri (Midjourney, Veo, Sora, Suno ve dahası). | Fark sekmesi silinen kelimelerin üstünü çizer, eklenenleri vurgular. Kısa bir liste neyin neden değiştiğini söyler. | Sunucu yok. Anahtar tarayıcından doğrudan Google'a gider ve sen "hatırla" demedikçe yalnızca oturum boyunca tutulur. |
-| 📋 **Şablonlar ve kurallar** | 💰 **Token ve maliyet** | 🌐 **Türkçe ve İngilizce** |
-| Hazır şablonlar (hata, özellik, kod inceleme, özet, e-posta, karşılaştırma, sistem promtu, görsel, video, şarkı) ve kendi şablonların. Kalıcı kuralların her düzeltmede uygulanır. | Göndermeden önce tahmin, gönderdikten sonra gerçek token kullanımı ve maliyet. | Arayüz Türkçe ya da İngilizce. Çıktı orijinal dilde ya da çevrilmiş. |
+| 📋 **Şablonlar ve kurallar** | 💰 **Token ve maliyet** | 🌐 **Dört dil** |
+| Hazır şablonlar (hata, özellik, kod inceleme, özet, e-posta, karşılaştırma, sistem promtu, görsel, video, şarkı) ve kendi şablonların. Kalıcı kuralların her düzeltmede uygulanır. | Göndermeden önce tahmin, gönderdikten sonra gerçek token kullanımı ve maliyet. | Arayüz, şablonlar ve promt sağlığı Türkçe, İngilizce, Almanca ve İspanyolca. Çıktı orijinal dilde ya da bu dört dilden birine çevrilmiş. |
 
 Ayrıca: **Karşılaştır** promtu öteki modda da yazıp iki sürümü yan yana gösterir, **Bağlantı** promtu sunucusuz paylaşır, sayfa uygulama olarak kurulabilir.
 

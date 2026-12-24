@@ -8,3 +8,11 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  # Test tools only; the site itself has no dependencies.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      test-tools:
+        patterns: ["*"]

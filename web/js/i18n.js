@@ -36,6 +36,8 @@
       "lang.same": "Orijinal",
       "lang.tr": "TR",
       "lang.en": "EN",
+      "lang.de": "DE",
+      "lang.es": "ES",
       "hint.clean": "Yazım hatalarını, dolgu kelimeleri ve tekrarları düzeltir. Anlama bir şey eklemez.",
       "hint.boost": "Temizler, sonra hedefe göre yapı kurar. Eksik bilgiyi uydurmaz, sana sorar.",
 
@@ -238,6 +240,8 @@
       "lang.same": "Original",
       "lang.tr": "TR",
       "lang.en": "EN",
+      "lang.de": "DE",
+      "lang.es": "ES",
       "hint.clean": "Fixes typos, filler words and repetition. Adds nothing to the meaning.",
       "hint.boost": "Cleans up, then adds structure for the target. Asks you instead of inventing missing details.",
 
@@ -440,6 +444,8 @@
       "lang.same": "Original",
       "lang.tr": "TR",
       "lang.en": "EN",
+      "lang.de": "DE",
+      "lang.es": "ES",
       "hint.clean": "Korrigiert Tippfehler, Füllwörter und Wiederholungen. Fügt inhaltlich nichts hinzu.",
       "hint.boost": "Räumt auf und gibt dem Prompt dann eine Struktur für das Ziel. Fehlende Angaben werden erfragt, nicht erfunden.",
 
@@ -642,6 +648,8 @@
       "lang.same": "Original",
       "lang.tr": "TR",
       "lang.en": "EN",
+      "lang.de": "DE",
+      "lang.es": "ES",
       "hint.clean": "Corrige erratas, muletillas y repeticiones. No añade nada al significado.",
       "hint.boost": "Limpia y después da estructura según el destino. Si falta algo, te pregunta en lugar de inventarlo.",
 

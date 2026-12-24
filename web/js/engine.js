@@ -64,11 +64,12 @@ RULES FOR EVERY MODE
 - Keep tool names, product names, policies and examples verbatim.`,
   };
 
-  const LANG_RULES = {
-    same: `PROMPT LANGUAGE: Write the prompt in the same language as the input.`,
-    en: `PROMPT LANGUAGE: Write the prompt in natural, fluent English (translate if needed). Do not translate code, file paths, proper names or quoted text.`,
-    tr: `PROMPT LANGUAGE: Write the prompt in natural, fluent Turkish (translate if needed). Do not translate code, file paths, proper names or quoted text.`,
-  };
+  // Names used in the instructions, by language code.
+  const LANG_NAMES = { tr: "Turkish", en: "English", de: "German", es: "Spanish" };
+  const LANG_RULES = { same: `PROMPT LANGUAGE: Write the prompt in the same language as the input.` };
+  for (const [code, name] of Object.entries(LANG_NAMES)) {
+    LANG_RULES[code] = `PROMPT LANGUAGE: Write the prompt in natural, fluent ${name} (translate if needed). Do not translate code, file paths, proper names or quoted text.`;
+  }
 
   const QUESTION_RULES = `UNCERTAINTIES
 - If information that would really change the prompt is missing, or the text can be read more than one way, do not invent it: ask a question.
@@ -93,9 +94,7 @@ the rewritten prompt
 
   const MODES = ["clean", "boost"];
   const TARGETS = ["general", "chat", "agent", "image", "video", "music", "system"];
-  const LANGS = ["same", "tr", "en"];
-  // Names used in the instructions, by language code.
-  const LANG_NAMES = { tr: "Turkish", en: "English", de: "German", es: "Spanish" };
+  const LANGS = Object.keys(LANG_RULES);
 
   /**
    * Builds the request as a system part (rules) and a user part (the text to edit).

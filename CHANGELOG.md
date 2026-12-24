@@ -6,6 +6,7 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 
 ### Added
 - **German and Spanish interface**, with templates, the first-visit example and the model's notes in the same language. The first visit picks the browser's language.
+- **German and Spanish output**: a prompt in any language can be rewritten in them.
 
 ### Fixed
 - History search found nothing when the text had a capital "I" ("i want" did not match "I want").

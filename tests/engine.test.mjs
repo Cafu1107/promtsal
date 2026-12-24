@@ -172,3 +172,8 @@ test("the model writes its notes in the interface language", () => {
     assert.ok(E.buildRequest({ input: "x", uiLang }).system.endsWith(`Write <changes> and <questions> in ${name}.`), uiLang);
   }
 });
+test("the prompt can be translated into every interface language", () => {
+  assert.deepEqual(plain(E.LANGS), ["same", ...Object.keys(sandbox.PS.UI_LANGS)]);
+  assert.match(E.buildRequest({ input: "x", lang: "de" }).system, /natural, fluent German \(translate if needed\)/);
+  assert.match(E.buildRequest({ input: "x", lang: "es" }).system, /natural, fluent Spanish \(translate if needed\)/);
+});

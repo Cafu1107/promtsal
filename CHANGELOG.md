@@ -4,6 +4,8 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 
 ## Unreleased
 
+## 1.3.0 - 2026-12-24
+
 ### Added
 - **German and Spanish interface**, with templates, the first-visit example and the model's notes in the same language. The first visit picks the browser's language.
 - **German and Spanish output**: a prompt in any language can be rewritten in them.

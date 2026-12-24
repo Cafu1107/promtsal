@@ -34,6 +34,8 @@
 | 📋 **Şablonlar ve kurallar** | 💰 **Token ve maliyet** | 🌐 **Dört dil** |
 | Hazır şablonlar (hata, özellik, kod inceleme, özet, e-posta, karşılaştırma, sistem promtu, görsel, video, şarkı) ve kendi şablonların. Kalıcı kuralların her düzeltmede uygulanır. | Göndermeden önce tahmin, gönderdikten sonra gerçek token kullanımı ve maliyet. | Arayüz, şablonlar ve promt sağlığı Türkçe, İngilizce, Almanca ve İspanyolca. Çıktı orijinal dilde ya da bu dört dilden birine çevrilmiş. |
 
+**Erişilebilirlik:** her şey klavyeyle kullanılır, sonuçlar ekran okuyucuya duyurulur, Windows karşıtlık temaları desteklenir. Otomatik tarayıcı testleri bunu her push'ta kontrol eder.
+
 Ayrıca: **Karşılaştır** promtu öteki modda da yazıp iki sürümü yan yana gösterir, **Bağlantı** promtu sunucusuz paylaşır, sayfa uygulama olarak kurulabilir.
 
 ## Ekran görüntüleri

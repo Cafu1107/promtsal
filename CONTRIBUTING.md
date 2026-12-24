@@ -19,6 +19,14 @@ node scripts/check.mjs          # i18n parity, CSP rules, secret scan
 node scripts/build-artifact.mjs # the claude.ai single-file build still works
 ```
 
+If you changed the interface, run the browser tests too (accessibility, keyboard, narrow screens). They need two test tools; the site itself still has no dependencies:
+
+```bash
+npm ci
+npx playwright install chromium   # once
+npm run test:browser
+```
+
 ## Ground rules
 
 - **Never render HTML from strings.** Use `textContent` and DOM nodes. `innerHTML`, `eval` and inline scripts are blocked by the CSP and by the checks.
@@ -27,6 +35,7 @@ node scripts/build-artifact.mjs # the claude.ai single-file build still works
 - **Don't add network destinations or third-party files** (CDNs, analytics, hosted fonts). Each one needs a CSP change, a note in `SECURITY.md`, and an update to the CSP check.
 - **Pin new GitHub Actions to a full commit SHA** with the version in a comment; the checks fail otherwise.
 - **The model must not invent facts.** Changes to the instructions in `web/js/engine.js` should keep the "ask instead of guessing" rule.
+- **Everything must work with a keyboard and a screen reader.** Colour is never the only sign of something, a deleted row passes the focus on, and results are announced through `announce()` in `web/js/app.js`.
 
 ## Project layout
 
@@ -39,6 +48,6 @@ node scripts/build-artifact.mjs # the claude.ai single-file build still works
 | `web/js/engine.js` | Model instructions, reply parsing, diff, health check, prices, templates |
 | `web/js/providers.js` | Gemini (browser to Google) and Claude (claude.ai artifact) calls |
 | `web/js/app.js` | Interface |
-| `tests/` | Engine tests (`node:test`) |
+| `tests/` | Engine tests (`node:test`), and browser tests in `tests/browser/` (Playwright, axe) |
 | `scripts/check.mjs` | i18n and security checks |
 | `scripts/build-artifact.mjs` | Builds `dist/promtsal.html` for claude.ai |

@@ -34,6 +34,8 @@ English · [Türkçe](README.tr.md)
 | 📋 **Templates and rules** | 💰 **Tokens and cost** | 🌐 **Four languages** |
 | Built-in templates (bug, feature, code review, summary, email, comparison, system prompt, image, video, song) plus your own. Standing rules apply to every fix. | An estimate before you send, and the real token usage and cost after. | Interface, templates and prompt health in English, Turkish, German and Spanish. Output in the original language or translated into any of the four. |
 
+**Accessibility:** everything works from the keyboard, results are announced to screen readers, and Windows contrast themes are followed. Automated browser tests check this on every push.
+
 Also: **Compare** writes the prompt in the other mode and shows both versions side by side, **Link** shares a prompt without a server, and the page can be installed as an app.
 
 ## Screenshots

@@ -41,6 +41,10 @@
 }
 
 [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Live regions stay in the page while empty (just out of the flow): screen readers can miss a message in
+   an element that was not there a moment ago. */
+.status:empty, .fstatus:empty, .hist-msg:empty { position: absolute; min-height: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-ui); }
 .wrap { max-width: 1240px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 48px; }
 @media (max-width: 520px) { .wrap { padding-inline: 16px; padding-block: 20px 40px; } }
@@ -136,7 +140,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 /* proof */
 .status { font-size: 13.5px; color: var(--muted); min-height: 1.5em; display: flex; align-items: center; gap: 8px; }
-.status:empty { display: none; }
 .status[data-tone="error"] { color: var(--del); }
 .status[data-tone="warn"] { color: var(--warn); }
 .status[data-tone="busy"]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pencil); animation: pulse .9s ease-in-out infinite alternate; flex: none; }
@@ -156,15 +159,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .out ins { color: var(--ins); background: var(--ins-soft); text-decoration: none; border-radius: 3px; padding: 0 2px; }
 .pil { font-family: var(--f-ui); font-weight: 600; }
 /* Screen readers do not announce <del>/<ins> by default, so the diff says where each change starts and ends.
-   The words are visually hidden; html[lang] follows the UI language. */
+   The words are visually hidden; app.js puts them in data-label, in the interface language. */
 .out del::before, .out del::after, .out ins::before, .out ins::after {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-.out del::before { content: " [deleted: "; }
-.out ins::before { content: " [added: "; }
+.out del::before, .out ins::before { content: " [" attr(data-label) ": "; }
 .out del::after, .out ins::after { content: "] "; }
-html[lang="tr"] .out del::before { content: " [silindi: "; }
-html[lang="tr"] .out ins::before { content: " [eklendi: "; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); margin-top: -6px; }
 .legend del { color: var(--del); background: var(--del-soft); padding: 0 4px; border-radius: 3px; }
 .legend ins { color: var(--ins); background: var(--ins-soft); padding: 0 4px; border-radius: 3px; text-decoration: none; }
@@ -198,7 +198,6 @@ html[lang="tr"] .out ins::before { content: " [eklendi: "; }
 .hist-head .note { color: var(--muted); font-size: 13px; flex: 1 1 200px; }
 .hist-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
 .hist-msg { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); }
-.hist-msg:empty { display: none; }
 .hist-search { width: 100%; max-width: 360px; margin: 0 0 12px; font: 14px/1.4 var(--f-ui); padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); color: var(--ink); }
 .hist-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
 .hist-item { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; display: flex; min-width: 0; }
@@ -229,7 +228,6 @@ html[lang="tr"] .out ins::before { content: " [eklendi: "; }
 .check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
 .check input { width: 16px; height: 16px; accent-color: var(--pencil); margin: 0; }
 .fstatus { margin: 0; font-size: 13.5px; min-height: 1.2em; }
-.fstatus:empty { display: none; }
 .fstatus[data-tone="ok"] { color: var(--ins); }
 .fstatus[data-tone="error"] { color: var(--del); }
 .fstatus[data-tone="warn"] { color: var(--warn); }

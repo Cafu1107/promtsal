@@ -150,7 +150,7 @@
   // Elements
   // ---------------------------------------------------------------------------
   const ui = {};
-  for (const id of ["notice", "src", "lint", "srcCount", "srcNote", "srcNoteText", "undoBtn", "health", "healthScore", "healthBar",
+  for (const id of ["live", "notice", "src", "lint", "srcCount", "srcNote", "srcNoteText", "undoBtn", "health", "healthScore", "healthBar",
     "healthList", "modeHint", "runBtn", "stopBtn", "provBtn", "estimate", "proof", "sampleBadge", "status", "out", "legend",
     "stats", "regenBtn", "cmpBtn", "cmpTab", "shareBtn", "copyBtn", "usage", "notes", "changesBox", "changes", "qBox", "qCount", "questions", "applyBtn",
     "hist", "histBtn", "histCount", "histClear", "histEmpty", "histList", "histSearch", "histNone", "histMsg", "histExport", "histImport", "histFile", "footText", "tplBtn", "setBtn",
@@ -188,6 +188,11 @@
     const s = state.status;
     ui.status.textContent = s ? t(s.key, s.vars) : "";
     if (s && s.tone) ui.status.dataset.tone = s.tone; else delete ui.status.dataset.tone;
+  }
+  /** Says something only screen reader users need to be told; everyone else can see it happen. */
+  function announce(text) {
+    ui.live.textContent = "";
+    setTimeout(() => { ui.live.textContent = text; }, 50); // the same text twice in a row is still news
   }
   function showNotice(key) {
     state.notice = key;
@@ -354,6 +359,7 @@
           flush();
           if (space) frag.append(space);
           group = document.createElement(op === "-" ? "del" : "ins");
+          group.dataset.label = t(op === "-" ? "legend.del" : "legend.ins");
           groupOp = op;
         } else if (space) {
           group.append(space);
@@ -585,6 +591,7 @@
     btn.addEventListener("click", () => {
       if (!armed) {
         btn.textContent = t(confirmKey);
+        announce(t(confirmKey));
         armed = setTimeout(() => { armed = 0; btn.textContent = t(labelKey); }, 4000);
         return;
       }
@@ -725,6 +732,8 @@
         saveHistory(entry);
       }
       setStatus(res.truncated ? "st.truncated" : "", res.truncated ? "warn" : "");
+      const asks = entry.questions.length;
+      if (!res.truncated) announce(comparing ? t("sr.compared") : asks ? t("sr.readyAsks", { n: asks }) : t("sr.ready"));
     } catch (e) {
       const code = e && e.code;
       if (code === "cancelled") setStatus("st.stopped", "");
@@ -768,6 +777,7 @@
     try {
       navigator.clipboard.writeText(text).then(() => {
         ui.copyBtn.textContent = t("out.copied");
+        announce(t("out.copied"));
         setTimeout(() => { ui.copyBtn.textContent = t("out.copy"); }, 1600);
       }, fallback);
     } catch (e) { fallback(); }

@@ -94,6 +94,8 @@ the rewritten prompt
   const MODES = ["clean", "boost"];
   const TARGETS = ["general", "chat", "agent", "image", "video", "music", "system"];
   const LANGS = ["same", "tr", "en"];
+  // Names used in the instructions, by language code.
+  const LANG_NAMES = { tr: "Turkish", en: "English", de: "German" };
 
   /**
    * Builds the request as a system part (rules) and a user part (the text to edit).
@@ -103,7 +105,7 @@ the rewritten prompt
     const mode = MODES.includes(o.mode) ? o.mode : "boost";
     const target = TARGETS.includes(o.target) ? o.target : "general";
     const lang = LANGS.includes(o.lang) ? o.lang : "same";
-    const notesLang = o.uiLang === "en" ? "English" : "Turkish";
+    const notesLang = LANG_NAMES[o.uiLang] || LANG_NAMES.tr;
     const answered = o.answered || [];
     const open = o.open || [];
 
@@ -370,6 +372,18 @@ ${rules}
       { id: "music", name: "Generate a song", target: "music", text: "Genre: [e.g. lo-fi hip hop]\nMood: [e.g. sad but hopeful]\nTempo: [e.g. 85 BPM]\nVocals: [female / male / instrumental]\nLyrics: [the lyrics, or what the song is about]" },
       { id: "system", name: "System prompt", target: "system", text: "You are [role] and you help [who].\nDo: [points]\nNever: [points]\nTone: [e.g. brief and friendly]\nAnswer format: [e.g. at most 5 bullets]\nWhen unsure: [e.g. do not guess, ask]" },
     ],
+    de: [
+      { id: "bug", name: "Fehler beheben", target: "agent", text: "Behebe diesen Fehler in [Projekt oder Datei]:\n[Fehlermeldung]\n\nSo tritt er auf: [Schritte]\nErwartet: [was passieren sollte]\nTatsächlich: [was passiert]\nSchon versucht: [falls etwas]" },
+      { id: "feature", name: "Neue Funktion", target: "agent", text: "Füge [Projekt] eine neue Funktion hinzu: [Funktion].\nZweck: [warum sie nötig ist]\nNicht anfassen: [falls etwas]\nFertig, wenn: [Abnahmekriterien]" },
+      { id: "review", name: "Code prüfen", target: "agent", text: "Prüfe den Code in [Datei oder PR].\nSchwerpunkt: [Fehler / Leistung / Lesbarkeit]\nListe die Funde nach Schweregrad auf, jeweils mit Datei:Zeile und einem Lösungsvorschlag." },
+      { id: "summary", name: "Zusammenfassen", target: "chat", text: "Fasse den folgenden Text für [Zielgruppe] zusammen.\nLänge: [z. B. 5 Stichpunkte]\nSchwerpunkt: [was wichtig ist]\n\nText:\n[Text]" },
+      { id: "email", name: "E-Mail schreiben", target: "chat", text: "Schreibe eine E-Mail an [Empfänger].\nZiel: [was ich möchte]\nTon: [förmlich / freundlich]\nMuss enthalten: [Punkte]\nLänge: [kurz / mittel]" },
+      { id: "compare", name: "Vergleichen und empfehlen", target: "chat", text: "Vergleiche [Option A] und [Option B] für [meinen Anwendungsfall].\nWichtige Kriterien: [z. B. Preis, Leistung]\nBudget: [falls vorhanden]\nGib am Ende genau eine Empfehlung. Rate nicht, wenn du dir bei Fakten unsicher bist, sondern kennzeichne sie als unsicher." },
+      { id: "image", name: "Bild erzeugen", target: "image", text: "[Motiv], [was es tut], [wo].\nStil: [Foto / 3D / Illustration]\nLicht: [z. B. Sonnenuntergang, Studio]\nKamera: [Nahaufnahme / Weitwinkel]\nSeitenverhältnis: [16:9 / 1:1 / 9:16]" },
+      { id: "video", name: "Video erzeugen", target: "video", text: "[Motiv] [was es tut], [wo].\nKamera: [statisch / langsame Heranfahrt / mitfahrend]\nDauer: [z. B. 8 s]\nSeitenverhältnis: [16:9 / 9:16]\nStil und Licht: [z. B. filmisch, Sonnenuntergang]\nTon: [falls gewünscht]" },
+      { id: "music", name: "Song erzeugen", target: "music", text: "Genre: [z. B. Lo-Fi-Hip-Hop]\nStimmung: [z. B. traurig, aber hoffnungsvoll]\nTempo: [z. B. 85 BPM]\nGesang: [weiblich / männlich / instrumental]\nText: [der Songtext oder worum es geht]" },
+      { id: "system", name: "System-Prompt", target: "system", text: "Du bist [Rolle] und hilfst [wem].\nDas tust du: [Punkte]\nDas tust du nie: [Punkte]\nTon: [z. B. knapp und freundlich]\nAntwortformat: [z. B. höchstens 5 Stichpunkte]\nBei Unsicherheit: [z. B. nicht raten, nachfragen]" },
+    ],
   };
 
   const EXAMPLES = {
@@ -392,6 +406,17 @@ ${rules}
         { q: "Which language should the script use?", options: ["PowerShell", "Python", "Batch"], answer: "" },
         { q: "What format should the new file names have?", options: ["2026-10-15_14-30-05.jpg", "20261015_143005.jpg"], answer: "" },
         { q: "What should happen to photos without a date taken?", options: ["Skip them", "Use the file's modified date"], answer: "" },
+      ],
+    },
+    de: {
+      input: "hallo also ich bräuchte irgendwie ein skript das halt alle fotos in meinem ordner nach dem aufnahmedatum umbenent oder so, soll glaub ich unter windows laufen und mach bitte nix kaputt",
+      mode: "boost", target: "general", lang: "same",
+      prompt: "Schreibe ein Skript, das alle Fotos in einem Ordner nach ihrem Aufnahmedatum umbenennt.\n\n- Es soll unter Windows laufen.\n- Es darf nur Dateien umbenennen: keine Inhalte ändern und nichts löschen.",
+      changes: ["Füllwörter entfernt: „also“, „irgendwie“, „halt“, „oder so“.", "Tippfehler korrigiert: „umbenent“.", "„Mach nix kaputt“ als konkrete Vorgabe formuliert."],
+      questions: [
+        { q: "In welcher Sprache soll das Skript geschrieben sein?", options: ["PowerShell", "Python", "Batch"], answer: "" },
+        { q: "Wie sollen die neuen Dateinamen aussehen?", options: ["2026-10-15_14-30-05.jpg", "20261015_143005.jpg"], answer: "" },
+        { q: "Was soll mit Fotos ohne Aufnahmedatum passieren?", options: ["Überspringen", "Änderungsdatum der Datei verwenden"], answer: "" },
       ],
     },
   };

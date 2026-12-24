@@ -9,6 +9,7 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 - **Screen readers** are told when the result is ready and how many questions it has, when text was copied, and when a delete button wants a second press.
 - **Keyboard focus is no longer lost** after fixing a prompt, deleting an entry or template, or opening one from the history.
 - Prompts are read in the voice of their own language, the input box carries its health check result, and every delete button says what it deletes.
+- Added words are underlined as well as green, input boxes have a clearer border, buttons are taller on touch screens, and the page follows "increase contrast" and Windows contrast themes.
 - The Changes tab names removed and added words in German and Spanish too; it said "deleted" and "added" in English.
 
 ## 1.3.0 - 2026-12-24

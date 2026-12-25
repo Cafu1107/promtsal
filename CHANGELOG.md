@@ -10,6 +10,9 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
   - It uses your Gemini key or the model built into Chrome, and is in English, Turkish, German and Spanish.
   - The site you are on can't see the key, the panel or its buttons.
 
+### Fixed
+- The model built into Chrome answered in the interface language instead of the prompt's own: a German prompt came back in English when the page was in English. With the fix, all nine prompts we tried on the real model kept their language; before it, none did.
+
 ## 1.5.0 - 2026-12-25
 
 ### Added

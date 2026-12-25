@@ -221,6 +221,16 @@ test("parse: a forgotten </prompt> does not pull the other sections into the pro
   // A prompt that merely mentions the tag in a sentence keeps it.
   assert.equal(E.parse("<prompt>\nPut it in a <changes> tag.\n</prompt>", true).prompt, "Put it in a <changes> tag.");
 });
+test("the small model is told the language of the prompt by name, last", () => {
+  const last = (o) => E.buildRequest({ mode: "clean", device: true, uiLang: "en", ...o }).user.split("\n").at(-1);
+  const de = "kannst du mir bitte einen trainingsplan machen, ich hab nur kurzhanteln";
+  assert.equal(last({ input: de }), "Write the text inside <prompt> in German. Write <changes> and <questions> in English.");
+  assert.equal(last({ input: de, lang: "es" }), "Write the text inside <prompt> in Spanish. Write <changes> and <questions> in English.");
+  // Too short to tell: no guess, the rule "same language as the input" stays alone.
+  assert.ok(!last({ input: "ok" }).includes("Write the text inside"));
+  assert.ok(!E.buildRequest({ input: de, uiLang: "en" }).user.includes("Write the text inside"));
+});
+
 test("deviceLangs: only languages Chrome's model accepts", () => {
   const f = (input, uiLang, lang = "same") => plain(E.deviceLangs({ input, uiLang, lang }));
   const en = "write a poem about the sea for my grandma";

@@ -140,7 +140,11 @@ ${rules}
       user.push(s);
     }
     user.push("<input>\n" + input + "\n</input>");
-    if (o.device) user.push(DEVICE_CHECK);
+    if (o.device) {
+      // Told "the same language as the input", it slips into the language of the notes. It needs the name, and last.
+      const own = lang === "same" ? detectLang(o.input) : lang;
+      user.push(DEVICE_CHECK + (own ? `\nWrite the text inside <prompt> in ${LANG_NAMES[own]}. Write <changes> and <questions> in ${notesLang}.` : ""));
+    }
     return { system: sys.join("\n\n"), user: user.join("\n\n") };
   }
 

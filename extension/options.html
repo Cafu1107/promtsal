@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Promtsal</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <h1><img src="icons/48.png" alt="" width="32" height="32"> Promtsal</h1>
+  <p class="muted" data-i18n="intro"></p>
+
+  <section aria-labelledby="aiT">
+    <h2 id="aiT" data-i18n="ai"></h2>
+    <label class="pick"><input type="radio" name="ai" value="gemini" aria-describedby="gemB"> <span><b>Gemini</b><small id="gemB" data-i18n="geminiBody"></small></span></label>
+    <label class="pick"><input type="radio" name="ai" value="device" aria-describedby="devB"> <span><b data-i18n="device"></b><small id="devB" data-i18n="deviceBody"></small></span></label>
+    <div id="deviceBox" hidden>
+      <p id="deviceStatus" class="status" role="status"></p>
+      <progress id="deviceBar" max="1" value="0" data-i18n-aria="downloading" hidden></progress>
+      <button id="deviceGet" class="main" type="button" data-i18n="download" hidden></button>
+    </div>
+  </section>
+
+  <section id="keyBox" aria-labelledby="keyT" hidden>
+    <h2 id="keyT" data-i18n="keyTitle"></h2>
+    <p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" data-i18n="keyGet"></a></p>
+    <label for="key" data-i18n="keyLabel"></label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+    <label class="check"><input id="remember" type="checkbox"> <span data-i18n="remember"></span></label>
+    <div class="row">
+      <button id="save" class="main" type="button" data-i18n="save"></button>
+      <button id="forget" type="button" data-i18n="forget"></button>
+    </div>
+    <p id="keyStatus" class="status" role="status"></p>
+    <p class="note" data-i18n="keyNote"></p>
+    <p class="muted" data-i18n="keyRestrict"></p>
+  </section>
+
+  <section id="modeBox" aria-labelledby="modeT" hidden>
+    <h2 id="modeT" data-i18n="modeTitle"></h2>
+    <label class="pick"><input type="radio" name="mode" value="boost" aria-describedby="boB"> <span><b data-i18n="boost"></b><small id="boB" data-i18n="boostBody"></small></span></label>
+    <label class="pick"><input type="radio" name="mode" value="clean" aria-describedby="clB"> <span><b data-i18n="clean"></b><small id="clB" data-i18n="cleanBody"></small></span></label>
+  </section>
+
+  <section aria-labelledby="rulesT">
+    <h2 id="rulesT"><label for="rules" data-i18n="rulesTitle"></label></h2>
+    <p id="rulesB" class="muted" data-i18n="rulesBody"></p>
+    <textarea id="rules" rows="3" maxlength="2000" aria-describedby="rulesB"></textarea>
+  </section>
+
+  <section aria-labelledby="howT">
+    <h2 id="howT" data-i18n="howTitle"></h2>
+    <ul>
+      <li data-i18n="how1"></li>
+      <li data-i18n="how2"></li>
+      <li data-i18n="how3"></li>
+    </ul>
+    <p class="muted" data-i18n="privacy"></p>
+  </section>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

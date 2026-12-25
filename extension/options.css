@@ -1,0 +1,35 @@
+:root { --bg: #eceff3; --sheet: #fff; --well: #f2f4f8; --ink: #17202c; --muted: #586374; --line: #d4dae2; --field: #7f8a9a; --pencil: #2450c0; --on-pencil: #fff;
+  --ok: #16674a; --del: #b13a2b; --warn: #7f5300; --warn-soft: #f9eed4; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e1217; --sheet: #161b22; --well: #10151b; --ink: #e2e7ee; --muted: #97a2b1; --line: #2a323c; --field: #69748a; --pencil: #8eaefc; --on-pencil: #0e1217;
+    --ok: #82d7ae; --del: #ff9d8b; --warn: #eec36b; --warn-soft: #2f270f; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width: 620px; margin: 0 auto; padding: 28px 16px 60px; }
+h1 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 24px; }
+h2 { margin: 0 0 10px; font-size: 16px; }
+p { margin: 8px 0; }
+section { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); }
+a { color: var(--pencil); }
+small { display: block; }
+small, .muted { color: var(--muted); font-size: 13.5px; }
+button, input, textarea { font: inherit; color: inherit; }
+input[type="password"], textarea { width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--field); border-radius: 8px; background: var(--well); }
+input[type="radio"], input[type="checkbox"], progress { accent-color: var(--pencil); }
+progress { width: 100%; }
+.pick { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.pick input { flex: none; margin-top: 5px; }
+.check { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+button { min-height: 38px; padding: 0 15px; border: 1px solid var(--line); border-radius: 8px; background: none; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .5; }
+.main { border-color: var(--pencil); background: var(--pencil); color: var(--on-pencil); }
+:focus-visible { outline: 2px solid var(--pencil); outline-offset: 2px; }
+.status:empty { margin: 0; }
+.status[data-tone="ok"] { color: var(--ok); }
+.status[data-tone="error"] { color: var(--del); }
+.status[data-tone="warn"] { color: var(--warn); }
+.note { padding: 10px 12px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); font-size: 13.5px; }
+ul { margin: 0; padding-left: 20px; }

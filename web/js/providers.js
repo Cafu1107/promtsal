@@ -8,18 +8,21 @@
   const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
   // strict-origin sends only "https://cankaragoz11.github.io/" (never the path) as Referer. Google needs it to
   // honour a key's "Websites" restriction; with no Referer at all such a key is rejected.
-  const FETCH_OPTS = { credentials: "omit", referrerPolicy: "strict-origin", cache: "no-store" };
+  // A redirect is refused: the browser would carry the key header along to wherever it leads.
+  const FETCH_OPTS = { credentials: "omit", referrerPolicy: "strict-origin", cache: "no-store", redirect: "error" };
   // Caps the answer (thinking included on some models) so a runaway reply can't run up a paid bill.
   const MAX_OUTPUT_TOKENS = 16384;
   const MODEL_ID = /^[\w.-]{1,80}$/;
 
+  // Google names the key in some errors ("Consumer 'api_key:…' has been suspended"), and messages end up on screen.
+  const redact = (s, key) => (key ? String(s).split(key).join("•••") : String(s)).replace(/AIza[\w-]{10,}/g, "•••");
   const fail = (code, message, text) => ({ code, message: message || "", text });
 
-  async function errorFrom(res) {
+  async function errorFrom(res, key) {
     let body = null;
     try { body = await res.json(); } catch (e) { /* not JSON */ }
     const err = (body && body.error) || {};
-    const msg = typeof err.message === "string" ? err.message : "";
+    const msg = typeof err.message === "string" ? redact(err.message, key) : "";
     const status = err.status || "";
     if (res.status === 401 || status === "UNAUTHENTICATED" || (res.status === 400 && /api key/i.test(msg))) return fail("bad_key", msg);
     if (res.status === 403) return fail("forbidden", msg);
@@ -38,7 +41,7 @@
     try {
       res = await fetch(GEMINI + "/models?pageSize=1000", { ...FETCH_OPTS, signal, headers: { "x-goog-api-key": key } });
     } catch (e) { throw netError(e); }
-    if (!res.ok) throw await errorFrom(res);
+    if (!res.ok) throw await errorFrom(res, key);
     const data = await res.json();
     return (data.models || [])
       .filter((m) => m && typeof m.name === "string" && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
@@ -65,14 +68,14 @@
         }),
       });
     } catch (e) { throw netError(e); }
-    if (!res.ok) throw await errorFrom(res);
+    if (!res.ok) throw await errorFrom(res, key);
     if (!res.body) throw fail("upstream_error", "empty body");
 
     let text = "", usage = null, finish = "", blocked = "", buf = "", data = [];
     const handle = (json) => {
       let c;
       try { c = JSON.parse(json); } catch (e) { return; }
-      if (c.error) throw fail(c.error.code === 429 ? "rate_limited" : "upstream_error", c.error.message);
+      if (c.error) throw fail(c.error.code === 429 ? "rate_limited" : "upstream_error", redact(c.error.message || "", key));
       if (c.promptFeedback && c.promptFeedback.blockReason) blocked = c.promptFeedback.blockReason;
       const cand = c.candidates && c.candidates[0];
       if (cand) {

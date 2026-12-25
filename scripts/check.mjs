@@ -149,6 +149,8 @@ check("Gemini calls send the key in a header, origin-only Referer, no cookies, c
   assert.ok(!/[?&]key=/.test(src), "key must never go in the URL");
   assert.match(src, /referrerPolicy: "strict-origin"/);
   assert.match(src, /credentials: "omit"/);
+  assert.match(src, /redirect: "error"/);
+  assert.equal((src.match(/\bfetch\(/g) || []).length, (src.match(/\.\.\.FETCH_OPTS/g) || []).length, "every fetch uses FETCH_OPTS");
   assert.match(src, /maxOutputTokens: MAX_OUTPUT_TOKENS/);
 });
 check("validKey accepts key-shaped strings and rejects the rest", () => {

@@ -884,7 +884,13 @@
     if (typeof d.showModal === "function") { if (!d.open) d.showModal(); }
     else d.setAttribute("open", "");
   }
+  // Don't leave the key sitting in the page once Settings is closed.
+  function forgetKeyField() {
+    ui.keyInput.value = "";
+    ui.keyInput.type = "password";
+  }
   function closeDialog(d) {
+    if (d === ui.setDlg) forgetKeyField(); // the close event below comes a moment later
     if (typeof d.close === "function") d.close();
     else d.removeAttribute("open");
   }
@@ -1041,11 +1047,7 @@
     showDialog(ui.setDlg);
     if (focusKey && BUILD === "web") ui.keyInput.focus();
   }
-  // Don't leave the key sitting in the page once the dialog is closed.
-  ui.setDlg.addEventListener("close", () => {
-    ui.keyInput.value = "";
-    ui.keyInput.type = "password";
-  });
+  ui.setDlg.addEventListener("close", forgetKeyField); // Escape closes it without closeDialog()
   ui.setBtn.addEventListener("click", () => openSettings(false));
   ui.provBtn.addEventListener("click", () => openSettings(BUILD === "web" && !onDevice() && !keyStore.get()));
 

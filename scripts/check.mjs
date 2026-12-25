@@ -182,7 +182,7 @@ console.log("\nsecrets");
 check("no API keys or tokens in the repository", () => {
   const patterns = [/AIza[0-9A-Za-z_-]{35}/, /ya29\.[0-9A-Za-z_-]{20,}/, /sk-ant-[0-9A-Za-z_-]{20,}/, /sk-[A-Za-z0-9]{32,}/,
     /gh[pousr]_[A-Za-z0-9]{30,}/, /github_pat_[A-Za-z0-9_]{40,}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/];
-  const skip = new Set([".git", "node_modules", "dist"]);
+  const skip = new Set([".git", "node_modules", "dist", "test-results"]); // the last three are not committed
   const binary = /\.(png|jpe?g|gif|webp|ico|woff2?)$/i;
   const hits = [];
   (function walk(dir) {

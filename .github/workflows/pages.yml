@@ -33,6 +33,8 @@ jobs:
         run: node scripts/check.mjs
       - name: Artifact build still works
         run: node scripts/build-artifact.mjs
+      - name: Extension build still works
+        run: node scripts/build-extension.mjs
 
   browser:
     runs-on: ubuntu-latest
@@ -46,8 +48,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps --only-shell chromium
-      - name: Accessibility, keyboard and layout tests
+      # Full Chromium, not only the headless shell: the shell cannot load extensions.
+      - run: npx playwright install --with-deps chromium
+      - name: Accessibility, keyboard, layout, security and extension tests
         run: npm run test:browser
 
   deploy:

@@ -167,6 +167,58 @@ check("the key lives in sessionStorage unless the visitor asks to remember it", 
   assert.match(src, /if \(!P\.validKey\(v\)\)/);
 });
 
+console.log("\nbrowser extension");
+const manifest = JSON.parse(read("extension/manifest.json"));
+const extFiles = ["background.js", "content.js", "options.js"].map((f) => [f, read("extension/" + f)]);
+const messages = Object.fromEntries(langs.map((l) => [l, JSON.parse(read(`extension/_locales/${l}/messages.json`))]));
+check("asks for these permissions and no more", () => {
+  // Every addition here shows visitors a new warning, or worse, doesn't. Think twice, and update SECURITY.md.
+  assert.deepEqual(manifest.permissions, ["storage", "contextMenus", "activeTab", "scripting"]);
+  assert.deepEqual(manifest.host_permissions, ["https://generativelanguage.googleapis.com/*"]);
+  for (const k of ["optional_permissions", "optional_host_permissions", "externally_connectable", "web_accessible_resources"]) assert.ok(!(k in manifest), k);
+});
+check("its own pages are as locked down as the website", () => {
+  const rules = Object.fromEntries(manifest.content_security_policy.extension_pages.split(";").map((d) => d.trim().split(/ (.*)/s).slice(0, 2)));
+  assert.deepEqual(rules, {
+    "default-src": "'none'", "script-src": "'self'", "style-src": "'self'", "img-src": "'self'", "connect-src": "https://generativelanguage.googleapis.com",
+    "base-uri": "'none'", "form-action": "'none'", "object-src": "'none'", "frame-ancestors": "'none'", "require-trusted-types-for": "'script'", "trusted-types": "'none'",
+  });
+});
+check("the list of chat sites is the same in all three places", () => {
+  const sites = manifest.content_scripts.flatMap((s) => s.matches).map((m) => m.match(/^https:\/\/([\w.]+)\/\*$/)[1]);
+  for (const [f, name] of [["background.js", "CHAT_SITES"], ["content.js", "SITES"]]) {
+    assert.deepEqual(JSON.parse(read("extension/" + f).match(new RegExp(`const ${name} = (\\[[^\\]]+\\])`))[1]), sites, f);
+  }
+});
+check("no HTML from strings, no eval, a closed panel, and no key or network in the part that runs in the page", () => {
+  for (const [f, src] of extFiles) assert.ok(!/\.innerHTML|\.outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function\(|setTimeout\(\s*["'`]/.test(src), f);
+  const page = read("extension/content.js");
+  assert.match(page, /attachShadow\(\{ mode: "closed" \}\)/);
+  assert.ok(!/chrome\.storage|\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(page));
+  assert.match(read("extension/background.js"), /storage\.local\.setAccessLevel\(\{ accessLevel: "TRUSTED_CONTEXTS" \}\)/);
+});
+check("the texts exist in every language of the website, and every key used exists", () => {
+  assert.deepEqual(readdirSync(join(root, "extension/_locales")).sort(), [...langs].sort());
+  const keys = Object.keys(messages.en);
+  for (const l of langs) {
+    assert.deepEqual(Object.keys(messages[l]).sort(), [...keys].sort(), l);
+    for (const k of keys) assert.ok(messages[l][k].message.trim(), l + " " + k);
+    assert.ok(messages[l].description.message.length <= 132, l + ": the store allows 132 characters");
+  }
+  const used = [JSON.stringify(manifest), read("extension/options.html"), ...extFiles.map(([, src]) => src)].join("\n");
+  const names = [...used.matchAll(/__MSG_(\w+)__|data-i18n(?:-aria)?="(\w+)"|\bt\("(\w+)"\s*[,)]|getMessage\("(\w+)"/g)].map((m) => m.slice(1).find(Boolean));
+  assert.ok(names.length > 40);
+  assert.deepEqual([...new Set(names)].filter((k) => !keys.includes(k)), []);
+  const known = JSON.parse(read("extension/content.js").match(/const KNOWN = (\[[\s\S]*?\]);/)[1]);
+  assert.deepEqual([...known, "generic"].map((k) => "err_" + k).filter((k) => !keys.includes(k)), []);
+});
+check("the icons have the size they claim", () => {
+  for (const [size, file] of Object.entries(manifest.icons)) {
+    const png = readFileSync(join(root, "extension", file));
+    assert.equal(png.readUInt32BE(16) + "x" + png.readUInt32BE(20), size + "x" + size, file);
+  }
+});
+
 console.log("\nCI");
 check("workflow: least privilege, SHA-pinned actions, no persisted token", () => {
   const wf = read(".github/workflows/pages.yml");

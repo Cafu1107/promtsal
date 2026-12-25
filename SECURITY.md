@@ -7,6 +7,8 @@ Promtsal is a static site with no server of its own.
 - Your Gemini API key is sent only to `generativelanguage.googleapis.com`, straight from your browser, in the `x-goog-api-key` header. It never goes in a URL, and requests carry no cookies.
 - By default the key lives in `sessionStorage` and is gone when you close the tab. It goes to `localStorage` only if you tick **Remember on this device**. **Delete key** and **Delete all local data** in Settings remove it. Text that doesn't look like a key (spaces, line breaks, wrong length) is rejected before it is stored.
 - When the Settings dialog closes, the key is cleared from the page's input field.
+- **Shared address.** Every project under `cankaragoz11.github.io` counts as the same site to a browser, so a script on any of them could read a key you chose to remember. All of them are written by the same author and none reads it. If you don't want to rely on that, leave **Remember on this device** off, delete the key when you are done, or use the model built into Chrome.
+- If an error message from Google contains the key, it is masked before it is shown. Requests refuse redirects, so the key can't follow one to another host.
 - Requests to Google send only the site's origin (`https://cankaragoz11.github.io/`) as `Referer`, never the page path. Google needs it to honour a key's **Websites** restriction.
 - Each answer is capped at 16,384 output tokens so a runaway reply can't run up a bill on a paid key.
 
@@ -25,6 +27,7 @@ If you choose **This computer** in Settings, no key is used and Promtsal sends n
 ## How the repository is protected
 
 - `scripts/check.mjs` enforces all of the above (CSP rules, no `innerHTML`/`eval`, header-only key, origin-only Referer, key format, frame guard, SHA-pinned actions) and scans the repository for committed keys. CI runs it before every deploy.
+- `tests/browser/security.spec.mjs` attacks the page in a real browser before every deploy: hostile model answers, stored data, history files, share links, error messages, redirects and frames. It also checks that the key goes to one host, in one header. The same tests can run against the live site.
 - GitHub Actions are pinned to full commit SHAs, workflow tokens are read-only by default, and only the deploy job may write to Pages. Dependabot proposes action updates.
 - Secret scanning with push protection, CodeQL code scanning and Dependabot alerts are on. The `main` branch can't be force-pushed or deleted.
 

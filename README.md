@@ -38,6 +38,18 @@ English · [Türkçe](README.tr.md)
 
 Also: **Compare** writes the prompt in the other mode and shows both versions side by side, **Link** shares a prompt without a server, and the page can be installed as an app.
 
+## Browser extension
+
+The same tool, right where you type. On **ChatGPT, Claude and Gemini** a small **Fix prompt** button sits above the message box. Press it, check the result, answer the questions if there are any, and **Use it** puts the text in the box. On any other site, select the text, right-click and choose Promtsal, or press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>.
+
+![The Promtsal panel above Gemini's message box: the fixed prompt, what changed, and buttons to try again, copy or use it](docs/screenshots/extension-en.png)
+
+- It reads the text only when you ask, and writes to the box only when you press **Use it**.
+- The key stays in the extension's own storage. The site you are on can't see the key or the panel.
+- It works with your Gemini key or with the model built into Chrome, in the same four languages.
+
+It isn't in the Chrome Web Store. To install it in Chrome, Edge or another Chromium browser, run `node scripts/build-extension.mjs`, open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and choose `dist/extension`.
+
 ## Screenshots
 
 | Changes view | Phone, dark theme | Settings |
@@ -101,6 +113,7 @@ cd web && python -m http.server 8000   # open http://localhost:8000
 node --test "tests/*.test.mjs"         # engine tests
 node scripts/check.mjs                 # i18n parity, CSP rules, secret scan
 node scripts/build-artifact.mjs        # dist/promtsal.html for claude.ai
+node scripts/build-extension.mjs       # dist/extension for Chrome
 ```
 
 The project layout and ground rules are in [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -38,6 +38,18 @@
 
 Ayrıca: **Karşılaştır** promtu öteki modda da yazıp iki sürümü yan yana gösterir, **Bağlantı** promtu sunucusuz paylaşır, sayfa uygulama olarak kurulabilir.
 
+## Tarayıcı uzantısı
+
+Aynı araç, yazdığın yerde. **ChatGPT, Claude ve Gemini**'de mesaj kutusunun üstünde küçük bir **Promtu düzelt** düğmesi durur. Bas, sonucu kontrol et, soru varsa cevapla; **Bunu kullan** metni kutuya koyar. Başka bir sitede metni seç, sağ tıkla ve Promtsal'ı seç ya da <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>'ye bas.
+
+![Gemini'nin mesaj kutusunun üstündeki Promtsal paneli: düzeltilmiş promt, neyin değiştiği ve yeniden üretme, kopyalama, kullanma düğmeleri](docs/screenshots/extension-tr.png)
+
+- Metni yalnızca sen isteyince okur, kutuya yalnızca **Bunu kullan**'a basınca yazar.
+- Anahtar uzantının kendi deposunda durur. Bulunduğun site anahtarı da paneli de göremez.
+- Gemini anahtarınla ya da Chrome'un içindeki modelle, aynı dört dilde çalışır.
+
+Chrome Web Mağazası'nda yok. Chrome, Edge ya da Chromium tabanlı başka bir tarayıcıya kurmak için `node scripts/build-extension.mjs` komutunu çalıştır, `chrome://extensions` sayfasını aç, **Geliştirici modu**'nu aç, **Paketlenmemiş öğe yükle**'ye bas ve `dist/extension` klasörünü seç.
+
 ## Ekran görüntüleri
 
 | Fark görünümü | Telefon, koyu tema | Ayarlar |
@@ -101,6 +113,7 @@ cd web && python -m http.server 8000   # http://localhost:8000 adresini aç
 node --test "tests/*.test.mjs"         # motor testleri
 node scripts/check.mjs                 # i18n eşleşmesi, CSP kuralları, sır taraması
 node scripts/build-artifact.mjs        # claude.ai için dist/promtsal.html
+node scripts/build-extension.mjs       # Chrome için dist/extension
 ```
 
 Proje yapısı ve kurallar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.

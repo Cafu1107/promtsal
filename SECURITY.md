@@ -16,6 +16,15 @@ Promtsal is a static site with no server of its own.
 
 If you choose **This computer** in Settings, no key is used and Promtsal sends nothing over the network. The text goes to [Chrome's Prompt API](https://developer.chrome.com/docs/ai/prompt-api), which runs the model on your computer. Promtsal never starts the model download by itself, only when you press the button.
 
+## The browser extension
+
+- **The site you are on never gets the key.** The key is kept in the extension's own storage, closed to the part that runs inside web pages. Only the extension's background part knows it and talks to Google. By default the key is gone when Chrome closes.
+- **Nothing is read without a press.** The text is read when you press the button, the menu entry or the shortcut. It is written to the box only when you press **Use it**.
+- **The panel is closed to the page.** It sits in a closed shadow root, and only real clicks count, so a page's script can't read the result or press the buttons. Once you press **Use it**, the site can read the text, as with anything you type there.
+- **Few permissions.** Standing access covers `chatgpt.com`, `claude.ai`, `gemini.google.com` and the Gemini API. On any other site it gets access to one tab, for the click that asked for it. It loads no code from the internet, and its own pages have the same strict Content Security Policy as the website.
+- **A "Websites" restriction doesn't work here**, because an extension isn't a website. Use a separate key for it and restrict that key to the Gemini API.
+- A page could still hide the button under something else to trick you into pressing it. That would send the text in the box to Gemini with your key; the key itself stays hidden.
+
 ## How the page protects itself
 
 - **No third parties.** Fonts are self-hosted. The only other host the page can reach is the Gemini API. No analytics, no cookies, no tracking.
@@ -28,6 +37,7 @@ If you choose **This computer** in Settings, no key is used and Promtsal sends n
 
 - `scripts/check.mjs` enforces all of the above (CSP rules, no `innerHTML`/`eval`, header-only key, origin-only Referer, key format, frame guard, SHA-pinned actions) and scans the repository for committed keys. CI runs it before every deploy.
 - `tests/browser/security.spec.mjs` attacks the page in a real browser before every deploy: hostile model answers, stored data, history files, share links, error messages, redirects and frames. It also checks that the key goes to one host, in one header. The same tests can run against the live site.
+- `tests/browser/extension.spec.mjs` does the same for the extension, and `scripts/check.mjs` fails if it asks for a new permission.
 - GitHub Actions are pinned to full commit SHAs, workflow tokens are read-only by default, and only the deploy job may write to Pages. Dependabot proposes action updates.
 - Secret scanning with push protection, CodeQL code scanning and Dependabot alerts are on. The `main` branch can't be force-pushed or deleted.
 

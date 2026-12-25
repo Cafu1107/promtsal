@@ -21,7 +21,7 @@ English · [Türkçe](README.tr.md)
 ## Quick start
 
 1. Open **[cankaragoz11.github.io/promtsal](https://cankaragoz11.github.io/promtsal/)**.
-2. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and paste it in **Settings**.
+2. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and paste it in **Settings**. No key? In Chrome on a computer, choose **This computer** there instead ([what it can do](#faq)).
 3. Paste your prompt and press **Fix it** (or <kbd>Ctrl</kbd> + <kbd>Enter</kbd>).
 
 ## Features
@@ -46,7 +46,7 @@ Also: **Compare** writes the prompt in the other mode and shows both versions si
 
 ## Privacy and security
 
-- **No server, no tracking, no third parties.** Promtsal is a static page on GitHub Pages with self-hosted fonts. Prompts and the key go only to `generativelanguage.googleapis.com`.
+- **No server, no tracking, no third parties.** Promtsal is a static page on GitHub Pages with self-hosted fonts. Prompts and the key go only to `generativelanguage.googleapis.com`, or nowhere at all if you use the model built into Chrome.
 - **The key is yours.** It lives in `sessionStorage` and disappears when you close the tab. It moves to `localStorage` only if you tick **Remember on this device**. One click deletes it. Keys restricted to this website work, because Google gets the site's origin (never the path).
 - **Locked-down page.** A strict Content Security Policy allows no other network destination, no inline scripts and no `eval`. Trusted Types are enforced and nothing is rendered as HTML. The page refuses to run inside another site's frame.
 - **Share links stay off the server.** **Link** packs the prompt into the part of the address after `#`, which browsers do not send. Anyone who has the link can read the prompt, so treat it like the text itself.
@@ -60,7 +60,17 @@ Details and how to report a problem: [SECURITY.md](SECURITY.md).
 <details>
 <summary><b>Is it free?</b></summary>
 
-Promtsal is free. The Gemini API has a free tier with daily limits, which is usually enough for prompt editing. If you use a paid key, the page shows an estimate before you send and the real cost after, using Google's published prices (they were last checked on 2026-10-15 and may change).
+Promtsal is free. The Gemini API has a free tier with daily limits, which is usually enough for prompt editing. If you use a paid key, the page shows an estimate before you send and the real cost after, using Google's published prices (they were last checked on 2026-12-23 and may change).
+</details>
+
+<details>
+<summary><b>Can I use it without a key?</b></summary>
+
+Yes, in Chrome 148 or newer on a computer. Choose **This computer** in Settings and Promtsal uses [the model built into Chrome](https://developer.chrome.com/docs/ai/prompt-api). It is free, and Chrome says nothing you type is sent to Google or anyone else.
+
+- Chrome downloads the model once, about 4 GB. It needs 22 GB of free disk space, and a graphics card with more than 4 GB of memory or 16 GB of RAM.
+- It works with English, German and Spanish prompts. It doesn't support Turkish yet.
+- It is much smaller than Gemini, so it only cleans up. When we asked it to strengthen prompts, it made up requirements.
 </details>
 
 <details>
@@ -78,7 +88,7 @@ Check that you copied the whole key from AI Studio. If you added a **Websites** 
 <details>
 <summary><b>Can I use Claude or OpenAI instead?</b></summary>
 
-The website uses Gemini. The same code also builds into a single-file page for claude.ai (`node scripts/build-artifact.mjs`). Opened there, it uses Claude through your claude.ai account and needs no key.
+The website uses Gemini or the model built into Chrome. The same code also builds into a single-file page for claude.ai (`node scripts/build-artifact.mjs`). Opened there, it uses Claude through your claude.ai account and needs no key.
 </details>
 
 <details>

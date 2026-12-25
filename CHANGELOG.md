@@ -4,6 +4,14 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 
 ## Unreleased
 
+### Added
+- **Use it without a key** (website only). In Settings, choose **This computer** and Promtsal uses the model built into Chrome 148 and newer. It is free and the text never leaves the computer. Chrome downloads the model once, about 4 GB, and only after you press the button.
+  - It works with English, German and Spanish prompts. Chrome's model does not support Turkish yet, so Turkish text is refused with an explanation instead of being sent to a model that doesn't know it.
+  - It only cleans up. In our trials the small model invented requirements as soon as it was asked to strengthen a prompt, so **Strengthen** stays with Gemini.
+
+### Fixed
+- When a model forgot to close the prompt section, the list of changes ended up inside the prompt.
+
 ## 1.4.0 - 2026-12-24
 
 ### Accessibility

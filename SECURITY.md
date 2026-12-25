@@ -10,6 +10,10 @@ Promtsal is a static site with no server of its own.
 - Requests to Google send only the site's origin (`https://cankaragoz11.github.io/`) as `Referer`, never the page path. Google needs it to honour a key's **Websites** restriction.
 - Each answer is capped at 16,384 output tokens so a runaway reply can't run up a bill on a paid key.
 
+## The model built into Chrome
+
+If you choose **This computer** in Settings, no key is used and Promtsal sends nothing over the network. The text goes to [Chrome's Prompt API](https://developer.chrome.com/docs/ai/prompt-api), which runs the model on your computer. Promtsal never starts the model download by itself, only when you press the button.
+
 ## How the page protects itself
 
 - **No third parties.** Fonts are self-hosted. The only other host the page can reach is the Gemini API. No analytics, no cookies, no tracking.

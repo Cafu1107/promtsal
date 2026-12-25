@@ -21,7 +21,7 @@
 ## Hızlı başlangıç
 
 1. **[cankaragoz11.github.io/promtsal](https://cankaragoz11.github.io/promtsal/)** adresini aç.
-2. [Google AI Studio](https://aistudio.google.com/apikey)'dan ücretsiz bir Gemini API anahtarı al ve **Ayarlar**'a yapıştır.
+2. [Google AI Studio](https://aistudio.google.com/apikey)'dan ücretsiz bir Gemini API anahtarı al ve **Ayarlar**'a yapıştır. Anahtarın yoksa ve promtların İngilizce, Almanca ya da İspanyolcaysa, bilgisayardaki Chrome'da **Bu bilgisayar**'ı seçebilirsin ([ayrıntılar](#sss)).
 3. Promtunu yapıştır ve **Düzelt**'e bas (ya da <kbd>Ctrl</kbd> + <kbd>Enter</kbd>).
 
 ## Özellikler
@@ -46,7 +46,7 @@ Ayrıca: **Karşılaştır** promtu öteki modda da yazıp iki sürümü yan yan
 
 ## Gizlilik ve güvenlik
 
-- **Sunucu yok, takip yok, üçüncü taraf yok.** Promtsal fontları kendi içinde barındıran, GitHub Pages'te duran statik bir sayfa. Promtlar ve anahtar yalnızca `generativelanguage.googleapis.com` adresine gider.
+- **Sunucu yok, takip yok, üçüncü taraf yok.** Promtsal fontları kendi içinde barındıran, GitHub Pages'te duran statik bir sayfa. Promtlar ve anahtar yalnızca `generativelanguage.googleapis.com` adresine gider. Chrome'un içindeki modeli kullanırsan hiçbir yere gitmez.
 - **Anahtar senin.** `sessionStorage`'da durur ve sekmeyi kapatınca silinir. Yalnızca **Bu cihazda hatırla**'yı işaretlersen `localStorage`'a geçer. Tek tıkla silinir. Bu siteye kısıtlanmış anahtarlar çalışır, çünkü Google'a sitenin kökeni gider (sayfa yolu asla gitmez).
 - **Kilitli sayfa.** Sıkı bir Content Security Policy başka hiçbir adrese bağlantıya, satır içi scriptlere ve `eval`'e izin vermez. Trusted Types zorunludur, hiçbir şey HTML olarak basılmaz. Sayfa başka bir sitenin çerçevesi içinde çalışmayı reddeder.
 - **Paylaşım bağlantısı sunucuya gitmez.** **Bağlantı**, promtu adresin `#` işaretinden sonraki kısmına koyar; tarayıcılar bu kısmı sunucuya göndermez. Bağlantıyı alan herkes promtu okuyabilir, metnin kendisi gibi davran.
@@ -60,7 +60,17 @@ Ayrıntılar ve sorun bildirme: [SECURITY.md](SECURITY.md).
 <details>
 <summary><b>Ücretsiz mi?</b></summary>
 
-Promtsal ücretsiz. Gemini API'nin günlük limitli ücretsiz bir katmanı var ve promt düzeltmek için genelde yeterli. Ücretli anahtar kullanırsan sayfa göndermeden önce tahmini, sonra gerçek maliyeti Google'ın yayımladığı fiyatlarla gösterir (fiyatlar en son 15 Ekim 2026'da kontrol edildi, değişebilir).
+Promtsal ücretsiz. Gemini API'nin günlük limitli ücretsiz bir katmanı var ve promt düzeltmek için genelde yeterli. Ücretli anahtar kullanırsan sayfa göndermeden önce tahmini, sonra gerçek maliyeti Google'ın yayımladığı fiyatlarla gösterir (fiyatlar en son 23 Aralık 2026'da kontrol edildi, değişebilir).
+</details>
+
+<details>
+<summary><b>Anahtarsız kullanabilir miyim?</b></summary>
+
+Evet, bilgisayarda Chrome 148 ya da daha yenisiyle. Ayarlar'da **Bu bilgisayar**'ı seçersen Promtsal [Chrome'un içindeki modeli](https://developer.chrome.com/docs/ai/prompt-api) kullanır. Ücretsizdir ve Chrome'un belirttiğine göre yazdıkların Google'a ya da başka birine gönderilmez.
+
+- Chrome modeli bir kez indirir, yaklaşık 4 GB. 22 GB boş disk alanı ve 4 GB'tan fazla belleği olan bir ekran kartı ya da 16 GB RAM gerekir.
+- İngilizce, Almanca ve İspanyolca promtlarla çalışır. **Türkçeyi henüz desteklemiyor**, Türkçe için Gemini gerekir.
+- Gemini'den çok daha küçük olduğu için yalnızca temizler. Güçlendirmesini istediğimizde olmayan istekler uydurdu.
 </details>
 
 <details>
@@ -78,7 +88,7 @@ Anahtarı AI Studio'dan eksiksiz kopyaladığını kontrol et. Google Cloud Cons
 <details>
 <summary><b>Claude ya da OpenAI kullanabilir miyim?</b></summary>
 
-Web sitesi Gemini kullanıyor. Aynı kod claude.ai için tek dosyalık bir sayfaya da derlenebiliyor (`node scripts/build-artifact.mjs`). Orada açıldığında Claude'u senin claude.ai hesabınla kullanır, anahtar gerekmez.
+Web sitesi Gemini'yi ya da Chrome'un içindeki modeli kullanıyor. Aynı kod claude.ai için tek dosyalık bir sayfaya da derlenebiliyor (`node scripts/build-artifact.mjs`). Orada açıldığında Claude'u senin claude.ai hesabınla kullanır, anahtar gerekmez.
 </details>
 
 <details>

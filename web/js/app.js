@@ -1,6 +1,6 @@
 // Promtsal UI. Renders everything with textContent / DOM nodes (never innerHTML), so model output
 // and stored data can't inject markup. Two builds share this file:
-// - "web" (GitHub Pages): the visitor's own Gemini key, kept in this browser only.
+// - "web" (GitHub Pages): the visitor's own Gemini key, kept in this browser only, or Chrome's built-in model.
 // - "artifact" (claude.ai): Claude through the viewer's account; no key.
 (function () {
   "use strict";
@@ -86,7 +86,10 @@
   const pick = (list, v, d) => (list.includes(v) ? v : d);
   const isModelId = (v) => typeof v === "string" && /^[\w.-]{1,80}$/.test(v);
 
+  const AIS = ["gemini", "device"];
   const state = {
+    ai: pick(AIS, store.get("ai"), "gemini"),
+    device: "", // what Chrome says about its built-in model, see deviceState() in providers.js
     ui: pick(UI_LANGS, store.get("ui"), navLang),
     mode: pick(E.MODES, store.get("mode"), "boost"),
     target: pick(E.TARGETS, store.get("target"), "general"),
@@ -126,7 +129,7 @@
         .filter((q) => q && typeof q.q === "string")
         .map((q) => ({ q: q.q, options: strArr(q.options), answer: typeof q.answer === "string" ? q.answer : "" })),
       answered: (Array.isArray(h.answered) ? h.answered : []).filter((a) => a && typeof a.q === "string" && typeof a.a === "string"),
-      provider: h.provider === "claude" ? "claude" : h.provider === "gemini" ? "gemini" : "",
+      provider: pick(["claude", "gemini", "device"], h.provider, ""),
       model: isModelId(h.model) ? h.model : "",
       usage: h.usage && Number.isFinite(h.usage.input) ? { input: h.usage.input, output: h.usage.output || 0, thinking: h.usage.thinking || 0 } : null,
     };
@@ -154,7 +157,7 @@
     "healthList", "modeHint", "runBtn", "stopBtn", "provBtn", "estimate", "proof", "sampleBadge", "status", "out", "legend",
     "stats", "regenBtn", "cmpBtn", "cmpTab", "shareBtn", "copyBtn", "usage", "notes", "changesBox", "changes", "qBox", "qCount", "questions", "applyBtn",
     "hist", "histBtn", "histCount", "histClear", "histEmpty", "histList", "histSearch", "histNone", "histMsg", "histExport", "histImport", "histFile", "footText", "tplBtn", "setBtn",
-    "setDlg", "keyInput", "keyShow", "keyRemember", "keySave", "keyClear", "keyStatus", "modelClean", "modelBoost", "modelsHint",
+    "setDlg", "aiBody", "deviceBox", "deviceStatus", "deviceBar", "deviceGet", "keyInput", "keyShow", "keyRemember", "keySave", "keyClear", "keyStatus", "modelClean", "modelBoost", "modelsHint",
     "rulesInput", "rulesApply", "keepHistory", "wipeBtn", "wipeStatus", "tplDlg", "tplBuiltin", "tplMine", "tplMineEmpty", "tplName", "tplSave", "tplStatus"]) {
     ui[id] = $(id);
   }
@@ -166,6 +169,9 @@
   const fmtUSD = (c) => "$" + (c < 0.01 ? c.toFixed(4) : c.toFixed(3));
   const modelFor = (mode) => state.models[mode] || E.DEFAULT_MODELS[mode];
   const otherMode = (mode) => (mode === "clean" ? "boost" : "clean");
+  const onDevice = () => BUILD === "web" && state.ai === "device";
+  // Chrome's small model only cleans up. The visitor's own choice is kept for when they go back to Gemini.
+  const mode = () => (onDevice() ? "clean" : state.mode);
   const currentRules = () => (state.rulesOn ? state.rules : "");
 
   function applyI18n() {
@@ -208,7 +214,7 @@
   function errKey(code) {
     if (CLAUDE_GONE.has(code)) return "err.capability_disabled";
     const known = ["bad_key", "forbidden", "model_not_found", "bad_request", "rate_limited", "unavailable", "network", "refused",
-      "empty_completion", "prompt_too_large", "not_granted", "session_expired"];
+      "empty_completion", "prompt_too_large", "device_failed", "not_granted", "session_expired"];
     return known.includes(code) ? "err." + code : "err.generic";
   }
 
@@ -236,7 +242,11 @@
   function bindSeg(key, list, onChange) {
     const group = document.querySelector('.seg[data-key="' + key + '"]');
     const sync = () => {
-      for (const b of group.querySelectorAll("button")) setChosen(b, "aria-checked", b.dataset.v === state[key]);
+      for (const b of group.querySelectorAll("button")) {
+        const now = key === "mode" ? mode() : state[key];
+        b.disabled = key === "mode" && onDevice() && b.dataset.v !== now;
+        setChosen(b, "aria-checked", b.dataset.v === now);
+      }
     };
     group.addEventListener("click", (e) => {
       const b = e.target.closest("button");
@@ -255,7 +265,7 @@
   // Input: word count, health check with underlines, estimate
   // ---------------------------------------------------------------------------
   const updateSrcCount = () => { ui.srcCount.textContent = t("src.words", { n: fmtInt(E.words(ui.src.value)) }); };
-  const updateModeHint = () => { ui.modeHint.textContent = t("hint." + state.mode); };
+  const updateModeHint = () => { ui.modeHint.textContent = t(onDevice() ? "hint.device" : "hint." + state.mode); };
 
   function renderLint(text, marks) {
     const frag = document.createDocumentFragment();
@@ -308,12 +318,14 @@
   function updateEstimate() {
     const text = ui.src.value.trim();
     if (!text) { ui.estimate.textContent = ""; return; }
-    const req = E.buildRequest({ input: text, mode: state.mode, target: state.target, lang: state.lang, uiLang: state.ui, rules: currentRules() });
+    const req = E.buildRequest({ input: text, mode: mode(), target: state.target, lang: state.lang, uiLang: state.ui, rules: currentRules(), device: onDevice() });
     const inTok = Math.ceil(req.system.length / 4) + E.estimateTokens(req.user);
-    const outTok = E.estimateOutput(E.estimateTokens(text), state.mode);
+    const outTok = E.estimateOutput(E.estimateTokens(text), mode());
     let s = t("est.tokens", { in: fmtInt(inTok), out: fmtInt(outTok) });
     if (BUILD === "artifact") {
       s += " · " + t("est.claude");
+    } else if (onDevice()) {
+      s += " · " + t("est.device");
     } else {
       const c = E.cost(modelFor(state.mode), inTok, outTok);
       s += " · " + (c == null ? t("est.unknownPrice") : t("est.cost", { cost: fmtUSD(c) }) + " · " + t("est.free"));
@@ -325,6 +337,12 @@
     if (BUILD === "artifact") {
       ui.provBtn.textContent = t("prov.claude");
       ui.provBtn.classList.remove("need");
+      return;
+    }
+    if (onDevice()) {
+      const ready = state.device === "available";
+      ui.provBtn.textContent = t(ready || !state.device ? "prov.device" : "prov.deviceSetup");
+      ui.provBtn.classList.toggle("need", !!state.device && !ready);
       return;
     }
     const has = P.validKey(keyStore.get());
@@ -401,7 +419,7 @@
     ui.proof.dataset.view = state.view;
     ui.copyBtn.hidden = two;
     ui.shareBtn.hidden = two || !cur || BUILD !== "web" || !S.supported();
-    ui.cmpBtn.hidden = !cur || !!cur.example || !!state.alt;
+    ui.cmpBtn.hidden = !cur || !!cur.example || !!state.alt || onDevice();
     ui.legend.hidden = true;
     ui.out.className = "out";
     ui.out.removeAttribute("lang");
@@ -468,6 +486,7 @@
     if (cur.lang !== "same") parts.push(t("lang." + cur.lang));
     if (cur.model) parts.push(cur.model);
     else if (cur.provider === "claude") parts.push("Claude");
+    else if (cur.provider === "device") parts.push(t("prov.device"));
     ui.stats.textContent = parts.join(" · ");
 
     if (cur.usage) {
@@ -695,14 +714,22 @@
     const input = kind === "new" ? ui.src.value.trim() : cur.input;
     if (!input) { setStatus("st.needInput", "warn"); ui.src.focus(); return; }
     if (input.length > MAX_CHARS) { setStatus("st.tooLong", "warn"); return; }
-    const key = BUILD === "web" ? keyStore.get() : "";
-    if (BUILD === "web" && !P.validKey(key)) { setStatus("st.needKey", "warn"); openSettings(true); return; }
+    const device = onDevice();
+    const key = BUILD === "web" && !device ? keyStore.get() : "";
+    if (BUILD === "web" && !device && !P.validKey(key)) { setStatus("st.needKey", "warn"); openSettings(true); return; }
 
     // The other version keeps everything the shown one was made with, except the mode.
     const comparing = kind === "compare";
     const settings = comparing
       ? { mode: otherMode(cur.mode), target: cur.target, lang: cur.lang }
-      : { mode: state.mode, target: state.target, lang: state.lang };
+      : { mode: mode(), target: state.target, lang: state.lang };
+    const langs = device ? E.deviceLangs({ input, lang: settings.lang, uiLang: state.ui }) : null;
+    if (device) {
+      if (!langs) { setStatus("st.deviceLang", "warn"); return; }
+      // Never start a download of several gigabytes from here: that has its own button in Settings.
+      if (await checkDevice() !== "available") { setStatus("st.needModel", "warn"); openSettings(false); return; }
+      if (state.ctl) return;
+    }
     let answered = [], prev = "";
     const open = [];
     if (kind !== "new") answered = (cur.answered || []).slice();
@@ -713,12 +740,12 @@
       }
       prev = cur.prompt;
     }
-    const req = E.buildRequest({ input, ...settings, uiLang: state.ui, prev, answered, open, rules: currentRules() });
-    const model = BUILD === "web" ? modelFor(settings.mode) : "";
+    const req = E.buildRequest({ input, ...settings, uiLang: langs ? langs.notes : state.ui, prev, answered, open, rules: currentRules(), device });
+    const model = BUILD === "web" && !device ? modelFor(settings.mode) : "";
     const entry = {
       id: kind !== "new" && !comparing && !cur.example ? cur.id : newId(),
       ts: Date.now(), input, ...settings, prompt: "", changes: [], questions: [], answered,
-      provider: BUILD === "web" ? "gemini" : "claude", model, usage: null,
+      provider: BUILD === "web" ? state.ai : "claude", model, usage: null,
     };
 
     const ctl = new AbortController();
@@ -755,7 +782,9 @@
     };
 
     try {
-      const res = BUILD === "web"
+      const res = device
+        ? await P.deviceRun({ system: req.system, user: req.user, langs, signal: ctl.signal, onText })
+        : BUILD === "web"
         ? await P.geminiRun({ key, model, system: req.system, user: req.user, signal: ctl.signal, onText })
         : await P.claudeRun({ system: req.system, user: req.user, mode: settings.mode, signal: ctl.signal, onText, fresh: kind !== "new" });
       const p = E.parse(res.text, true);
@@ -945,6 +974,36 @@
   });
 
   // Settings ------------------------------------------------------------------
+  let downloading = false;
+  async function checkDevice() {
+    state.device = await P.deviceState();
+    renderAi();
+    updateProvider();
+    return state.device;
+  }
+  function renderAi() {
+    if (BUILD !== "web") return;
+    for (const n of document.querySelectorAll("[data-ai]")) n.hidden = n.dataset.ai !== state.ai;
+    ui.aiBody.textContent = t("ai.body." + state.ai);
+    ui.deviceBox.hidden = state.ai !== "device";
+    ui.deviceBar.hidden = !downloading;
+    ui.deviceGet.hidden = downloading || (state.device !== "downloadable" && state.device !== "downloading");
+    const now = downloading ? "downloading" : state.device;
+    const text = now ? t("ai.st." + now) : "";
+    // Rewriting the same text would make screen readers say it again.
+    if (ui.deviceStatus.textContent !== text) fstatus(ui.deviceStatus, text, now === "available" ? "ok" : now === "none" || now === "unavailable" ? "warn" : "");
+  }
+  ui.deviceGet.addEventListener("click", async () => {
+    downloading = true;
+    ui.deviceBar.value = 0;
+    renderAi();
+    let failed = false;
+    try { await P.deviceDownload((x) => { ui.deviceBar.value = x; }); } catch (e) { failed = true; }
+    downloading = false;
+    await checkDevice();
+    if (failed) fstatus(ui.deviceStatus, t("ai.st.failed"), "error");
+    else if (state.status && state.status.key === "st.needModel") setStatus("");
+  });
   function fillModelSelects() {
     const seen = new Set();
     const list = [];
@@ -977,6 +1036,8 @@
     ui.rulesApply.checked = state.rulesOn;
     ui.keepHistory.checked = state.keep;
     fillModelSelects();
+    renderAi();
+    if (onDevice()) checkDevice();
     showDialog(ui.setDlg);
     if (focusKey && BUILD === "web") ui.keyInput.focus();
   }
@@ -986,7 +1047,7 @@
     ui.keyInput.type = "password";
   });
   ui.setBtn.addEventListener("click", () => openSettings(false));
-  ui.provBtn.addEventListener("click", () => openSettings(BUILD === "web" && !keyStore.get()));
+  ui.provBtn.addEventListener("click", () => openSettings(BUILD === "web" && !onDevice() && !keyStore.get()));
 
   ui.keyShow.addEventListener("click", () => {
     const show = ui.keyInput.type === "password";
@@ -1071,6 +1132,10 @@
     state.rulesOn = true;
     state.keep = true;
     ui.keepHistory.checked = true;
+    state.ai = "gemini";
+    segSync.ai();
+    segSync.mode();
+    renderAi();
     state.modelList = null;
     state.models = { ...E.DEFAULT_MODELS };
     state.current = makeExample(state.ui);
@@ -1114,6 +1179,7 @@
       }
     }
     if (ui.tplDlg.open) renderTemplates();
+    renderAi();
     refreshAll();
   }
 
@@ -1122,6 +1188,16 @@
   bindSeg("target", E.TARGETS, () => { updateHealth(); updateEstimate(); });
   bindSeg("lang", E.LANGS, updateEstimate);
   bindSeg("ui", UI_LANGS, onUiLang);
+  bindSeg("ai", AIS, () => {
+    if (state.status && ["st.needKey", "st.needModel", "st.deviceLang"].includes(state.status.key)) setStatus("");
+    renderAi();
+    segSync.mode();
+    updateModeHint();
+    updateProvider();
+    updateEstimate();
+    render();
+    if (onDevice()) checkDevice();
+  });
   applyI18n();
 
   const draft = store.get("draft");
@@ -1134,6 +1210,7 @@
     setStatus("st.example");
   }
   refreshAll();
+  if (onDevice()) checkDevice();
   openShared();
 
   if (BUILD === "artifact") {

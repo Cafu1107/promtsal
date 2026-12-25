@@ -175,6 +175,19 @@
   </div>
   <div class="dlg-body">
     <section class="set-sec" data-build="web">
+      <h3 id="aiTitle" data-i18n="ai.title"></h3>
+      <div class="seg" role="radiogroup" aria-labelledby="aiTitle" data-key="ai">
+        <button type="button" role="radio" data-v="gemini" data-i18n="ai.gemini"></button>
+        <button type="button" role="radio" data-v="device" data-i18n="ai.device"></button>
+      </div>
+      <p id="aiBody" class="muted"></p>
+      <div id="deviceBox">
+        <p id="deviceStatus" class="fstatus" aria-live="polite"></p>
+        <progress id="deviceBar" class="bar" max="1" value="0" data-i18n-aria="ai.progress" hidden></progress>
+        <button id="deviceGet" class="btn primary small" type="button" data-i18n="ai.download" hidden></button>
+      </div>
+    </section>
+    <section class="set-sec" data-build="web" data-ai="gemini">
       <h3 data-i18n="key.title"></h3>
       <p class="muted" data-i18n="key.why"></p>
       <a class="extlink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" data-i18n="key.get"></a>
@@ -193,7 +206,7 @@
       <p class="warnbox" data-i18n="key.privacy"></p>
       <p class="muted small" data-i18n="key.restrict"></p>
     </section>
-    <section class="set-sec" data-build="web">
+    <section class="set-sec" data-build="web" data-ai="gemini">
       <h3 data-i18n="models.title"></h3>
       <div class="grid2">
         <label class="field"><span data-i18n="models.clean"></span><select id="modelClean"></select></label>

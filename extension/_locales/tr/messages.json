@@ -1,0 +1,242 @@
+{
+  "name": {
+    "message": "Promtsal"
+  },
+  "description": {
+    "message": "ChatGPT, Claude ve Gemini kutusundaki promtu temizler, eksik bilgiyi tahmin etmek yerine sorar."
+  },
+  "settings": {
+    "message": "Promtsal ayarları"
+  },
+  "menu": {
+    "message": "Bu promtu Promtsal ile düzelt"
+  },
+  "button": {
+    "message": "Promtu düzelt"
+  },
+  "mode": {
+    "message": "Mod"
+  },
+  "clean": {
+    "message": "Temizle"
+  },
+  "boost": {
+    "message": "Güçlendir"
+  },
+  "close": {
+    "message": "Kapat"
+  },
+  "openSettings": {
+    "message": "Ayarları aç"
+  },
+  "result": {
+    "message": "Düzeltilmiş promt, üzerinde değişiklik yapabilirsin"
+  },
+  "changes": {
+    "message": "Ne değişti"
+  },
+  "questions": {
+    "message": "Sana sorular"
+  },
+  "apply": {
+    "message": "Cevaplarımla güncelle"
+  },
+  "copy": {
+    "message": "Kopyala"
+  },
+  "copied": {
+    "message": "Kopyalandı"
+  },
+  "copyBlocked": {
+    "message": "Kopyalama engellendi. Metin seçildi, Ctrl+C ile kopyala."
+  },
+  "again": {
+    "message": "Yeniden üret"
+  },
+  "use": {
+    "message": "Bunu kullan"
+  },
+  "thinking": {
+    "message": "Düzeltiliyor…"
+  },
+  "ready": {
+    "message": "Hazır. Göz at, sonra kullan."
+  },
+  "readyAsks": {
+    "message": "Hazır. Eksik bilgiler var, aşağıdaki sorulara bak."
+  },
+  "truncated": {
+    "message": "Yanıt yarıda kesildi. Daha kısa bir metinle tekrar dene."
+  },
+  "boxGone": {
+    "message": "Mesaj kutusu artık yok. Metni kopyala."
+  },
+  "boxChanged": {
+    "message": "Kutudaki metin bu arada değişti. Yine de değiştirmek için tekrar bas."
+  },
+  "boxRefused": {
+    "message": "Bu site metni kabul etmedi. Kopyalayıp kendin yapıştır."
+  },
+  "err_empty": {
+    "message": "Önce kutuya bir promt yaz."
+  },
+  "err_need_key": {
+    "message": "Promtsal'ın çalışması için bir Gemini anahtarı ya da Chrome'un içindeki model gerekir. Ayarlardan bir kez kur."
+  },
+  "err_device_lang": {
+    "message": "Chrome'un içindeki model bu dili bilmiyor. İngilizce, Almanca ve İspanyolca metinlerde çalışır. Türkçe için ayarlardan Gemini'yi seç."
+  },
+  "err_device_setup": {
+    "message": "Chrome'un içindeki model bu bilgisayarda henüz hazır değil."
+  },
+  "err_device_failed": {
+    "message": "Chrome'un içindeki model yanıt veremedi. Tekrar dene."
+  },
+  "err_bad_key": {
+    "message": "API anahtarı geçersiz. Ayarlardan kontrol et."
+  },
+  "err_forbidden": {
+    "message": "Google bu anahtarı reddetti. Web sitelerine kısıtlanmış anahtar uzantıda çalışmaz; bu kısıtlama olmadan bir anahtar oluştur."
+  },
+  "err_model_not_found": {
+    "message": "Bu model senin anahtarınla kullanılamıyor. Promtsal'ı güncelle ya da öteki modu dene."
+  },
+  "err_rate_limited": {
+    "message": "Kota ya da hız limiti doldu. Biraz bekleyip tekrar dene."
+  },
+  "err_unavailable": {
+    "message": "Gemini şu an yoğun. Biraz sonra tekrar dene."
+  },
+  "err_network": {
+    "message": "Bağlantı kurulamadı. İnternetini kontrol et."
+  },
+  "err_refused": {
+    "message": "Model bu metni düzenlemedi. Metni değiştirip tekrar dene."
+  },
+  "err_empty_completion": {
+    "message": "Boş yanıt geldi. Tekrar dene."
+  },
+  "err_prompt_too_large": {
+    "message": "Metin çok uzun. Daha kısa bir bölümle dene."
+  },
+  "err_reload": {
+    "message": "Promtsal güncellendi. Bu sayfayı yenileyip tekrar dene."
+  },
+  "err_generic": {
+    "message": "Bir sorun oldu. Tekrar dene."
+  },
+  "intro": {
+    "message": "ChatGPT, Claude ve Gemini'nin mesaj kutusunda, dağınık promtu anlaşılır hâle getiren küçük bir düğme."
+  },
+  "ai": {
+    "message": "Düzeltmeyi hangi yapay zekâ yapsın"
+  },
+  "geminiBody": {
+    "message": "Google'ın modeli, internet üzerinden. En iyi sonuç, bütün diller. Kendi anahtarın gerekir, anahtar ücretsizdir."
+  },
+  "device": {
+    "message": "Bu bilgisayar"
+  },
+  "deviceBody": {
+    "message": "Chrome'un içindeki model. Anahtar istemez, ücretsizdir, metnin bu bilgisayardan çıkmaz. Yalnızca temizler. İngilizce, Almanca ve İspanyolca bilir, Türkçeyi henüz bilmiyor."
+  },
+  "download": {
+    "message": "Modeli indir"
+  },
+  "downloading": {
+    "message": "Model indiriliyor"
+  },
+  "device_none": {
+    "message": "Bu tarayıcıda yok. Bilgisayarda Chrome 148 ya da daha yenisi gerekir."
+  },
+  "device_unavailable": {
+    "message": "Chrome bu modeli bu bilgisayarda çalıştıramıyor. 22 GB boş disk alanı ve 4 GB'tan fazla belleği olan bir ekran kartı ya da 16 GB RAM gerekir."
+  },
+  "device_downloadable": {
+    "message": "Chrome modeli bir kez indirir, yaklaşık 4 GB."
+  },
+  "device_downloading": {
+    "message": "Chrome modeli indiriyor. Bu birkaç dakika sürebilir."
+  },
+  "device_available": {
+    "message": "Kullanıma hazır."
+  },
+  "device_failed": {
+    "message": "İndirme tamamlanmadı. Tekrar dene."
+  },
+  "keyTitle": {
+    "message": "Gemini API anahtarı"
+  },
+  "keyGet": {
+    "message": "Ücretsiz anahtar al (Google AI Studio)"
+  },
+  "keyLabel": {
+    "message": "API anahtarı"
+  },
+  "keySaved": {
+    "message": "Kayıtlı bir anahtar var"
+  },
+  "remember": {
+    "message": "Bu cihazda hatırla. İşaretlemezsen Chrome kapanınca anahtar silinir."
+  },
+  "save": {
+    "message": "Kaydet ve test et"
+  },
+  "forget": {
+    "message": "Anahtarı sil"
+  },
+  "keyEmpty": {
+    "message": "Önce anahtarı yapıştır."
+  },
+  "keyShape": {
+    "message": "Bu bir API anahtarına benzemiyor. Boşluk ya da satır sonu olmadan yapıştır."
+  },
+  "keyTesting": {
+    "message": "Test ediliyor…"
+  },
+  "keyOk": {
+    "message": "Anahtar çalışıyor. Sohbetine dönebilirsin."
+  },
+  "keyUntested": {
+    "message": "Anahtar kaydedildi ama test edilemedi."
+  },
+  "keyGone": {
+    "message": "Anahtar silindi."
+  },
+  "keyNote": {
+    "message": "Ücretsiz katmanda Google gönderdiğin metni ürünlerini geliştirmek için kullanabilir. Şifre, kişisel veri ya da gizli bilgi içeren promt gönderme."
+  },
+  "keyRestrict": {
+    "message": "Bu uzantı için ayrı bir anahtar oluştur. Google Cloud Console'da kısıtlayacaksan web sitelerine değil, Gemini API'ye kısıtla."
+  },
+  "modeTitle": {
+    "message": "Düğme ne yapsın"
+  },
+  "boostBody": {
+    "message": "Temizler, sonra yapı kurar. Eksik bilgiyi uydurmaz, sana sorar."
+  },
+  "cleanBody": {
+    "message": "Yazım hatalarını, dolgu kelimeleri ve tekrarları düzeltir. Hiçbir şey eklemez."
+  },
+  "rulesTitle": {
+    "message": "Kurallarım"
+  },
+  "rulesBody": {
+    "message": "Her düzeltmede uygulanacak tercihlerin. Örneğin: cevaplar kısa olsun."
+  },
+  "howTitle": {
+    "message": "Nasıl kullanılır"
+  },
+  "how1": {
+    "message": "chatgpt.com, claude.ai ve gemini.google.com'da promtunu yaz, kutunun üstündeki düğmeye bas."
+  },
+  "how2": {
+    "message": "Başka bir sitede metni seç, sağ tıkla ve Promtsal'ı seç."
+  },
+  "how3": {
+    "message": "Klavyeden: Alt+Shift+P."
+  },
+  "privacy": {
+    "message": "Promtsal metni yalnızca düğmeye bastığında okur, kutuya yalnızca \"Bunu kullan\"a bastığında yazar. Açık olan site anahtarını göremez."
+  }
+}

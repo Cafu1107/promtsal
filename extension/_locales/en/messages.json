@@ -1,0 +1,242 @@
+{
+  "name": {
+    "message": "Promtsal"
+  },
+  "description": {
+    "message": "Cleans up the prompt in the ChatGPT, Claude or Gemini box and asks about missing details instead of guessing."
+  },
+  "settings": {
+    "message": "Promtsal settings"
+  },
+  "menu": {
+    "message": "Fix this prompt with Promtsal"
+  },
+  "button": {
+    "message": "Fix prompt"
+  },
+  "mode": {
+    "message": "Mode"
+  },
+  "clean": {
+    "message": "Clean up"
+  },
+  "boost": {
+    "message": "Strengthen"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "openSettings": {
+    "message": "Open settings"
+  },
+  "result": {
+    "message": "Fixed prompt, you can edit it"
+  },
+  "changes": {
+    "message": "What changed"
+  },
+  "questions": {
+    "message": "Questions for you"
+  },
+  "apply": {
+    "message": "Update with my answers"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyBlocked": {
+    "message": "Copying was blocked. The text is selected, press Ctrl+C."
+  },
+  "again": {
+    "message": "Try again"
+  },
+  "use": {
+    "message": "Use it"
+  },
+  "thinking": {
+    "message": "Working on it…"
+  },
+  "ready": {
+    "message": "Ready. Check it, then use it."
+  },
+  "readyAsks": {
+    "message": "Ready. Some details are missing, see the questions below."
+  },
+  "truncated": {
+    "message": "The answer was cut short. Try again with a shorter text."
+  },
+  "boxGone": {
+    "message": "The message box is no longer there. Copy the text instead."
+  },
+  "boxChanged": {
+    "message": "The text in the box has changed since then. Press again to replace it anyway."
+  },
+  "boxRefused": {
+    "message": "This site didn't accept the text. Copy it and paste it yourself."
+  },
+  "err_empty": {
+    "message": "Write a prompt in the box first."
+  },
+  "err_need_key": {
+    "message": "Promtsal needs a Gemini key, or the model built into Chrome. Set it up once in the settings."
+  },
+  "err_device_lang": {
+    "message": "The model built into Chrome doesn't know this language. It works with English, German and Spanish. For others, choose Gemini in the settings."
+  },
+  "err_device_setup": {
+    "message": "The model built into Chrome isn't ready on this computer yet."
+  },
+  "err_device_failed": {
+    "message": "The model built into Chrome couldn't answer. Try again."
+  },
+  "err_bad_key": {
+    "message": "The API key is invalid. Check it in the settings."
+  },
+  "err_forbidden": {
+    "message": "Google refused this key. A key restricted to websites doesn't work in an extension; create one without that restriction."
+  },
+  "err_model_not_found": {
+    "message": "This model isn't available for your key. Update Promtsal or try the other mode."
+  },
+  "err_rate_limited": {
+    "message": "Quota or rate limit reached. Wait a little and try again."
+  },
+  "err_unavailable": {
+    "message": "Gemini is busy right now. Try again shortly."
+  },
+  "err_network": {
+    "message": "Couldn't connect. Check your internet connection."
+  },
+  "err_refused": {
+    "message": "The model didn't edit this text. Change it and try again."
+  },
+  "err_empty_completion": {
+    "message": "The answer came back empty. Try again."
+  },
+  "err_prompt_too_large": {
+    "message": "The text is too long. Try a shorter part."
+  },
+  "err_reload": {
+    "message": "Promtsal was updated. Reload this page and try again."
+  },
+  "err_generic": {
+    "message": "Something went wrong. Try again."
+  },
+  "intro": {
+    "message": "A small button at the message box of ChatGPT, Claude and Gemini that turns a messy prompt into a clear one."
+  },
+  "ai": {
+    "message": "Which AI does the fixing"
+  },
+  "geminiBody": {
+    "message": "Google's model, over the internet. Best results, every language. Needs your own key, which is free."
+  },
+  "device": {
+    "message": "This computer"
+  },
+  "deviceBody": {
+    "message": "The model built into Chrome. No key, free, and your text stays on this computer. It only cleans up. English, German and Spanish, not Turkish yet."
+  },
+  "download": {
+    "message": "Download the model"
+  },
+  "downloading": {
+    "message": "Downloading the model"
+  },
+  "device_none": {
+    "message": "This browser doesn't have it. It needs Chrome 148 or newer on a computer."
+  },
+  "device_unavailable": {
+    "message": "Chrome can't run it on this computer. It needs 22 GB of free disk space, and a graphics card with more than 4 GB of memory or 16 GB of RAM."
+  },
+  "device_downloadable": {
+    "message": "Chrome downloads the model once, about 4 GB."
+  },
+  "device_downloading": {
+    "message": "Chrome is downloading the model. This can take a few minutes."
+  },
+  "device_available": {
+    "message": "Ready to use."
+  },
+  "device_failed": {
+    "message": "The download didn't finish. Try again."
+  },
+  "keyTitle": {
+    "message": "Gemini API key"
+  },
+  "keyGet": {
+    "message": "Get a free key (Google AI Studio)"
+  },
+  "keyLabel": {
+    "message": "API key"
+  },
+  "keySaved": {
+    "message": "A key is saved"
+  },
+  "remember": {
+    "message": "Remember on this device. Otherwise the key is deleted when Chrome closes."
+  },
+  "save": {
+    "message": "Save and test"
+  },
+  "forget": {
+    "message": "Delete key"
+  },
+  "keyEmpty": {
+    "message": "Paste the key first."
+  },
+  "keyShape": {
+    "message": "That doesn't look like an API key. Paste it without spaces or line breaks."
+  },
+  "keyTesting": {
+    "message": "Testing…"
+  },
+  "keyOk": {
+    "message": "The key works. You can go back to your chat."
+  },
+  "keyUntested": {
+    "message": "The key was saved, but it couldn't be tested."
+  },
+  "keyGone": {
+    "message": "The key was deleted."
+  },
+  "keyNote": {
+    "message": "On the free tier, Google may use what you send to improve its products. Don't send passwords, personal data or secrets."
+  },
+  "keyRestrict": {
+    "message": "Create a separate key for this extension. If you restrict it in Google Cloud Console, restrict it to the Gemini API, not to websites."
+  },
+  "modeTitle": {
+    "message": "What the button does"
+  },
+  "boostBody": {
+    "message": "Cleans up, then adds structure. Asks you instead of inventing missing details."
+  },
+  "cleanBody": {
+    "message": "Fixes typos, filler words and repetition. Adds nothing."
+  },
+  "rulesTitle": {
+    "message": "My rules"
+  },
+  "rulesBody": {
+    "message": "Preferences applied to every fix, for example: keep answers short."
+  },
+  "howTitle": {
+    "message": "How to use it"
+  },
+  "how1": {
+    "message": "On chatgpt.com, claude.ai and gemini.google.com, write your prompt and press the button above the box."
+  },
+  "how2": {
+    "message": "On any other site, select the text, right-click and choose Promtsal."
+  },
+  "how3": {
+    "message": "From the keyboard: Alt+Shift+P."
+  },
+  "privacy": {
+    "message": "Promtsal reads the text only when you press the button, and writes to the box only when you press Use it. The site never sees your key."
+  }
+}

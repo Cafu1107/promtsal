@@ -1,0 +1,242 @@
+{
+  "name": {
+    "message": "Promtsal"
+  },
+  "description": {
+    "message": "Räumt den Prompt im Eingabefeld von ChatGPT, Claude oder Gemini auf und fragt nach, statt zu raten."
+  },
+  "settings": {
+    "message": "Promtsal-Einstellungen"
+  },
+  "menu": {
+    "message": "Diesen Prompt mit Promtsal verbessern"
+  },
+  "button": {
+    "message": "Prompt verbessern"
+  },
+  "mode": {
+    "message": "Modus"
+  },
+  "clean": {
+    "message": "Aufräumen"
+  },
+  "boost": {
+    "message": "Schärfen"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "openSettings": {
+    "message": "Einstellungen öffnen"
+  },
+  "result": {
+    "message": "Verbesserter Prompt, du kannst ihn bearbeiten"
+  },
+  "changes": {
+    "message": "Was sich geändert hat"
+  },
+  "questions": {
+    "message": "Fragen an dich"
+  },
+  "apply": {
+    "message": "Mit meinen Antworten aktualisieren"
+  },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "copyBlocked": {
+    "message": "Kopieren wurde blockiert. Der Text ist markiert, drücke Strg+C."
+  },
+  "again": {
+    "message": "Noch einmal"
+  },
+  "use": {
+    "message": "Übernehmen"
+  },
+  "thinking": {
+    "message": "Wird bearbeitet…"
+  },
+  "ready": {
+    "message": "Fertig. Prüfe ihn und übernimm ihn dann."
+  },
+  "readyAsks": {
+    "message": "Fertig. Einige Angaben fehlen, siehe die Fragen unten."
+  },
+  "truncated": {
+    "message": "Die Antwort wurde abgeschnitten. Versuche es mit einem kürzeren Text."
+  },
+  "boxGone": {
+    "message": "Das Eingabefeld ist nicht mehr da. Kopiere den Text stattdessen."
+  },
+  "boxChanged": {
+    "message": "Der Text im Feld hat sich inzwischen geändert. Drücke noch einmal, um ihn trotzdem zu ersetzen."
+  },
+  "boxRefused": {
+    "message": "Diese Seite hat den Text nicht angenommen. Kopiere ihn und füge ihn selbst ein."
+  },
+  "err_empty": {
+    "message": "Schreibe zuerst einen Prompt in das Feld."
+  },
+  "err_need_key": {
+    "message": "Promtsal braucht einen Gemini-Schlüssel oder das in Chrome eingebaute Modell. Richte es einmal in den Einstellungen ein."
+  },
+  "err_device_lang": {
+    "message": "Das in Chrome eingebaute Modell kennt diese Sprache nicht. Es funktioniert mit Englisch, Deutsch und Spanisch. Wähle sonst Gemini in den Einstellungen."
+  },
+  "err_device_setup": {
+    "message": "Das in Chrome eingebaute Modell ist auf diesem Computer noch nicht bereit."
+  },
+  "err_device_failed": {
+    "message": "Das in Chrome eingebaute Modell konnte nicht antworten. Versuche es noch einmal."
+  },
+  "err_bad_key": {
+    "message": "Der API-Schlüssel ist ungültig. Prüfe ihn in den Einstellungen."
+  },
+  "err_forbidden": {
+    "message": "Google hat diesen Schlüssel abgelehnt. Ein auf Websites beschränkter Schlüssel funktioniert in einer Erweiterung nicht; erstelle einen ohne diese Beschränkung."
+  },
+  "err_model_not_found": {
+    "message": "Dieses Modell ist mit deinem Schlüssel nicht verfügbar. Aktualisiere Promtsal oder versuche den anderen Modus."
+  },
+  "err_rate_limited": {
+    "message": "Kontingent oder Ratenlimit erreicht. Warte kurz und versuche es noch einmal."
+  },
+  "err_unavailable": {
+    "message": "Gemini ist gerade ausgelastet. Versuche es gleich noch einmal."
+  },
+  "err_network": {
+    "message": "Keine Verbindung. Prüfe deine Internetverbindung."
+  },
+  "err_refused": {
+    "message": "Das Modell hat diesen Text nicht bearbeitet. Ändere ihn und versuche es noch einmal."
+  },
+  "err_empty_completion": {
+    "message": "Es kam eine leere Antwort zurück. Versuche es noch einmal."
+  },
+  "err_prompt_too_large": {
+    "message": "Der Text ist zu lang. Versuche es mit einem kürzeren Teil."
+  },
+  "err_reload": {
+    "message": "Promtsal wurde aktualisiert. Lade diese Seite neu und versuche es noch einmal."
+  },
+  "err_generic": {
+    "message": "Etwas ist schiefgelaufen. Versuche es noch einmal."
+  },
+  "intro": {
+    "message": "Eine kleine Schaltfläche am Eingabefeld von ChatGPT, Claude und Gemini, die aus einem wirren Prompt einen klaren macht."
+  },
+  "ai": {
+    "message": "Welche KI verbessert"
+  },
+  "geminiBody": {
+    "message": "Googles Modell, über das Internet. Beste Ergebnisse, alle Sprachen. Braucht deinen eigenen, kostenlosen Schlüssel."
+  },
+  "device": {
+    "message": "Dieser Computer"
+  },
+  "deviceBody": {
+    "message": "Das in Chrome eingebaute Modell. Kein Schlüssel, kostenlos, und dein Text bleibt auf diesem Computer. Es räumt nur auf. Englisch, Deutsch und Spanisch, noch kein Türkisch."
+  },
+  "download": {
+    "message": "Modell herunterladen"
+  },
+  "downloading": {
+    "message": "Modell wird heruntergeladen"
+  },
+  "device_none": {
+    "message": "Dieser Browser hat es nicht. Nötig ist Chrome 148 oder neuer auf einem Computer."
+  },
+  "device_unavailable": {
+    "message": "Chrome kann es auf diesem Computer nicht ausführen. Nötig sind 22 GB freier Speicherplatz sowie eine Grafikkarte mit mehr als 4 GB Speicher oder 16 GB RAM."
+  },
+  "device_downloadable": {
+    "message": "Chrome lädt das Modell einmal herunter, etwa 4 GB."
+  },
+  "device_downloading": {
+    "message": "Chrome lädt das Modell herunter. Das kann einige Minuten dauern."
+  },
+  "device_available": {
+    "message": "Einsatzbereit."
+  },
+  "device_failed": {
+    "message": "Der Download wurde nicht abgeschlossen. Versuche es noch einmal."
+  },
+  "keyTitle": {
+    "message": "Gemini-API-Schlüssel"
+  },
+  "keyGet": {
+    "message": "Kostenlosen Schlüssel holen (Google AI Studio)"
+  },
+  "keyLabel": {
+    "message": "API-Schlüssel"
+  },
+  "keySaved": {
+    "message": "Ein Schlüssel ist gespeichert"
+  },
+  "remember": {
+    "message": "Auf diesem Gerät merken. Sonst wird der Schlüssel gelöscht, wenn Chrome geschlossen wird."
+  },
+  "save": {
+    "message": "Speichern und testen"
+  },
+  "forget": {
+    "message": "Schlüssel löschen"
+  },
+  "keyEmpty": {
+    "message": "Füge zuerst den Schlüssel ein."
+  },
+  "keyShape": {
+    "message": "Das sieht nicht nach einem API-Schlüssel aus. Füge ihn ohne Leerzeichen und Zeilenumbrüche ein."
+  },
+  "keyTesting": {
+    "message": "Wird getestet…"
+  },
+  "keyOk": {
+    "message": "Der Schlüssel funktioniert. Du kannst zu deinem Chat zurückkehren."
+  },
+  "keyUntested": {
+    "message": "Der Schlüssel wurde gespeichert, konnte aber nicht getestet werden."
+  },
+  "keyGone": {
+    "message": "Der Schlüssel wurde gelöscht."
+  },
+  "keyNote": {
+    "message": "In der kostenlosen Stufe darf Google deine Eingaben zur Verbesserung seiner Produkte nutzen. Sende keine Passwörter, persönlichen Daten oder Geheimnisse."
+  },
+  "keyRestrict": {
+    "message": "Erstelle für diese Erweiterung einen eigenen Schlüssel. Wenn du ihn in der Google Cloud Console beschränkst, dann auf die Gemini API, nicht auf Websites."
+  },
+  "modeTitle": {
+    "message": "Was die Schaltfläche tut"
+  },
+  "boostBody": {
+    "message": "Räumt auf und strukturiert dann. Fragt nach, statt fehlende Angaben zu erfinden."
+  },
+  "cleanBody": {
+    "message": "Korrigiert Tippfehler, Füllwörter und Wiederholungen. Fügt nichts hinzu."
+  },
+  "rulesTitle": {
+    "message": "Meine Regeln"
+  },
+  "rulesBody": {
+    "message": "Vorlieben, die immer gelten, zum Beispiel: Antworten kurz halten."
+  },
+  "howTitle": {
+    "message": "So benutzt du es"
+  },
+  "how1": {
+    "message": "Schreibe auf chatgpt.com, claude.ai oder gemini.google.com deinen Prompt und drücke die Schaltfläche über dem Feld."
+  },
+  "how2": {
+    "message": "Markiere auf anderen Seiten den Text, klicke rechts und wähle Promtsal."
+  },
+  "how3": {
+    "message": "Mit der Tastatur: Alt+Umschalt+P."
+  },
+  "privacy": {
+    "message": "Promtsal liest den Text nur, wenn du die Schaltfläche drückst, und schreibt nur ins Feld, wenn du „Übernehmen“ drückst. Die Seite sieht deinen Schlüssel nie."
+  }
+}

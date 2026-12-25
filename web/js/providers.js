@@ -1,5 +1,6 @@
-// Promtsal providers. Both return { text, truncated, usage } or throw { code, message, text? }.
+// Promtsal providers. All return { text, truncated, usage } or throw { code, message, text? }.
 // - Gemini: the visitor's own API key, sent from the browser straight to Google. No server in between.
+// - Device: the model built into Chrome (Prompt API). It runs on the visitor's computer; no key, no network.
 // - Claude: only inside claude.ai, through the artifact runtime (the viewer's own Claude account).
 (function (root) {
   "use strict";
@@ -126,6 +127,62 @@
     };
   }
 
+  // Chrome's built-in model: https://developer.chrome.com/docs/ai/prompt-api
+  // Chrome wants the same languages in availability() and create(), and refuses any that are not on its list.
+  const deviceOpts = (l) => ({
+    expectedInputs: [{ type: "text", languages: [...new Set(["en", l.input])] }], // the instructions are in English
+    expectedOutputs: [{ type: "text", languages: [...new Set([l.output, l.notes])] }],
+  });
+  const EN = { input: "en", output: "en", notes: "en" };
+
+  /** "none" (no such API here), "unavailable", "downloadable", "downloading" or "available". */
+  async function deviceState() {
+    if (!root.LanguageModel) return "none";
+    try { return await root.LanguageModel.availability(deviceOpts(EN)); } catch (e) { return "unavailable"; }
+  }
+
+  function deviceError(e, text) {
+    const name = e && e.name;
+    if (e && e.code && !name) return e; // one of ours
+    if (name === "AbortError") return fail("cancelled", "", text);
+    if (name === "QuotaExceededError") return fail("prompt_too_large", e.message, text);
+    return fail("device_failed", e && e.message, text);
+  }
+
+  /** Has Chrome download the model. Must be called from a click. onProgress gets 0 to 1. */
+  async function deviceDownload(onProgress) {
+    try {
+      const s = await root.LanguageModel.create({
+        ...deviceOpts(EN),
+        monitor: (m) => m.addEventListener("downloadprogress", (e) => onProgress(e.loaded)),
+      });
+      s.destroy();
+    } catch (e) { throw deviceError(e); }
+  }
+
+  async function deviceRun({ system, user, langs, signal, onText }) {
+    let s = null, text = "";
+    try {
+      s = await root.LanguageModel.create({ ...deviceOpts(langs), signal, initialPrompts: [{ role: "system", content: system }] });
+      // The answer needs about as much room as the text. Without it the model would stop halfway.
+      const size = await s.measureContextUsage(user);
+      if (s.contextUsage + size * 2 > s.contextWindow) throw fail("prompt_too_large");
+      const reader = s.promptStreaming(user, { signal }).getReader();
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        text += value;
+        if (onText) onText(text);
+      }
+    } catch (e) {
+      throw deviceError(e, text);
+    } finally {
+      if (s) s.destroy();
+    }
+    if (!text.trim()) throw fail("empty_completion");
+    return { text, truncated: !/<\/prompt>|<changes>/.test(text), usage: null };
+  }
+
   // claude.ai artifact runtime: `claude.use("sample")` resolves a function, or null where it cannot run.
   let samplePromise = null;
   function claudeSample() {
@@ -153,5 +210,5 @@
   // is stored or sent, so a pasted line break or stray text never ends up in storage.
   const validKey = (k) => typeof k === "string" && /^[\x21-\x7e]{20,256}$/.test(k);
 
-  PS.providers = { geminiModels, geminiRun, claudeSample, claudeRun, validKey, MAX_OUTPUT_TOKENS };
+  PS.providers = { geminiModels, geminiRun, deviceState, deviceDownload, deviceRun, claudeSample, claudeRun, validKey, MAX_OUTPUT_TOKENS };
 })(typeof window !== "undefined" ? window : globalThis);

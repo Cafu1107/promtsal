@@ -213,3 +213,29 @@ test("German and Spanish words are left alone in English and Turkish text", () =
   assert.deepEqual(words("I was wondering whether you list the files of this folder."), ["i was wondering"]);
   assert.deepEqual(words("Baue eine Website, einfach und modern, als Liste von Schritten."), [], "einfach also means simple");
 });
+test("parse: a forgotten </prompt> does not pull the other sections into the prompt", () => {
+  const p = E.parse('<prompt>\nFix the login page.\n\n<changes>\n- One\n</changes>\n<questions>\n{"q": "Which?"}\n</questions>', true);
+  assert.equal(p.prompt, "Fix the login page.");
+  assert.deepEqual(plain(p.changes), ["One"]);
+  assert.equal(p.questions.length, 1);
+  // A prompt that merely mentions the tag in a sentence keeps it.
+  assert.equal(E.parse("<prompt>\nPut it in a <changes> tag.\n</prompt>", true).prompt, "Put it in a <changes> tag.");
+});
+test("deviceLangs: only languages Chrome's model accepts", () => {
+  const f = (input, uiLang, lang = "same") => plain(E.deviceLangs({ input, uiLang, lang }));
+  const en = "write a poem about the sea for my grandma";
+  assert.deepEqual(f(en, "en"), { input: "en", output: "en", notes: "en" });
+  assert.deepEqual(f(en, "tr"), { input: "en", output: "en", notes: "en" });
+  assert.deepEqual(f(en, "de", "es"), { input: "en", output: "es", notes: "de" });
+  assert.equal(f(en, "en", "tr"), null);
+  assert.equal(f("bana bir şiir yaz", "en"), null);
+  assert.equal(f("kedi çiz", "tr"), null);
+  assert.equal(f("kısa şiir", "en"), null);
+  assert.deepEqual(f("draw cat", "en").input, "en");
+});
+test("buildRequest for Chrome's model: cleans up only, no copyable examples, answers join the text", () => {
+  const r = E.buildRequest({ input: "a cat", mode: "boost", target: "image", uiLang: "en", device: true, prev: "old", answered: [{ q: "Where?", a: "On a roof" }] });
+  assert.match(r.system, /MODE: CLEAN UP/);
+  assert.doesNotMatch(r.system, /--ar 16:9/);
+  assert.match(r.user, /^<input>\na cat\nWhere\? On a roof\n<\/input>\n\nBefore you answer/);
+});

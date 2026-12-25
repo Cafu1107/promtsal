@@ -64,6 +64,13 @@ RULES FOR EVERY MODE
 - Keep tool names, product names, policies and examples verbatim.`,
   };
 
+  // For the small model built into Chrome. It copies examples out of the rules into the result, so the media
+  // rules lose theirs, and it tends to add things, so it gets a last reminder right after the text.
+  const DEVICE_MEDIA = (what) => `TARGET: ${what} GENERATION
+- Describe the ${what.toLowerCase()} itself. Do not start with "Generate" or "Create".
+- Use only what the author wrote. Add no style, parameters, aspect ratio, duration or exclusions of your own.`;
+  const DEVICE_CHECK = `Before you answer, compare your prompt with the input. Everything the input asks for must still be there, above all what must NOT be done. Delete every feature, requirement or detail the input does not mention. A short input gives a short prompt. Keep the author's point of view: "my teacher" stays "my teacher".`;
+
   // Names used in the instructions, by language code.
   const LANG_NAMES = { tr: "Turkish", en: "English", de: "German", es: "Spanish" };
   const LANG_RULES = { same: `PROMPT LANGUAGE: Write the prompt in the same language as the input.` };
@@ -98,17 +105,18 @@ the rewritten prompt
 
   /**
    * Builds the request as a system part (rules) and a user part (the text to edit).
-   * Providers without a system prompt join the two.
+   * Providers without a system prompt join the two. `device` is for Chrome's built-in model: it only cleans
+   * up, because it invents requirements as soon as it is told to strengthen a prompt.
    */
   function buildRequest(o) {
-    const mode = MODES.includes(o.mode) ? o.mode : "boost";
+    const mode = o.device ? "clean" : MODES.includes(o.mode) ? o.mode : "boost";
     const target = TARGETS.includes(o.target) ? o.target : "general";
     const lang = LANGS.includes(o.lang) ? o.lang : "same";
     const notesLang = LANG_NAMES[o.uiLang] || LANG_NAMES.tr;
     const answered = o.answered || [];
     const open = o.open || [];
 
-    const sys = [BASE, MODE_RULES[mode], TARGET_RULES[target], LANG_RULES[lang], QUESTION_RULES];
+    const sys = [BASE, MODE_RULES[mode], o.device && MEDIA_TARGETS.has(target) ? DEVICE_MEDIA(target.toUpperCase()) : TARGET_RULES[target], LANG_RULES[lang], QUESTION_RULES];
     const rules = (o.rules || "").trim();
     if (rules) {
       sys.push(`THE AUTHOR'S STANDING PREFERENCES
@@ -120,7 +128,9 @@ ${rules}
     sys.push(FORMAT, `Write <changes> and <questions> in ${notesLang}.`);
 
     const user = [];
-    if (o.prev || answered.length) {
+    // The small model loses track of earlier versions, so there the answers simply become part of the text.
+    const input = o.device ? [o.input, ...answered.map((a) => a.q + " " + a.a)].join("\n") : o.input;
+    if (!o.device && (o.prev || answered.length)) {
       let s = "PREVIOUS VERSION AND ANSWERS\n";
       if (o.prev) s += "You edited this prompt before:\n<previous>\n" + o.prev + "\n</previous>\n";
       if (answered.length) s += "The author answered these questions:\n" + answered.map((a) => "- " + a.q + " → " + a.a).join("\n") + "\n";
@@ -129,7 +139,8 @@ ${rules}
         ". Do not ask answered questions again. Ask unanswered ones again only if they still matter.";
       user.push(s);
     }
-    user.push("<input>\n" + o.input + "\n</input>");
+    user.push("<input>\n" + input + "\n</input>");
+    if (o.device) user.push(DEVICE_CHECK);
     return { system: sys.join("\n\n"), user: user.join("\n\n") };
   }
 
@@ -282,6 +293,19 @@ ${rules}
     if (/[ğışİ]/.test(text)) hits.tr += 2;
     const [first, second] = Object.entries(hits).sort((x, y) => y[1] - x[1]);
     return first[1] >= 2 && first[1] > second[1] ? first[0] : "";
+  }
+
+  // Chrome's built-in model accepts a fixed list of languages. These are the ones on it that Promtsal has too.
+  const DEVICE_LANGS = ["en", "de", "es"];
+  /**
+   * Languages of a run on the built-in model: of the text, the result and the notes. Null when one of them
+   * is not on the list. A text too short to recognise is taken to be in the interface language.
+   */
+  function deviceLangs(o) {
+    const input = detectLang(o.input) || (/[ğışİ]/.test(o.input) ? "tr" : o.uiLang);
+    const output = o.lang && o.lang !== "same" ? o.lang : input;
+    if (!DEVICE_LANGS.includes(input) || !DEVICE_LANGS.includes(output)) return null;
+    return { input, output, notes: DEVICE_LANGS.includes(o.uiLang) ? o.uiLang : output };
   }
 
   // Turkish reduplication is grammatical ("yavaş yavaş"), so it is not a repeated word.
@@ -513,7 +537,7 @@ ${rules}
   };
 
   PS.engine = {
-    MODES, TARGETS, LANGS, buildRequest, parse, tokenize, words, fold, diffTokens, detectLang, health,
+    MODES, TARGETS, LANGS, buildRequest, parse, tokenize, words, fold, diffTokens, detectLang, deviceLangs, DEVICE_LANGS, health,
     PRICES, PRICES_CHECKED, DEFAULT_MODELS, priceFor, cost, estimateTokens, estimateOutput, TEMPLATES, EXAMPLES,
   };
 })(typeof window !== "undefined" ? window : globalThis);

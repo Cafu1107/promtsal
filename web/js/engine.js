@@ -141,7 +141,10 @@ ${rules}
     if (open < 0) return null;
     const start = open + tag.length + 2;
     const close = text.indexOf("</" + tag + ">", start);
-    return { body: text.slice(start, close < 0 ? undefined : close), done: close >= 0 };
+    // Small models sometimes forget a closing tag; then the next section ends this one.
+    const next = text.slice(start).search(/\n\s*<(changes|questions)>/);
+    const end = close >= 0 ? close : next >= 0 ? start + next : undefined;
+    return { body: text.slice(start, end), done: end !== undefined };
   }
 
   function parse(text, final) {

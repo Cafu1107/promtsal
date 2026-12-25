@@ -177,6 +177,9 @@ check("asks for these permissions and no more", () => {
   assert.deepEqual(manifest.host_permissions, ["https://generativelanguage.googleapis.com/*"]);
   for (const k of ["optional_permissions", "optional_host_permissions", "externally_connectable", "web_accessible_resources"]) assert.ok(!(k in manifest), k);
 });
+check("its version is the latest one in the changelog", () => {
+  assert.equal(manifest.version, read("CHANGELOG.md").match(/^## (\d+\.\d+\.\d+) /m)[1]);
+});
 check("its own pages are as locked down as the website", () => {
   const rules = Object.fromEntries(manifest.content_security_policy.extension_pages.split(";").map((d) => d.trim().split(/ (.*)/s).slice(0, 2)));
   assert.deepEqual(rules, {

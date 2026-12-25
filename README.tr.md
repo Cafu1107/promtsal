@@ -48,7 +48,13 @@ Aynı araç, yazdığın yerde. **ChatGPT, Claude ve Gemini**'de mesaj kutusunun
 - Anahtar uzantının kendi deposunda durur. Bulunduğun site anahtarı da paneli de göremez.
 - Gemini anahtarınla ya da Chrome'un içindeki modelle, aynı dört dilde çalışır.
 
-Chrome Web Mağazası'nda yok. Chrome, Edge ya da Chromium tabanlı başka bir tarayıcıya kurmak için `node scripts/build-extension.mjs` komutunu çalıştır, `chrome://extensions` sayfasını aç, **Geliştirici modu**'nu aç, **Paketlenmemiş öğe yükle**'ye bas ve `dist/extension` klasörünü seç.
+Chrome Web Mağazası'nda yok. Chrome, Edge ya da Chromium tabanlı başka bir tarayıcıya kurmak bir dakika sürer:
+
+1. **[promtsal-extension.zip](https://github.com/cankaragoz11/promtsal/releases/latest/download/promtsal-extension.zip)** dosyasını indir ve silmeyeceğin bir klasöre çıkar. Tarayıcı onu oradan çalıştırır.
+2. `chrome://extensions` sayfasını aç (Edge'de `edge://extensions`) ve **Geliştirici modu**'nu aç.
+3. **Paketlenmemiş öğe yükle**'ye bas ve içinde `manifest.json` olan klasörü seç. Ayarlar açılır; anahtarını ekle ya da **Bu bilgisayar**'ı seç.
+
+Kendini güncellemez. Yeni sürüm için klasördeki dosyaları değiştir ve uzantılar sayfasında yenile okuna bas.
 
 ## Ekran görüntüleri
 

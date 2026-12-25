@@ -4,6 +4,8 @@ All notable changes to Promtsal. The live site is always the latest `main`: http
 
 ## Unreleased
 
+## 1.6.0 - 2026-12-25
+
 ### Added
 - **Browser extension** for Chrome, Edge and other Chromium browsers. A **Fix prompt** button sits above the message box of ChatGPT, Claude and Gemini; on other sites it is in the right-click menu and on Alt+Shift+P.
   - The result, the list of changes and the questions open in a small panel. Nothing is written to the box until you press **Use it**, and Ctrl+Z brings the old text back.

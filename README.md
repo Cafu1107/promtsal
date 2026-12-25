@@ -48,7 +48,13 @@ The same tool, right where you type. On **ChatGPT, Claude and Gemini** a small *
 - The key stays in the extension's own storage. The site you are on can't see the key or the panel.
 - It works with your Gemini key or with the model built into Chrome, in the same four languages.
 
-It isn't in the Chrome Web Store. To install it in Chrome, Edge or another Chromium browser, run `node scripts/build-extension.mjs`, open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and choose `dist/extension`.
+It isn't in the Chrome Web Store, so it takes a minute to install in Chrome, Edge or another Chromium browser:
+
+1. Download **[promtsal-extension.zip](https://github.com/cankaragoz11/promtsal/releases/latest/download/promtsal-extension.zip)** and extract it to a folder you will keep. The browser runs it from there.
+2. Open `chrome://extensions` (`edge://extensions` in Edge) and turn on **Developer mode**.
+3. Press **Load unpacked** and choose the folder that has `manifest.json` in it. The settings open; add your key there or choose **This computer**.
+
+It doesn't update itself. For a new version, replace the files in the folder and press the reload arrow on the extensions page.
 
 ## Screenshots
 

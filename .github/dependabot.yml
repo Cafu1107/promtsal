@@ -13,6 +13,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Has an unfixed advisory; 2.0.2 does not.
+      - dependency-name: quill
+        versions: ["2.0.3"]
     groups:
       test-tools:
         patterns: ["*"]
